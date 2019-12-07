@@ -33,3 +33,12 @@ Suppose we want to change the sequence "Hi" to "Bye" in all .c files in the curr
 ```
 $ perl -p -i -e 's/Hi/Bye/' *.c
 ```
+### `!!`
+To re-run the last command just type `!!` and press `return`
+
+### `gcc` and `&&`
+- `GCC` stands for GNU Compiler Collections which is used to compile mainly C and C++ language.
+- `&&` runs the second command on the line when the first command comes back successfully
+```
+$ gcc program.c && ./a.out
+```
