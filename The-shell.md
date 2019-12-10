@@ -1,3 +1,39 @@
+### What is Shell?
+An operating system like Windows, Linux, or Mac OS is a special kind of program. Since human beings aren't digital, they need an interface to interact with the operating system. Before computers had graphical displays, though, people typed instructions into a program called a **command-line shell**. Each time a command is entered, the shell runs some other programs, prints their output in human-readable form, and then displays a prompt to signal that it's ready to accept the next command. 
+
+### Basic Commend
+- `pwd`: prints the absolute path of your current working directory
+- `ls`: list files
+- `..`: the directory above the one I'm currently in. `cd ..`: move to parent directory
+- `.`: the current directory, so `ls` and `ls .` are same, and `cd .` has no effect. 
+- `~`: your home directory
+- `cd ~`: take you home; `ls ~`: list the contents of your home directory
+- `cp`: copy file
+
+
+### `cp` copy file
+```
+$ cp original.txt duplicate.txt
+```
+creates a copy of original.txt called duplicate.txt. If there already was a file called duplicate.txt, it is overwritten.
+
+If the last parameter to cp is an existing directory, then a command like:
+```
+$ ls
+backup  bin  course.txt  people  seasonal
+$ cp seasonal/autumn.csv seasonal/winter.csv backup
+```
+result
+```
+$ ls
+backup  bin  course.txt  people  seasonal
+$ cd backup
+$ ls
+autumn.csv  winter.csv
+```
+
+***
+## Use commend line for C language
 ### `cat`
 We can use `cat` to send standard input to a file. We will use '>' to redirect its output to a file:
 
