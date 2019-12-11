@@ -3,12 +3,11 @@ An operating system like Windows, Linux, or Mac OS is a special kind of program.
 
 ### Basic Commend
 - `pwd`: prints the absolute path of your current working directory
-- `ls`: list files
+- `ls`: list files; `ls -R`: list everything below a directory
 - `..`: the directory above the one I'm currently in. `cd ..`: move to parent directory
 - `.`: the current directory, so `ls` and `ls .` are same, and `cd .` has no effect. 
 - `~`: your home directory
 - `cd ~`: take you home; `ls ~`: list the contents of your home directory
-- `cp`: copy file
 
 
 ### `cp` copy file
@@ -32,11 +31,47 @@ $ ls
 autumn.csv  winter.csv
 ```
 
+### `mv` move and rename file
+- Move file
+
+Moves the files `autumn.csv` and `winter.csv` from the current working directory up one level to its parent directory (because `..` always refers to the directory above your current location)
+```
+mv autumn.csv winter.csv ..
+```
+
+- Rename file
+
+The file `course.txt` in the current working directory is "moved" to the file `old-course.txt`. **Overwritten**: If you already have a file called old-course.txt, then the command shown above will replace it with whatever is in course.txt
+```
+mv course.txt old-course.txt
+```
+
+### `rm` delete files
+removes both `thesis.txt` and `backup/thesis-2017-08.txt`
+```
+rm thesis.txt backup/thesis-2017-08.txt
+```
+##### Remove directories
+If you try to rm a directory, the shell prints an error message telling you it can't do that, primarily to stop you from accidentally deleting an entire directory full of work. Instead, you can use a separate command called `rmdir`. For added safety, it only works when the directory is empty, so you must delete the files in a directory before you delete the directory. (Experienced users can use the `-r` option to `rm` to get the same effect; we will discuss command options in the next chapter.)
+
+### `cat` view file's contents
+- `less`: page the output<br/>
+When you `less` a file, one page is displayed at a time; you can press spacebar to page down or type `q` to quit. <br/>
+### `head` look at the start of a file 
+A quick way to figure out what it contains is to look at the first **10** rows. <br/>
+```
+head seasonal/summer.csv
+```
+Display given number of rows by _**command-line flag**_: `-n`
+```
+head -n 3 seasonal/summer.csv
+```
+The above line with only display the first three lines.
+
 ***
 ## Use commend line for C language
 ### `cat`
 We can use `cat` to send standard input to a file. We will use '>' to redirect its output to a file:
-
 ```
 `$ cat > myprog.c`<br/>
 `#include <stdio.h>`<br/>
