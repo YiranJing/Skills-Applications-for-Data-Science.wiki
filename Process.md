@@ -5,12 +5,12 @@ Info1112 week3
 When a program is running it is called a process. i.e. A process is an active program. <br />
 It is more than the program code as it includes the program counter, process stack, registers, program code etc. Compared to this, the program code is only the text section.
 
-#### State
-A process changes its state as it executes. This state partially depends on the current activity of a process. The different states that a process is in during its execution are new, ready, running, blocked, terminated.
+A process changes its **state** as it executes. This state partially depends on the current activity of a process. The different states that a process is in during its execution are new, ready, running, blocked, terminated.
 
 A `process control block` is associated with each of the processes. It contains important information about the process it is associated with such as process state, process number, program counter, list of files and registers, CPU information, memory information etc.
 
-The `fork()` system call is used by a process to create another process. The process that used the fork() system call is the **parent process** and process consequently created is known as the child process.
+### fork
+The `fork()` system call is used by a process to create another process. The process that used the fork() system call is the **parent process** and process consequently created is known as the **child process**.
 ![fork()](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/Parent%20and%20Child%20Process.png)
 In other words, a parent process is one that creates a child process. A parent process may have multiple child processes but a child process only one parent process. 
 
@@ -39,5 +39,29 @@ A child process is created as its _**parent process’s copy**_ and inherits mos
 #### `ps` discover what processes are running at any one time
 To count the number of processes in the system:
 ```
-ps -e
+$ ps -e
 ```
+Display more information about running processes:
+```
+$ ps al|more
+F  UID  PID  PPID  PRI NI VSZ    RSS   WCHAN STAT TTY    TIME   COMMAND
+0 1003 19208 19207 20  0   21208 4964  wait   Ss  pts/0  0:00   -bash 
+```
+- `UID`: owner user id
+- `PID`: process id
+- `PPID`: parent process id
+- `PRI`: priority <br />
+**User IDs**: When a process is running it has an associated User Identification number or UID. This is used in the file system to indicate the owner of a file or directory.
+
+
+### exec
+Execute a new program, replacing the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
+```python
+def restart_process(signum, frame):
+    """
+    Replaces the current process with a new process invoked
+    using the same command line.
+    """
+    os.execl(sys.executable, sys.executable, *sys.argv)
+```
+
