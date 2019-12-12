@@ -57,7 +57,7 @@ If you try to rm a directory, the shell prints an error message telling you it c
 ### `cat` view file's contents
 - `less`: page the output<br/>
 When you `less` a file, one page is displayed at a time; you can press spacebar to page down or type `q` to quit. <br/>
-### `head` look at the start of a file 
+### `head` look start row of a file 
 A quick way to figure out what it contains is to look at the first **10** rows. <br/>
 ```
 head seasonal/summer.csv
@@ -66,7 +66,75 @@ Display given number of rows by _**command-line flag**_: `-n`
 ```
 head -n 3 seasonal/summer.csv
 ```
-The above line with only display the first three lines.
+The above line only display the first three lines.
+```
+tail -n +7 seasonal/spring.csv
+```
+The above line display all but(without) the first six lines.
+
+### `cut` select columns from a file
+```
+cut -f 2-5,8 -d , values.csv
+```
+Select columns 2 through 5 and columns 8, using comma as the separator". cut uses `-f` (meaning "fields") to specify columns and `-d` (meaning "delimiter") to specify the separator. You need to specify the latter because some files may use spaces, tabs, or colons to separate columns.
+
+The output of `first:second:third:` by 
+```
+cut -d : -f 2-4
+```
+is `second:third:`. 
+
+### `grep` 
+1. select lines containing specific values:
+```
+grep bicuspid seasonal/winter.csv
+```
+prints lines from winter.csv that contain "bicuspid"
+2. search for patterns:
+more common flags:
+- `c`: print a count of matching lines rather than the lines themselves
+- `h`: do not print the names of files when searching multiple files
+- `i`: ignore case (e.g., treat "Regression" and "regression" as matches)
+- `l`: print the names of files that contain matches, not the matches
+- `n`: print line numbers for matching lines
+- `v`: invert the match, i.e., only show lines that don't match
+
+### Repeat commands
+- press the up-arrow key
+- `history` will print a list of commands you have run recently. Each one is preceded by a serial number to make it easy to re-run particular commands: just type `!55` to re-run the 55th command in your history (if you have that many).
+- Re-run a command by typing an exclamation mark followed by the command's name, such as `!head` or `!cut`, which will re-run the most recent use of that command.
+
+### `man` find out what commands do <br />
+The one-line description under `NAME` tells you briefly what the command does, and the summary under `SYNOPSIS` lists all the flags it understands. Anything that is optional is shown in square brackets `[...]`, either/or is `|`, and things that can be repeated are shown by `...`
+
+### `>` redirection 
+store a command's output in a file.
+
+### `|` combine commands
+The pipe symbol tells the shell to use the output of the command on the left as the input to the command on the right.
+```
+cut -d , -f 1 seasonal/spring.csv | grep -v Date | head -n 10
+```
+1. select the first column from the spring data;
+2. remove the header line containing the word "Date"; 
+3. select the first 10 lines of actual data.
+
+### `wc` word count
+prints the number of `characters`, `words`, and `lines` in a file. You can make it print only one of these using `-c`, `-w`, or `-l` respectively.
+
+### wildcards
+1. `*` work on multiple files
+```
+cut -d , -f 1 seasonal/* 
+cut -d , -f 1 seasonal/*.csv
+```
+2. `?` matches a single character
+3. `[...]` matches any one of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`
+4. `{...}` matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`
+
+
+
+
 
 ***
 ## Use commend line for C language
