@@ -5,11 +5,33 @@ Info1112 week3
 When a program is running it is called a process. i.e. A process is an active program. <br />
 It is more than the program code as it includes the program counter, process stack, registers, program code etc. Compared to this, the program code is only the text section.
 
-A process changes its **state** as it executes. This state partially depends on the current activity of a process. The different states that a process is in during its execution are new, ready, running, blocked, terminated.
+A process changes its **state** as it executes. This state partially depends on the current activity of a process. The different states that a process is in during its execution are new, ready, running, blocked, terminated. **`terminated state`**: A process may be terminated, either from the "running" state by completing its execution or by explicitly being killed.
 
-A `process control block` is associated with each of the processes. It contains important information about the process it is associated with such as process state, process number, program counter, list of files and registers, CPU information, memory information etc.
+#### From programs to start a process
+A program is stored on the persistent storage (eg disk) in a file. When a program is started, the operating system reads the file and generates a `memory image` that contains code and data. <br />
+The image is read into some free memory and the associated `metadata structures` are created. <br />
+Lastly, the operating system starts the process executing.
+ 
+`system call`: manage processes<br />
+A system call is a programmatic way in which a computer program requests a service from the kernel of the operating system it is executed on. A system call is a way for programs to **interact with the operating system**. <br />
+That is, System call provides the services of the operating system to the user programs via Application Program Interface(API). System calls are the only entry points into the kernel system. All programs needing resources must use system calls.
+![system call](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/system_call.png)
+Example Services Provided by System Calls :
+- Process creation and management
+- Main memory management
+- File Access, Directory, and File system management
 
-### fork
+Types of System Calls : 
+- Process control: end, abort, create, terminate, allocate and free memory.
+- File management: create, open, close, delete, read file etc.
+- Device management
+- Information maintenance
+- Communication
+
+### `fork` system call
+
+`fork()` system call is used to create child processes in a C program. fork() is used where **`parallel processing` is required in your application**. 
+
 The `fork()` system call is used by a process to create another process. The process that used the fork() system call is the **parent process** and process consequently created is known as the **child process**.
 ![fork()](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/Parent%20and%20Child%20Process.png)
 In other words, a parent process is one that creates a child process. A parent process may have multiple child processes but a child process only one parent process. 
@@ -35,7 +57,20 @@ else:
      print ("wait over! process ID was ")
      print (wval[0], "exit status",wval[1]>>8)
 ```
+[Fork System Call in C](https://linuxhint.com/fork_linux_system_call_c/) 
+
 A child process is created as its _**parent process’s copy**_ and inherits most of its attributes. If a child process has no parent process, it was created directly by the kernel.
+
+### `wait` and `exit` system call
+In a program where you use fork, you also have to use `wait()` system call. wait() system call is used to wait in the parent process for the child process to finish. To finish a child process, the `exit()` system call is used in the child process.
+![example2](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/fork%20system%20call2.png)
+
+#### "zombie" state
+If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process waits for it.
+
+To be more detail, a zombie process is a process that has completed execution (via the `exit` system call) but **still has an entry in the process table**: it is a process in the `Terminated state`. This occurs for the child processes, where the **entry is still needed to allow the parent process to read its child's exit status**: once the exit status is read via the wait system call, the zombie's entry is removed from the process table.
+
+
 #### `ps` discover what processes are running at any one time
 To count the number of processes in the system:
 ```
@@ -53,8 +88,12 @@ F  UID  PID  PPID  PRI NI VSZ    RSS   WCHAN STAT TTY    TIME   COMMAND
 - `PRI`: priority <br />
 **User IDs**: When a process is running it has an associated User Identification number or UID. This is used in the file system to indicate the owner of a file or directory.
 
+#### `&` Starting a parallel process
 
-### exec
+
+
+
+### `exec` system call
 Execute a new program, replacing the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
 ```python
 def restart_process(signum, frame):
