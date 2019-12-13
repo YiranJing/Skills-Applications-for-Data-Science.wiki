@@ -132,8 +132,60 @@ cut -d , -f 1 seasonal/*.csv
 3. `[...]` matches any one of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`
 4. `{...}` matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`
 
+### `sort` put data in order
+- `-n` sort numerically
+- `-r` sort reversely
+- `-b` ignore leading blanks
+- `-f` sort by case-sensitive
+`Pipe` lines often use `grep` to get rid of unwanted records and then `sort` to put the remaining records in order. <br />
+Select all non-tooth names from column 2, sort in descending alphabetical order:
+```
+cut -d , -f 2 seasonal/winter.csv | grep -v Tooth | sort -r
+```
+### `uniq` removes adjacent duplicated lines
+`uniq -c` display unique lines with a count of how often each occurs.
 
+list the number of lines in all of the seasonal data files; Add another command to the previous one using a pipe to remove the line containing the word "total";  find the file containing the fewest lines:
+```
+wc -l seasonal/*.csv | grep -v total | sort -n | head -n 1
+```
 
+### environment variables
+the shell stores information in variables. Environment variables' names are conventionally written in **upper case**, and a few of the more commonly-used: `HOME`,`SHELL` (Which shell program is being used), `USER` User's ID. To get a complete list (which is quite long), you can type `set` in the shell.
+
+Use set and grep with a pipe to display the value of `HISTFILESIZE`, which determines how many old commands are stored in your command history:
+```
+set | grep HISTFILESIZE
+```
+### `echo` print a variable's value
+To get the variable's value, you must put a dollar sign `$` in front of it
+```
+$ echo $USER
+yiranjing
+```
+### shell variable
+like a `local variable` in a programming language.
+To create a shell variable, you simply assign a value to a name:
+```
+$ training=seasonal/summer.csv     # no space
+$ echo $training
+seasonal/summer.csv
+head -n 1 $training       # donot forget `$`
+```
+### Loop
+```
+$ for x in 1 2 3; do echo $x; done
+1
+2
+3
+```
+```
+$ for filename in seasonal/*.csv; do echo $filename; done
+seasonal/autumn.csv
+seasonal/spring.csv
+seasonal/summer.csv
+seasonal/winter.csv
+```
 
 
 ***
