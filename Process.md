@@ -38,25 +38,6 @@ In other words, a parent process is one that creates a child process. A parent p
 
 On the success of a fork() system call, the PID of the child process is returned to the parent process and 0 is returned to the child process, on the failure of a fork() system call, -1 is returned to the parent process and a child process is not created.
 
-We can access these system calls from Python using the “os” module:
-``` python
- pid = os.fork()
-if pid == 0:
-     print ("\tHi! I'm the child process.")
-     print ("\tsleeping for 5 seconds....")
-     time.sleep(5)
-     print ("\t... exit with status 99.")
-     sys.exit(99)
-elif pid == -1:
-     print ("yikes! fork failed!")
-     sys.exit(1)
-else:
-     print ("I'm the parent process")
-     print ("waiting for child with PID", pid)
-     wval = os.wait()
-     print ("wait over! process ID was ")
-     print (wval[0], "exit status",wval[1]>>8)
-```
 [Fork System Call in C](https://linuxhint.com/fork_linux_system_call_c/) 
 
 A child process is created as its _**parent process’s copy**_ and inherits most of its attributes. If a child process has no parent process, it was created directly by the kernel.
@@ -64,6 +45,42 @@ A child process is created as its _**parent process’s copy**_ and inherits mos
 ### `wait` and `exit` system call
 In a program where you use fork, you also have to use `wait()` system call. wait() system call is used to wait in the parent process for the child process to finish. To finish a child process, the `exit()` system call is used in the child process.
 ![example2](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/fork%20system%20call2.png)
+
+### `exec` system call
+Execute a new program, **replacing** the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
+```python
+# path: path to file containing the program
+# arg: arguments passed to process
+# env: shell environment variables passed to process
+os.execle(path, arg0, arg1, ...env)
+```
+Example: 
+```python
+import os
+import time
+pid = os.fork()
+if pid == 0:
+    print ("Hi! I'm the child process.")
+    # start the process: echo command
+    os.execl("/bin/echo", "echo", "This is the child") # child process
+    print ("oops! It looks like exec failed")
+    sys.exit(1)
+elif pid == -1:
+    print ("yikes! fork failed!")
+    sys.exit(1)
+else:
+    print ("I'm the parent process and I'm waiting for the child with processID ", pid)
+    wval = os.wait() # zombie state finish
+    print ("wait over! process ID: ", wval[0], " exit status:", wval[1]>>8)
+print ("finished.")
+```
+```
+$ python example.py
+I'm the parent process and I'm waiting for the child with processID  35
+Hi! I'm the child process.
+This is the child
+wait over! process ID:  35  exit status: 0
+```
 
 #### "zombie" state
 If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process waits for it.
@@ -89,18 +106,8 @@ F  UID  PID  PPID  PRI NI VSZ    RSS   WCHAN STAT TTY    TIME   COMMAND
 **User IDs**: When a process is running it has an associated User Identification number or UID. This is used in the file system to indicate the owner of a file or directory.
 
 #### `&` Starting a parallel process
-
-
-
-
-### `exec` system call
-Execute a new program, replacing the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
-```python
-def restart_process(signum, frame):
-    """
-    Replaces the current process with a new process invoked
-    using the same command line.
-    """
-    os.execl(sys.executable, sys.executable, *sys.argv)
 ```
+$ echo hello &
+```
+
 
