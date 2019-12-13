@@ -81,6 +81,46 @@ Hi! I'm the child process.
 This is the child
 wait over! process ID:  35  exit status: 0
 ```
+In C:
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+void childTask() {
+  printf("Hello World\n");
+}
+ 
+void parentTask() {
+  printf("Main task.\n");
+}
+ 
+int main(void) {
+  pid_t pid = fork();
+ 
+  if(pid == 0) {
+    printf("Child => PPID: %d PID: %d\n", getppid(), getpid());
+	childTask();
+    exit(EXIT_SUCCESS);
+  }
+  else if(pid > 0) {
+    printf("Parent => PID: %d\n", getpid());
+	parentTask();
+    printf("Waiting for child process to finish.\n");
+    wait(NULL); /*only wait until the child process is completed */
+    printf("Child process finished.\n");
+  }
+  else {
+    printf("Unable to create child process.\n");
+  }
+ 
+  return EXIT_SUCCESS;
+}
+```
+`pid`: the id of `fock`, return `0` in child process, return `child id` in parent process
+`getid()`: the own id of the current process
 
 #### "zombie" state
 If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process waits for it.
