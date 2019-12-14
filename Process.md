@@ -149,5 +149,4 @@ F  UID  PID  PPID  PRI NI VSZ    RSS   WCHAN STAT TTY    TIME   COMMAND
 ```
 $ echo hello &
 ```
-
-
+### `kill` system call
