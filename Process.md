@@ -3,7 +3,10 @@ Info1112 week3
 
 ## Process
 When a program is running it is called a process. i.e. A process is an active program. <br />
+
 It is more than the program code as it includes the program counter, process stack, registers, program code etc. Compared to this, the program code is only the text section.
+
+All processes have a `parent process`, this is the process that did the `fork` system call to create the new process. Each parent has its parent and so on. The very first process in a running system has process ID of `1` and it is the `init` or `launchd` or `systemd` program.
 
 A process changes its **state** as it executes. This state partially depends on the current activity of a process. The different states that a process is in during its execution are new, ready, running, blocked, terminated. **`terminated state`**: A process may be terminated, either from the "running" state by completing its execution or by explicitly being killed.
 
