@@ -33,6 +33,10 @@ autumn.csv  winter.csv
 
 ### `mv` move and rename file
 - Move file
+```
+mv seasonal/s* ~
+```
+move the files seasonal/spring.csv and seasonal/summer.csv to your `home` directory.
 
 Moves the files `autumn.csv` and `winter.csv` from the current working directory up one level to its parent directory (because `..` always refers to the directory above your current location)
 ```
@@ -186,7 +190,85 @@ seasonal/spring.csv
 seasonal/summer.csv
 seasonal/winter.csv
 ```
+DONOT forget `$` in front of filename, which is same as 
+```
+$ datasets=seasonal/*.csv
+$ for f in $datasets; do echo $f; done
+```
+Another example:
+```
+$ for file_var in `ls`; do
+$      echo file: $file_var
+$ done
+file: backup
+file: bin
+file: course.txt
+file: people
+file: seasonal
+```
+$
+Run many commands in a single loop:
+```
+$ for file in seasonal/*.csv; do head -n 2 $file | tail -n 1; done
+```
+This loop prints the second line of each data file.
+##### `;` in loop to do multiple things within one loop
+A loop can contain any number of commands. To tell the shell where one ends and the next begins, you must separate them with semi-colons:
+```
+$ for f in seasonal/*.csv; do echo $f; head -n 2 $f | tail -n 1; done
+```
 
+### if statement
+```
+if [ <some test> ] then program+args [else program+args] fi
+```
+some of the more common ones of test:
+- INTEGER1 `-gt` INTEGER2: INTEGER1 is numerically greater than INTEGER2
+- INTEGER1 `-eq` INTEGER2: INTEGER1 is numerically equal to INTEGER2
+- INTEGER1 `-lt` INTEGER2: INTEGER1 is numerically less than INTEGER2
+- `-n` STRING: The length of STRING is greater than zero
+- `-z` STRING: The length of STRING is zero (ie it is empty).
+
+### `mount` File system mounting
+```
+$ mount
+```
+Type `mount` by itself will give you a list of mounted file systems
+
+#### shouldn't I use spaces in filenames
+this causes problems when you are working in the shell, Instead, you have to quote the files' names so that the shell treats each one as a single parameter:
+```
+mv 'July 2017.csv' '2017 July data.csv'
+```
+
+
+### `shell script` save commands to re-run later
+```
+bash headers.sh
+```
+This tells the shell (which is just a program called `bash`) to run the commands contained in the file `headers.sh`, which produces the same output as running the commands directly.
+
+Scripts **don't have to** have names ending in `.sh`
+```
+$ bash all-dates.sh > dates.out
+```
+will extract the output from date.sh to `dates.out`
+
+#### `$@` pass filenames to scripts
+For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
+```
+$ bash unique-lines.sh seasonal/summer.csv
+```
+the shell replaces `$@` with `seasonal/summer.csv` and processes one file
+#### `$1` `$2` process a single argument
+Used to refer to specific command-line parameters. For example, you can create a script called `column.sh` that selects a single column from a CSV file when the user provides the filename as the first parameter and the column as the second:
+```
+cut -d , -f $2 $1
+```
+Then run it use
+```
+$ bash column.sh seasonal/autumn.csv 1
+```
 
 ***
 ## Use commend line for C language
