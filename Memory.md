@@ -148,3 +148,9 @@ If the kernel needs to read in a page from disk and discovers there is no free p
 If this happens too frequently, the system will become very slow and inefficient. This is because the mass storage is much much slower than RAM and it takes a long time to position a disk and read the page into memory.
 
 [Buffer Management](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf)
+
+Optimizations of Virtual memory:
+- **"shared memory"** means that some processes have pages that are mapped to the `same physical memory`. In this way they can either share `read-only` data, or read-only code such as library functions. Or share writable memory for sharing data (careful!).
+- **"copy on write"** means that when a process `forks`, it shares physical memory pages between the processes until one or other wants to change (write) a page. At that point a `writable copy` is made.
+
+
