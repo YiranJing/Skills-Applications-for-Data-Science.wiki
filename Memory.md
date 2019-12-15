@@ -4,54 +4,123 @@
 3. Chris' COMP2017 Notes 
 
 ### Content:
-1. Programs in memory
-2. [Memory management of C Programs](https://github.com/YiranJing/C_Language/wiki/Memory-Management)
-
+1. Memory Introduction
+2. Programs in memory
+3. [Memory management of C Programs](https://github.com/YiranJing/C_Language/wiki/Memory-Management)
+4. Virtual Memory
 
 ***
 
-### Memory Introduction
+## Memory Introduction
 The memory refers to the computer hardware integrated circuits that store information for immediate use in a computer. The computer memory is built to store `bit patterns`. Not only data but also instructions are bit patterns stored in memory.
 
 In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bits so its less messy. Here, we can represent memory with [hexadecimal notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a). 
 
-### Programs in memory
+***
+
+## Programs in memory
 <img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memory%20layout.png" width="200" height="250" />
 
+Stack grows down and heap grows up. 
+
 Memory is divided in multiple segments. There are 4 main memory areas to concern:
-- **Stack**
-- **Heap**: 
+- **Stack**: for temporary variables
+- **Heap**: for data structures
 - **Global/Static Variables**: (Contained in _static and global data_) 
-- **Code**
+- **Code**: The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does.
 
-#### `stack` 
-This area is devoted to storing `all` the data needed by a `function call` in a program. <br />
-This contains _all_ the information needed by a `function call` in a program, regarding `local variables`, `function arguments`, `return addresses`, and `temporary storage`. The programmers don't actually control this. Whenever we call a function, it goes onto the stack.
+### `stack` 
+This area is devoted to storing `all information` needed by a `function call` in a program. <br />
+This contains _all_ the information needed by a function call in a program, regarding `local variables`, `function arguments`, `return addresses`, and `temporary storage`. This memory is also managed by the program and **not** by the developer. Whenever we call a function, it goes onto the stack.
 
-The stack is `LIFO` ( last-in-first-out ) data structure: 
-- `push`, which adds an element to the collection
-- `pop`, which removes the _most recently_ added element
+**Stack Pointer**: To keep track of the current memory place, there is a special processor register called Stack Pointer. 
+**Extended Instruction Pointer(esp)**: tell us where wIn detail, the stack is grown downwards. 
+
+The stack is `LIFO` ( last-in-first-out ) data structure. So as we add more things, the memory address of stack gets "lower" (From `high address` to `low address`). We have an `extended stack pointer (esp)` ask stack pointer which points to the last thing placed on top of the stack.
+The operations available in the stack are:
+- `push`: `Adds stuff` on top of the stack. It `decrements the stack pointer by 4` and we now have our stack pointer at a new point in memory.
+- `pop`: `Pops the thing at top` and `increment the pointer by `4`. By removing it, we simply don't refer to it anymore. The bits are still there in memory but they won't be interpreted anymore and are effectively removed in that sense are currently in our program.
  
-**Calling a function** is the same as pushing the called function execution onto the top of the stack, and once that function completes, the results are returned popping the function off the stack. The dataset pushed for function call is named a stack frame, and it contains the following data.
-- the arguments (parameter values) passed to the routine
-- the return address back to the routine’s caller
-- space for the local variables of the routine
+**Calling a function** is the same as **_pushing_ the called function execution onto the top of the stack**, and once that function completes, **the _results_ are returned popping the function off the stack**. The dataset pushed for a function call is named a **stack frame**, and it contains the following data:
+- the _arguments_ (parameter values) passed to the routine
+- the _return address_ back to the routine’s caller
+- space for the _local variables_ of the routine
+
+We can have `more than 1 function frame` existing at any moment in time if functions are calling each other. (See example below) However, _only one_ of these functions is actually running at any given time. These frames are arranged in a stack and _whatever frame is on top, this is the active frame_ and actually doing anything. Hence, when you `call` a new function, we push it on top of the `active frame`. When a function finishes its work, then it is popped off the stack and the underlying stack frame is now the stack frame. for example, to execute the following code:
+```c
+int main() {
+  int result = getResult();
+}
+int getResult() {
+  int num1 = getNum1();
+  int num2 = getNum2();
+  return num1 + num2;
+}
+int getNum1() {
+  return 10;
+}
+int getNum2() {
+  return 20;
+}
+```
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/call%20function.png)
+
+Hence, when we call a function, the code:
+1. Pushes arguments onto the stack.
+2. Pushes the return address onto the stack. 
+3. Jump to the function code.
+
+In particular, what happens is that we:
+1. Increment the `stack pointer`.
+2. Execute the `code` which is not on the stack.
+3. `Pop` `local variables` and `arguments` off the stack.
+4. `Push` the `return result` onto the stack.
+5. Jump to the return address (where we previously left off in the code).
+
+Hence, at compile-time, _all local variables are known and pushed onto the stack_.
+
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
+
+**Memory Leak**: The stack and the heap share the same memory space. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
+
+**Dynamic Memory**: The heap is often used to allocate big amounts of memory that are supposed to exist as long as the developer wants. That said, **it’s the _developer_’s job to control the usage of the memory on the heap**. We call this Dynamic Memory.
+
+**BSS ( Block Started by Symbol )**: `Uninitialized data segment`, often called the BSS segment. Data in this segment is initialized by the kernel to arithmetic `0` before the program starts executing. For instance, a variable declared as `static int i`; would be allocated to the BSS segment.
+
+### `Heap`
+`Heap`is dynamically allocated memory and what the `programmer can control`. Things stored here don't disappear unless freed by the programmer. This area commonly begins at the end of the `BSS` segment and grows upwards to higher memory addresses. 
+
+In C, it’s managed by `malloc / new`, `free / delete`, which use the `brk` and `sbrk` system calls to adjust it’s size.
+
+The allocation to the heap area occurs, in the following cases.
+- memory size is dynamically allocated at run-time
+- scope is not limited. (i.g., variables referenced from several places)
+- memory size is very large.
+
+#### Stack vs Heap
+The **stack is faster** because all free memory is always contiguous. Unlike heap, No list needs to keep a list of all the free memory, only one pointer to the current top of the stack. Each byte in the stack tends to be _reused very frequently_ which means it tends to be mapped to the processor’s cache, making it very fast. Therefore, we shall use stack as long as you don’t need to use heap.
 
 
-
-#### `Heap`
-This is dynamically allocated memory and what the programmer can control. Things stored here don't disappear unless freed by the programmer.
-
-
-
-
-#### `static and global data` and `Global/Static Variables`
-The `data segment` contains initialized `global and static variables` which have a pre-defined value and can be modified. it’s divided into a read-only and a read-write space.
+### `data`
+The `data segment` contains initialized `global and static variables` which have a pre-defined value and can be modified. it’s divided into a read-only and a read-write space. It’s divided into a read-only and a read-write space.
 
 `global and static variables` are variables that do not change. This is a fixed region of memory.
 
 
+### `code`
+The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does. This segment is a `read-only` space.
+
+### Memory Mapping
+The problem with this is that there are many processes in the memory at the same time. How can they all be located at address `0`?
+
+This is achieved by hardware in the CPU that `remaps` the address space for each process when it is running. For example, if a process memory image is stored starting at real address 1000, then the kernel of the operating system can use privileged instructions to set a special register that says "all references to addresses are offset by 1000" that is, a reference to address 0 will actually refer to address 1000.
+
+In addition, there is a register that puts an upper limit on the addresses the process can use. This prevents the process code from accessing beyond its allotted memory area.
+
+这里缺了一张图！！！！
 
 
-#### `code`
-The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does.
+***
+## Virtual Memory
+
+
