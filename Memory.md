@@ -122,5 +122,29 @@ In addition, there is a register that puts an upper limit on the addresses the p
 
 ***
 ## Virtual Memory
+The simple memory mapping scheme above was the early approach to memory management and protection. Now we use a more sophisticated (and complex) scheme that involves remapping smaller `blocks of memory` called `"pages"`.
 
+### page table
+There is a table in the system that `contains an entry for every page of the process`. This table maps the `virtual address` of the page used by the process to the physical address in the main memory or an indication that the page is currently on mass storage. The `kernel` manages this table and moves pages to and from mass storage.
 
+When a process requests access to data in its memory, it is the responsibility of the operating system to map the virtual address provided by the process to the physical address of the actual memory where that data is stored. 
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/virtual%20memory.png)
+
+**RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
+
+[DBMS Storage Hierarchy](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf) P5-P6
+
+**Mass Storage**: Mass storage refers to various techniques and devices for storing `large amounts` of data. Mass storage is distinct from memory (_which refers to temporary storage areas within the computer_). Unlike main memory, mass storage devices retain data even when the computer is turned off.
+
+#### Read data from Mass Storage
+Since the computer can manipulate only data that is in main memory, so if a program attempts to use memory that the page table has mapped to mass storage: `Kernel` will find the page on `disk` (stored in the **swap area**) and read it into a free part of main memory. Then setup up the page table to point to the new physical location and return to the process.
+
+reading and writing from RAM to HDD is an expensive operation and hence should be done intelligently. The reason that secondary storage is slow is that it is physically storing data on the drive and when you are retrieving data, you need to find the physical location of the data.
+
+[Buffer Management](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf)
+
+#### Buffer Management
+If the kernel needs to read in a page from disk and discovers there is no free physical memory available, it has to first write an existing block out to the swap area to free up the memory.
+If this happens too frequently, the system will become very slow and inefficient. This is because the mass storage is much much slower than RAM and it takes a long time to position a disk and read the page into memory.
+
+[Buffer Management](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf)
