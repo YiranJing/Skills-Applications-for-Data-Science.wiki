@@ -8,6 +8,7 @@
 2. Programs in memory
 3. [Memory management of C Programs](https://github.com/YiranJing/C_Language/wiki/Memory-Management)
 4. Virtual Memory
+5. Scheduler
 
 ***
 
@@ -153,4 +154,9 @@ Optimizations of Virtual memory:
 - **"shared memory"** means that some processes have pages that are mapped to the `same physical memory`. In this way they can either share `read-only` data, or read-only code such as library functions. Or share writable memory for sharing data (careful!).
 - **"copy on write"** means that when a process `forks`, it shares physical memory pages between the processes until one or other wants to change (write) a page. At that point a `writable copy` is made.
 
+
+***
+
+## Scheduler
+one a single CPU system, only one process can execute at a time. Other processes in the memory are sleeping - waiting for some resource to become available or waiting for their turn to use the CPU. Sometimes the process can be waiting for for the virtual memory system to bring in a page. Deciding which process gets to run next is called **scheduling**.
 
