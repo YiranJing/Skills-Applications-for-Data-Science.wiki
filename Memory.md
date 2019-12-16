@@ -148,15 +148,29 @@ reading and writing from RAM to HDD is an expensive operation and hence should b
 If the kernel needs to read in a page from disk and discovers there is no free physical memory available, it has to first write an existing block out to the swap area to free up the memory.
 If this happens too frequently, the system will become very slow and inefficient. This is because the mass storage is much much slower than RAM and it takes a long time to position a disk and read the page into memory.
 
-[Buffer Management](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf)
-
 Optimizations of Virtual memory:
 - **"shared memory"** means that some processes have pages that are mapped to the `same physical memory`. In this way they can either share `read-only` data, or read-only code such as library functions. Or share writable memory for sharing data (careful!).
 - **"copy on write"** means that when a process `forks`, it shares physical memory pages between the processes until one or other wants to change (write) a page. At that point a `writable copy` is made.
 
 
 ***
+- [Buffer Management](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf) Decide which packet to drop when?
+- Scheduling: which packet to transmit next?
 
 ## Scheduler
-one a single CPU system, only one process can execute at a time. Other processes in the memory are sleeping - waiting for some resource to become available or waiting for their turn to use the CPU. Sometimes the process can be waiting for for the virtual memory system to bring in a page. Deciding which process gets to run next is called **scheduling**.
+On a single CPU system, only one process can execute at a time. Other processes in the memory are sleeping - waiting for some resource to become available or waiting for their turn to use the CPU. Sometimes the process can be waiting for the virtual memory system to bring in a page. Deciding which process gets to run next is called **scheduling**.
 
+The basic idea is that the scheduler maintains an `ordered queue of processes` waiting to run. The ordering is decided with some measure of priority (Simle one is `round robin`). 
+
+#### priority value of process
+```
+$ ps al
+UID   PID     PPID CPU PRI NI      VSZ    RSS WCHAN  STAT   TT       TIME COMMAND
+0     51424   326   0  31  0   4304648     12 -      Ss   s000    0:00.04 login 
+```
+The priorities range from negative integers (the highest priority) to positive numbers (the lowest priority). A normal user process starts with priority `20`. You can set the priority of one of the processes you create using the `nice` command:
+```
+nice -N command
+```
+This will add N to the priority of the command when it runs.
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/scheduler.png)
