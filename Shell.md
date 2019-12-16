@@ -226,8 +226,40 @@ some of the more common ones of test:
 - INTEGER1 `-gt` INTEGER2: INTEGER1 is numerically greater than INTEGER2
 - INTEGER1 `-eq` INTEGER2: INTEGER1 is numerically equal to INTEGER2
 - INTEGER1 `-lt` INTEGER2: INTEGER1 is numerically less than INTEGER2
+- `-ne` Check if they are not equal
+- `-ge` Check if the LHS is greater than or equal to RHS
+- `-le` Check if the LHS is less than or equal to the RHS
 - `-n` STRING: The length of STRING is greater than zero
 - `-z` STRING: The length of STRING is zero (ie it is empty).
+We can have multiple check conditions
+```
+X="Dog"
+if [ "$X" = "Dog" ]; then
+        echo "Hi"
+elif [ "$X" = "Cat"]; then
+        echo "I hate cats"
+else
+        echo "Nevermind!"
+fi
+```
+The `$#` counts the number of arguments being passed into the scrip
+```
+arguments_needed=5
+if [ $# -lt arguments_needed ]; then
+      echo "Not enough arguments."
+fi
+```
+Another example:
+```
+if [ -n "$word" ]; then 
+        echo "This word is not null!"
+if [ -z "word" ]; then
+        echo "The length of the string is 0!"
+fi
+```
+
+
+
 
 ### `mount` File system mounting
 ```
