@@ -154,7 +154,7 @@ list the number of lines in all of the seasonal data files; Add another command 
 wc -l seasonal/*.csv | grep -v total | sort -n | head -n 1
 ```
 
-### environment variables
+## Environment variables
 the shell stores information in variables. Environment variables' names are conventionally written in **upper case**, and a few of the more commonly-used: `HOME`,`SHELL` (Which shell program is being used), `USER` User's ID. To get a complete list (which is quite long), you can type `set` in the shell.
 
 Use set and grep with a pipe to display the value of `HISTFILESIZE`, which determines how many old commands are stored in your command history:
@@ -301,6 +301,38 @@ Then run it use
 ```
 $ bash column.sh seasonal/autumn.csv 1
 ```
+
+### `chmod` sets the permissions of files or directories.
+#### File's permissions
+See file permission
+```
+$ ls -l
+```
+Each file on your system has associated with it a set of permissions that are used to protect files: a file's permissions determine which users may access that file, and what type of access they have to it. There are three general classes of users:
+- The user who owns the file (`User`).
+- Users belonging to the file's defined ownership group (`Group`).
+- Everyone else (`Other`)
+In turn, for each of these classes of user, there are three types of file access:
+- The ability to look at the contents of the file (`Read`). 
+- The ability to change the contents of the file (`Write`). 
+- The ability to run the contents of the file as a program on the system (`Execute`).
+Using command line:
+- `r` for read, `w` for write, and `x` for execute;
+- `u` User , `g` Group, `o` Other, `a` All;
+- **permissions operator**: `+` allow, `-` prohibit
+- There are two ways to represent these permissions: with symbols (`alphanumeric characters`), or with `octal numbers` (the digits 0 through 7).
+
+Example: Let's say you are the owner of a file named `myfile`, and you want to set its permissions so that:
+1. the `u`ser can `r`ead, `w`rite, and e`x`ecute it;
+2. members of your `g`roup can `r`ead and e`x`ecute it; and
+3. `o`thers may only `r`ead it.
+```
+$ chmod u=rwx,g=rx,o=r myfile
+// equivalent command 
+$ chmod 754 myfile
+```
+4 stands for "read", 2 stands for "write", 1 stands for "execute", and 0 stands for "no permission." So 7 is the combination of permissions 4+2+1 (read, write, and execute), 5 is 4+0+1 (read, no write, and execute), and 4 is 4+0+0 (read, no write, and no execute).
+
 
 ***
 [Use commend line for C language](https://github.com/YiranJing/C_Language/wiki/Introduction/)
