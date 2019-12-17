@@ -20,7 +20,7 @@ Apache Spark generally performs better than `Hadoop MapReduce`. Apache Spark pro
 2. 
 
 ### Spark architecture
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark.jpg)
+![](https://octodex.github.com/images/yaktocat.png)
 
 - HDFS: Hadoop Distributed File System
 - **S3**: Amazon S3 is free (Cloud storage)
