@@ -10,7 +10,7 @@
 Spark enables applications running on Hadoop to run up to 100x faster in memory and up to 10x faster on disk. Spark achieves this by `minimising disk read/write` operations for intermediate results and storing in memory and perform disk operations only when essential. Spark achieves this using DAG, `query optimizer` and highly optimized physical execution engine.
 
 Example of query optimizer:
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/execution%20time%20spark.png)
+![](https://drive.google.com/drive/folders/1Y5Vp6SSaW_BXXjHcIrZea5Kd-o6NWjBr)
 
 #### [Spark vs. Hadoop MapReduce](https://www.xplenty.com/blog/apache-spark-vs-hadoop-mapreduce/#spark)
 Apache Spark generally performs better than `Hadoop MapReduce`. Apache Spark processes data in random access memory (RAM), while Hadoop MapReduce persists data back to the disk after a map or reduce action.
@@ -20,7 +20,7 @@ Apache Spark generally performs better than `Hadoop MapReduce`. Apache Spark pro
 2. 
 
 ### Spark architecture
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark.jpg)
+![](http://imgbox.com/jbNK37oI)
 
 - HDFS: Hadoop Distributed File System
 - **S3**: Amazon S3 is free (Cloud storage)
