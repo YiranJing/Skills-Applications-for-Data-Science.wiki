@@ -127,10 +127,24 @@ In addition, there is a register that puts an upper limit on the addresses the p
 
 
 ***
-## Virtual Memory
-The simple memory mapping scheme above was the early approach to memory management and protection. Now we use a more sophisticated (and complex) scheme that involves remapping smaller `blocks of memory` called `"pages"`.
+#### Without Vritual Memory:
+Program address = RAM address
 
-That is, there is a translation process between the address of a particular CPU instruction or piece of data of a process and the actual byte of physical memory ("RAM"). Memory addresses are no longer 'real'; the process runs inside virtual memory. Virtual memory not only keeps processes safe (because one process cannot directly read or modify another process's memory) it also allows the system to efficiently allocate and re-allocate portions of memory to different processes.
+## Virtual Memory (redirection) 
+**A more flexible way to use memory**: The simple memory mapping scheme above was the early approach to memory management and protection. Now we use a more sophisticated (and complex) scheme that involves remapping smaller `blocks of memory` called `pages`. 
+
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/virtual%20memory%20map.png)
+
+That is, there is a `translation process` between the address of a particular CPU instruction or piece of data of a process and the actual byte of physical memory ("RAM"). Memory addresses are no longer 'real'; the process runs inside virtual memory. Virtual memory not only keeps processes safe (because one process cannot directly read or modify another process's memory) it also allows the system to efficiently allocate and re-allocate portions of memory to different processes.
+
+#### By using VM, we resolve 3 problems:
+1. `Not enough memory`: we can map some program's address to disk. when we need it again, bring it to memory.
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/VM_pro1.png)
+Now, VM is going to find the oldest piece of data in memory and replace it (`page out`).
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/VM_pro1_2.png)
+2. `holes` in the address space. We can split program 3 memory. 
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/VM_pro2.png)
+3. `keep programs secure`
 
 **RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
 
@@ -139,6 +153,10 @@ There is a table in the system that `contains an entry for every page of the pro
 
 When a process requests access to data in its memory, it is the responsibility of the operating system to map the virtual address provided by the process to the physical address of the actual memory where that data is stored. 
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/virtual%20memory.png)
+
+
+
+
 
 [DBMS Storage Hierarchy](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf) P5-P6
 
