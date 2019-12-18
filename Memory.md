@@ -1,7 +1,7 @@
 #### Reference:
 1. info1112 lect w4
 2. [memory layout](https://medium.com/@shoheiyokoyama/understanding-memory-layout-4ef452c2e709)
-3. Chris' COMP2017 Notes 
+3. [](https://github.com/angrave/SystemProgramming/wiki/Virtual-Memory%2C-Part-1%3A-Introduction-to-Virtual-Memory)
 
 ### Content:
 1. Memory Introduction
@@ -25,10 +25,26 @@ In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bi
 Stack grows down and heap grows up. 
 
 Memory is divided in multiple segments. There are 4 main memory areas to concern:
-- **Stack**: for temporary variables
+- **Stack**: for **temporary** variables
 - **Heap**: for data structures
 - **Global/Static Variables**: (Contained in _static and global data_) 
 - **Code**: The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does.
+
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
+
+**Memory Leak**: The stack and the heap share the same memory space. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
+
+**Dynamic Memory**: The heap is often used to allocate big amounts of memory that are supposed to exist as long as the developer wants. That said, **it’s the _developer_’s job to control the usage of the memory on the heap**. We call this Dynamic Memory.
+
+**BSS ( Block Started by Symbol )**: `Uninitialized data segment`, often called the BSS segment. Data in this segment is initialized by the kernel to arithmetic `0` before the program starts executing. For instance, a variable declared as `static int i`; would be allocated to the BSS segment.
+
+### `data`
+The `data segment` contains initialized `global and static variables` which have a pre-defined value and can be modified. it’s divided into a `read-only` and a `read-write` space. 
+
+`global and static variables` are variables that do not change. This is a fixed region of memory. Unlike local variables are stored in stack.
+
+### `code`
+The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does. This segment is a `read-only` space.
 
 ### `stack` 
 This area is devoted to storing `all information` needed by a `function call` in a program. <br />
@@ -80,16 +96,8 @@ In particular, what happens is that we:
 
 Hence, at compile-time, _all local variables are known and pushed onto the stack_.
 
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
-
-**Memory Leak**: The stack and the heap share the same memory space. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
-
-**Dynamic Memory**: The heap is often used to allocate big amounts of memory that are supposed to exist as long as the developer wants. That said, **it’s the _developer_’s job to control the usage of the memory on the heap**. We call this Dynamic Memory.
-
-**BSS ( Block Started by Symbol )**: `Uninitialized data segment`, often called the BSS segment. Data in this segment is initialized by the kernel to arithmetic `0` before the program starts executing. For instance, a variable declared as `static int i`; would be allocated to the BSS segment.
-
 ### `Heap`
-`Heap`is dynamically allocated memory and what the `programmer can control`. Things stored here don't disappear unless freed by the programmer. This area commonly begins at the end of the `BSS` segment and grows upwards to higher memory addresses. 
+`Heap`is dynamically allocated memory and what the programmer **can control**. Things stored here don't disappear unless freed by the programmer. This area commonly begins at the end of the `BSS` segment and grows upwards to higher memory addresses. 
 
 In C, it’s managed by `malloc / new`, `free / delete`, which use the `brk` and `sbrk` system calls to adjust it’s size.
 
@@ -99,17 +107,14 @@ The allocation to the heap area occurs, in the following cases.
 - memory size is very large.
 
 #### Stack vs Heap
-The **stack is faster** because all free memory is always contiguous. Unlike heap, No list needs to keep a list of all the free memory, only one pointer to the current top of the stack. Each byte in the stack tends to be _reused very frequently_ which means it tends to be mapped to the processor’s cache, making it very fast. Therefore, we shall use stack as long as you don’t need to use heap.
+- `Stack` is used for `static memory` allocation and `Heap` for `dynamic memory` allocation, both stored in the computer's RAM.
+- The **stack is faster** because all free memory is always contiguous. Unlike heap, No list needs to keep a list of all the free memory, only one pointer to the current top of the stack. <br />
+To be specific, variables allocated on the stack are stored directly to the memory and access to this memory is very fast, When a function or a method calls another function which in turns calls another function etc., the execution of all those functions remains suspended until the very last function returns its value. The stack is always reserved in a LIFO order, the most recently reserved block is always the next block to be freed. This makes it really simple to keep track of the stack, freeing a block from the stack is nothing more than adjusting one pointer. <br />
+Variables allocated on the heap have their memory allocated at run time and accessing this memory is a bit slower. 
+and the heap size is only limited by the size of `virtual memory`. Element of the heap have `no dependencies with each other` and can always be accessed randomly at any time. You can allocate a block at any time and free it at any time. This makes it much more complex to keep track of which parts of the heap are allocated or free at any given time.
+- You can use the stack if you know exactly how much data you need to allocate before compile time and it is not too big. You can use heap if you don't know exactly how much data you will need at runtime or if you need to allocate a lot of data.
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/stack-heap.png)
 
-
-### `data`
-The `data segment` contains initialized `global and static variables` which have a pre-defined value and can be modified. it’s divided into a read-only and a read-write space. It’s divided into a read-only and a read-write space.
-
-`global and static variables` are variables that do not change. This is a fixed region of memory.
-
-
-### `code`
-The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does. This segment is a `read-only` space.
 
 ### Memory Mapping
 The problem with this is that there are many processes in the memory at the same time. How can they all be located at address `0`?
@@ -125,13 +130,15 @@ In addition, there is a register that puts an upper limit on the addresses the p
 ## Virtual Memory
 The simple memory mapping scheme above was the early approach to memory management and protection. Now we use a more sophisticated (and complex) scheme that involves remapping smaller `blocks of memory` called `"pages"`.
 
+That is, there is a translation process between the address of a particular CPU instruction or piece of data of a process and the actual byte of physical memory ("RAM"). Memory addresses are no longer 'real'; the process runs inside virtual memory. Virtual memory not only keeps processes safe (because one process cannot directly read or modify another process's memory) it also allows the system to efficiently allocate and re-allocate portions of memory to different processes.
+
+**RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
+
 ### page table
 There is a table in the system that `contains an entry for every page of the process`. This table maps the `virtual address` of the page used by the process to the physical address in the main memory or an indication that the page is currently on mass storage. The `kernel` manages this table and moves pages to and from mass storage.
 
 When a process requests access to data in its memory, it is the responsibility of the operating system to map the virtual address provided by the process to the physical address of the actual memory where that data is stored. 
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/virtual%20memory.png)
-
-**RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
 
 [DBMS Storage Hierarchy](https://github.com/chrishyland/uni-notes/blob/master/DATA3404/DATA3404.pdf) P5-P6
 
