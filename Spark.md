@@ -94,7 +94,7 @@ Dataset is a new interface added on top of RDD that provides the benefits of RDD
 We lose some optimizations than DataFrame since go a bit back to the advantage that RDDs offer. 
 
 ***
+## Spark SQL
+
 ### Tips for quiery optimization
 https://www.datacamp.com/community/tutorials/apache-spark-python
-
-
