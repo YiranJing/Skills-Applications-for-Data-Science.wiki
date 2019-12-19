@@ -13,6 +13,8 @@
 ### What is Spark
 `Apache Spark` is known as a fast, easy-to-use and general engine for big data processing that has built-in modules for streaming, SQL, Exploratory Data Analysis (EDA), feature extraction Machine Learning (ML) and graph processing. 
 
+Spark relies on a hadoop compliant filesystem to read a file.
+
 #### Resilient Distributed Dataset (RDD)
 `Fault-tolerance`(are designed to handle worker node failure) and `in-memory storage` abstraction. We don't care where the data is stored. 
 
