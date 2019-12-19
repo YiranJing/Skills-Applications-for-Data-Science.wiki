@@ -26,6 +26,9 @@ The interface between user and Kernel. Translator between human-readable and mac
 ### What is Shell?
 Since human beings aren't digital, they need an interface to interact with the operating system. Before computers had graphical displays, though, people typed instructions into a program called a **command-line shell**. Each time a command is entered, the shell runs some other programs, prints their output in human-readable form, and then displays a prompt to signal that it's ready to accept the next command. 
 
+### Terminal
+A terminal is just an application that displays the output from the shell
+
 ### Basic Commend
 - `pwd`: prints the absolute path of your current working directory
 - `ls`: list files; `ls -R`: list everything below a directory
