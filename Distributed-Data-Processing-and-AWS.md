@@ -1,18 +1,25 @@
 Content: 
-1. RDBMS for Lagardere Travel Retail
-2. Spark
+1. RDBMS
+2. Distributed DBMS
 3. AWS
 
 ***
 ### Relational Database Management System
 refers to a database that stores data in a `structured format`, It is `relational` because the values within each table are related to each other. Tables may also be related to other tables. The relational structure makes it possible to run queries across multiple tables at once.
-## RDBMS for Lagardere Travel Retail
+#### RDBMS for Lagardere Travel Retail
 ![Example of relation schema for lagardere](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/DBMS_example.jpg)
 
 The advantage of using a relational schema in Lagardere:
 1. We can save and link our **analysis** table over time.
 2. **Visualization** anything by linking Database directly to dashboard
 3. **Faster** to query/get data from TM1 since now we need much smaller table. And only few of them need to update frequently. 
+
+***
+
+## Distributed Data Processing
+Up Coming !
+
+***
 
 
 ## AWS(Amazon Web Services)
