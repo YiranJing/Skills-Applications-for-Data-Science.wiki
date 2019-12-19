@@ -43,7 +43,58 @@ Apache Spark generally performs better than `Hadoop MapReduce`. Apache Spark pro
 Spark with Python through PySpark, the `Spark Python API` that exposes the Spark programming model to Python.
 Support for: Data cleaning, EDA, ML model etc.
 
-### Spark APIs: RDD, Dataset and DataFrame
+### Key concept in PySpark
+The following concept are necessary before running Spark. 
 
-#### RDDs
+### SparkSession
+Main entry point for Spark functionality: it represents the connection to a Spark cluster and you can use it to `create RDDs` and to `broadcast` variables on that cluster. When you’re working with Spark, everything starts and ends with this SparkSession. Spark’s execution is `lazy execution`
+
+#### Lazy execution
+Lazy evaluation means the execution will not start until an `action is triggered`. 
+
+### Spark APIs: RDD, Dataset and DataFrame
+The Dataframe API was released as an abstraction on top of the RDD, followed by the Dataset API
+
+In summary: 
+1. RDD is type safety, but not optimized
+2. DataFrame is optimized (fast), but not type safety
+3. DataSet has some type safety and some optimization.
+
+When shall we use DataFrame API:
+1. When working with `structured data` and want `time-efficiency`.
+
+### RDD API (Resilient Distributed Dataset)
+It’s the original API (pretty low-level), an RDD is simply a set of Java or Scala objects representing data. 
+
+Please keep in mind that `Don’t call collect() on large RDDs`, since we might not have enough memory for it. 
+
+#### Two main characteristics:
+1. compile-time `type safety` <br  />
+Type safety means that the compiler will validate types while compiling, and throw an error if you try to assign the wrong type to a variable.
+2. lazy: Save time and memory
+
+#### Cons of RDDs: 
+1. Easy to build inefficient transformation chains. 
+2. Can not be optimized by Spark
+3. Not Very Readable: thus it’s difficult to understand what is going on when you’re working with them
+
+### DataFrame API
+DataFrame API provides you with a higher-level abstraction that allows you to `use a query language` to manipulate the data. This higher-level abstraction is a `logical plan` that represents data and a schema. Then the logical plan will be converted to a physical plan for execution, and you let Spark figure out the most efficient way to do what you want to do.
+
+#### Pros of DataFrame API
+DataFrames are optimized, faster than RDDs and Dataset API in transforming data.
+
+#### Cons of DataFrame API
+you’ve lost compile-time type safety when you work with DataFrames.
+
+### Dataset API
+Dataset is a new interface added on top of RDD that provides the benefits of RDDs (`type safety`, ability to use powerful lambda functions) with the benefits of `Spark SQL's optimized execution engine`. 
+
+#### Cons of DataSet API
+We lose some optimizations than DataFrame since go a bit back to the advantage that RDDs offer. 
+
+***
+### Tips for quiery optimization
+https://www.datacamp.com/community/tutorials/apache-spark-python
+
 
