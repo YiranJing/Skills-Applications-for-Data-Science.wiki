@@ -4,9 +4,10 @@ Content:
 3. AWS
 
 ***
-
+### Relational Database Management System
+refers to a database that stores data in a `structured format`, It is `relational` because the values within each table are related to each other. Tables may also be related to other tables. The relational structure makes it possible to run queries across multiple tables at once.
 ## RDBMS for Lagardere Travel Retail
-[Example of relation schema for lagardere](https://docs.google.com/document/d/1ISDYZ3eUWR7kaq_5nfLELK88edsqRWhUOfZlMMClQTM/edit)
+![Example of relation schema for lagardere](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/DBMS_example.jpg)
 
 The advantage of using a relational schema in Lagardere:
 1. We can save and link our **analysis** table over time.
@@ -33,7 +34,7 @@ Simple definition: A network of remote servers hosted on the Internet to store, 
 
 ### AWS Lambda Function
 AWS Lambda lets you focus on writing code and not dealing with annoying things. Just write some script (for example Python), give that code to Lambda, and it will `execute that code automatically` in the Cloud. You can `trigger` that code in a variety of ways: every minute, once a day, or when you uoload new files. The Example below is how to run a model automatically on a new dataset by using a `S3 put trigger`:
-[AWS Lambda](https://docs.google.com/document/d/1ISDYZ3eUWR7kaq_5nfLELK88edsqRWhUOfZlMMClQTM/edit)
+![AWS Lambda](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/aws%20lambda.png)
 
 
 
