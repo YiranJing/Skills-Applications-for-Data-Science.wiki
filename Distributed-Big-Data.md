@@ -38,7 +38,7 @@ Idea behind Hadoop and Spark
 refers to a database that stores data in a `structured format`, It is `relational` because the values within each table are related to each other. Tables may also be related to other tables. The relational structure makes it possible to run queries across multiple tables at once.
 
 ### Difference between Traditional/centralized DBMS and Distributed DBMS
-<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/distributedDBMS.jpg" width="1000" height="700" />
+<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/distributedDBMS.jpg" width="900" height="700" />
 
 ***
 
