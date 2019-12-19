@@ -39,10 +39,11 @@ Apache Spark generally performs better than `Hadoop MapReduce`. Apache Spark pro
 
 ***
 
-### PySpark: big data processing, analysis and ML
+## PySpark: big data processing, analysis and ML
 Spark with Python through PySpark, the `Spark Python API` that exposes the Spark programming model to Python.
 Support for: Data cleaning, EDA, ML model etc.
-#### limitation of pyspark for ML:
-1. Limited but large enough basic ML library
-2. For complicated cases, we can link it to AWS (other Cloud computing service, no-free)
+
+### Spark APIs: RDD, Dataset and DataFrame
+
+#### RDDs
 
