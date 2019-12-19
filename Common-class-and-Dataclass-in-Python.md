@@ -117,4 +117,7 @@ class SocialMedia(Document): # donot forget (parent class)
         return filter_word_counts(self.word_counts, first_char='@')
 
 ```
+## Data classes
+https://hackernoon.com/a-brief-tour-of-python-3-7-data-classes-22ee5e046517
 
+[Difference between common class and data class](https://stackoverflow.com/questions/47955263/what-are-data-classes-and-how-are-they-different-from-common-classes)
