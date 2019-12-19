@@ -4,12 +4,12 @@
 
 
 ***
+<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/bitToApplication.png" width="700" height="300" />
 
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/bitToApplication.png)
 ## Computer System
 Computer System is built by a series of layers.
 
-![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/computerSystem.png)
+<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/computerSystem.png" width="300" height="250" />
 
 - User Interface: Shell, the command line interpreter
 - Operating System: Including Windows, UnixOS(maxOS, Linux),is a special kind of program
@@ -18,6 +18,7 @@ Computer System is built by a series of layers.
 Core of OS. 
 
 <img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/kernel.png" width="300" height="250" />
+
 ***
 
 ## Shell
