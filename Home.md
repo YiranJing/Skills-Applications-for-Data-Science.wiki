@@ -1,5 +1,3 @@
-## Software Engineering for Data Science
-
 - To be a Skilled Data Scientist, Software Engineering knowledge/skills are important. 
 
 - To be a Creative Data Scientist, Research/Mathematics knowledge are important. 
@@ -8,6 +6,8 @@
 
 - To be a top Data Scientist, Passion matters.
 
+
+## Software Engineering for Data Science
 
 #### This is my self-study notes during the summer holiday (2019 Dec - 2020 Mar)
 
