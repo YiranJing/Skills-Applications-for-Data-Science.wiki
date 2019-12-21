@@ -28,3 +28,10 @@ There is nothing right or wrong. Our conclusion should be only from your experie
 6. Valuable Social Networking.
 7. Be open to seeking help.
 8. Meditation. 
+
+
+## Statistics and Mathematics for Data Science
+There are important as well for key reasons:
+1. The correct interpretation of the model and correct analysis of the risk/limitation of your model needs basic statistics and mathematics knowledge. 
+2. To do research well, we need more advanced and deeper mathematics knowledge <br />
+For example, your manager asks you to build a complex model (such as price optimization or forecast promotional sales), you have to read some paper to get ideas from others, and then apply them to your business model. In this process, your work quality/efficiency, and the final decision you make, the possible limits you find, are linked directly to your understanding of the model algorithm. But only 15% of data scientist needs to do the research. So it depends on your interests and strengths.<br />
