@@ -20,15 +20,16 @@ In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bi
 ***
 
 ## Programs in memory
-<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memory%20layout.png" width="200" height="250" />
-
-Stack grows down and heap grows up. 
+<img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memory%20layout.png" width="200" height="250" /> 
 
 Memory is divided in multiple segments. There are 4 main memory areas to concern:
-- **Stack**: for **temporary** variables
-- **Heap**: for data structures
-- **Global/Static Variables**: (Contained in _static and global data_) 
-- **Code**: The actual program instructions. What the code looks like on an assembly level. This contains all the instruction that the coder does.
+- **Stack**: for **temporary** variables. This area is `Writable` but `not Executable`.
+- **Heap**: for data structures. This area is `Writable` but `not Executable`.
+- **Global/Static Variables**: (Contained in _static and global data_), This section is `static` in size because the amount of globals is known at compile time. There are two areas to the data usually the **IBSS** (initialized basic service set) and the **UBSS**(uninitialized). This section is `Writable` but `not Executable`.
+- **Code**: The actual program instructions. What the code looks like on an `assembly level`. This contains all the instruction that the coder does. Since assembly compiles to 1's and 0's, this is where the 1's and 0's get stored.  This is the **only Executable section** of the code.
+
+- `Stack grows down` means that every time a new variable is declared, the program moves the stack pointer down to reserve space for the variable. And there is **only a certain amount of space** to which one can write
+- `Heap grows up` means that sometimes when you call `malloc` (allocate memory) that it asks the operating system to push the heap boundary upward
 
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
 
