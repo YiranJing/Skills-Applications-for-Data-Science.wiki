@@ -183,9 +183,17 @@ wc -l seasonal/*.csv | grep -v total | sort -n | head -n 1
 ```
 
 ## Environment variables
-the shell stores information in variables. Environment variables' names are conventionally written in **upper case**, and a few of the more commonly-used: `HOME`,`SHELL` (Which shell program is being used), `USER` User's ID. To get a complete list (which is quite long), you can type `set` in the shell.
+the shell stores information in variables. Environment variables are variables that the **system keeps for all processes to use**. 
 
-Use set and grep with a pipe to display the value of `HISTFILESIZE`, which determines how many old commands are stored in your command history:
+Environment variables' names are conventionally written in **upper case**, and a few of the more commonly-used: `HOME`,`SHELL` (Which shell program is being used), `USER` User's ID. 
+```
+$ echo $HOME
+/Users/yiranjing
+$ echo $PATH
+```
+You can use the `getenv` and `setenv` function in C to get or set environment variables.
+
+To get a complete list (which is quite long), you can type `set` in the shell. Use set and grep with a pipe to display the value of `HISTFILESIZE`, which determines how many old commands are stored in your command history:
 ```
 set | grep HISTFILESIZE
 ```
