@@ -50,7 +50,23 @@ In a program where you use fork, you also have to use `wait()` system call. wait
 ![example2](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/fork%20system%20call2.png)
 
 ### `exec` system call
+**`exec` make the child process execute another program**: Use exec after fork, then any lines of code after the exec call are replaced
+
 Execute a new program, **replacing** the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
+A simple example: 
+```python
+import os
+print("I'm printed once!")
+pid = os.fork()
+print("You see this line twice!")
+```
+```
+$ python example.py
+I'm printed once!
+You see this line twice!
+You see this line twice!
+```
+
 ```python
 # path: path to file containing the program
 # arg: arguments passed to process
@@ -122,10 +138,96 @@ int main(void) {
   return EXIT_SUCCESS;
 }
 ```
-`pid`: the id of `fock`, return `0` in child process, return `child id` in parent process
-`getid()`: the own id of the current process
+- `pid`: the id of `fock`, return `0` in child process, return `child id` in parent process
+- `getid()`: the own id of the current process
+- `waitpid` (or `wait`): the parent process wait for the child to finish
 
-#### "zombie" state
+#### Another tricky example:
+```c
+#include <unistd.h>
+#include <sys/types.h> 
+#include <sys/wait.h>
+#include <stdlib.h>
+#include <stdio.h>
+
+int main(int argc, char**argv) {
+  pid_t child = fork();
+  if (child == -1) return EXIT_FAILURE;
+  if (child) { /* I have a child! */
+    printf("I am parent process!\n");
+    int status;
+    waitpid(child , &status ,0);
+    return EXIT_SUCCESS;
+
+  } else { /* I am the child */
+    // exec pass in arguments as arrays
+    // Last arg must be a char pointer to NULL
+    execl("/bin/ls", "ls","-l", (char *) NULL);
+
+    // If we get to this line, something went wrong!
+    perror("exec failed!");
+  }
+}
+```
+```
+$ gcc basic.c && ./a.out
+I am parent process!
+total 76
+-rwxr-xr-x 1 user user 16800 Dec 22 05:55 a.out
+-rw-r--r-- 1 user user   608 Dec 22 05:55 basic.c
+-rw-r--r-- 1 user user     0 Dec 16 21:00 output.txt
+```
+Note that, if remove `\n` in `printf` function of parent process, then the printed content will show at the end (i.e. after child process finish). A similar example as below: 
+```python
+import os
+print(42, end = '')
+pid = os.fork()
+```
+```
+4242
+```
+but 
+```python
+import os
+print(42)
+pid = os.fork()
+```
+```
+42
+```
+The reason is that the `print` line is executed only once however notice that the printed contents is not flushed to standard out (there's no newline printed, we didn't change the buffering mode). The o_utput text is therefore still in process memory_ waiting to be sent. When fork() is executed the entire process memory is duplicated including the buffer. Thus the child process starts with a non-empty output buffer which will be flushed when the program exits.
+
+#### `file system` and `exec`
+```c
+#include <unistd.h>
+#include <stdio.h> // puts defined here
+#include <fcntl.h> // O_CREAT, O_APPEND etc. defined here
+
+int main() {
+   close(1); // close standard out
+   
+   // open: will use the lowest available file descriptor (i.e. 1) ; 
+   // so standard out now goes to the log file.
+   open("log.txt", O_RDWR | O_CREAT | O_APPEND, S_IRUSR | S_IWUSR);
+   
+   puts("Captain's log");
+   chdir("/usr/include"); // Change the current directory to /usr/include
+   execl("/bin/ls", /* Remaining items sent to ls*/ "/bin/ls", ".", (char *) NULL); // "ls ."
+   perror("exec failed"); // We don't expect to get here - if we did then exec failed.
+   return 0; // Not expected
+}
+```
+
+#### fork bomb
+A 'fork bomb' is when you attempt to create an infinite number of processes. A simple example is shown below:
+```python
+while(True){ fork(); }
+```
+Comment: System administrators don't like fork-bombs and may set upper limits on the number of processes each user can have or may revoke login rights because it creates a disturbance in the force for other users' programs. 
+
+***
+
+### "zombie" state
 If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process waits for it.
 
 To be more detail, a zombie process is a process that has completed execution (via the `exit` system call) but **still has an entry in the process table**: it is a process in the `Terminated state`. This occurs for the child processes, where the **entry is still needed to allow the parent process to read its child's exit status**: once the exit status is read via the wait system call, the zombie's entry is removed from the process table.
