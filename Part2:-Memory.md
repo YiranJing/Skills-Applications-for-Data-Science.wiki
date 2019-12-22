@@ -33,16 +33,18 @@ Memory is divided in multiple segments. There are 4 main memory areas to concern
 
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
 
-**Memory Leak**: Memory leak occurs when programmers create a memory in heap and forget to delete(free) it. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
+**Memory Leak**: Memory leak occurs when programmers create a memory in heap and forget to delete(free) it. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed.
+
+ 
 ```c
 #include <stdlib.h> 
 /* Function with memory leak */  
 void f() 
 { 
-   int *ptr = (int *) malloc(sizeof(int)); 
+   int *ptr = (int *) malloc(sizeof(int)); // a local variable that goes out of scope at the end of the function
    /* Do some work */
    return; /* Return without freeing ptr*/
-} 
+} // ptr not valid outside, no way to access malloc-ed memory, so waste memory space 
 
 /* Function without memory leak */
 void f() 
