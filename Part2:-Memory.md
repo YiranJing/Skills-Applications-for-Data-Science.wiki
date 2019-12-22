@@ -33,7 +33,26 @@ Memory is divided in multiple segments. There are 4 main memory areas to concern
 
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/memoryLayoutC.jpg)
 
-**Memory Leak**: The stack and the heap share the same memory space. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
+**Memory Leak**: Memory leak occurs when programmers create a memory in heap and forget to delete(free) it. It’s our responsibility to free memory on the heap. The objects on the heap lead to memory leaks if they are not freed. 
+```c
+#include <stdlib.h> 
+/* Function with memory leak */  
+void f() 
+{ 
+   int *ptr = (int *) malloc(sizeof(int)); 
+   /* Do some work */
+   return; /* Return without freeing ptr*/
+} 
+
+/* Function without memory leak */
+void f() 
+{ 
+   int *ptr = (int *) malloc(sizeof(int)); 
+   /* Do some work */
+   free(ptr); 
+   return; 
+} 
+```
 
 **Dynamic Memory**: The heap is often used to allocate big amounts of memory that are supposed to exist as long as the developer wants. That said, **it’s the _developer_’s job to control the usage of the memory on the heap**. We call this Dynamic Memory.
 
