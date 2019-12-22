@@ -1,10 +1,10 @@
 - To be a Skilled Data Scientist, Software Engineering knowledge/skills are important. 
-
 - To be a Creative Data Scientist, Research/Mathematics knowledge are important. 
-
 - To be a (business) Valuable Data Scientist, Real job experience and soft skills are important. 
+- To be a Top Data Scientist, Passion matters. 
 
-- To be a Top Data Scientist, Passion matters. But the key pre-assumption is you truly know who you are and what you want to be. 
+Passion has a strong positive correlation with our desire, interest, talent, and social environment. <br/>
+**Hear the voice of our soul and intuition**. 
 
 ### 
 
