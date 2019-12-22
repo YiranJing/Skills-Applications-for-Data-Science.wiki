@@ -49,6 +49,15 @@ A child process is created as its _**parent process’s copy**_ and inherits mos
 In a program where you use fork, you also have to use `wait()` system call. wait() system call is used to wait in the parent process for the child process to finish. To finish a child process, the `exit()` system call is used in the child process.
 ![example2](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/fork%20system%20call2.png)
 
+#### fork-exec-wait pattern
+A common programming pattern is to call **`fork` followed by `exec` and `wait`**. 
+1. The original process calls fork, which creates a child process. 
+2. The child process then uses exec to start execution of a new program. 
+3. Meanwhile the parent uses wait (or waitpid) to wait for the child process to finish. See below for a complete code example.
+
+#### environment variables meaning to parent/child
+Well each process gets its own dictionary of environment variables that are copied over to the child. Meaning, if the parent changes their environment variables it won't be transferred to the child and vice versa. This is important in the fork-exec-wait trilogy if you want to exec a program with different environment variables than your parent (or any other process).
+
 ### `exec` system call
 **`exec` make the child process execute another program**: Use exec after fork, then any lines of code after the exec call are replaced
 
@@ -109,11 +118,11 @@ In C:
 #include <unistd.h>
 
 void childTask() {
-  printf("Hello World\n");
+  printf("Child Task \n");
 }
  
 void parentTask() {
-  printf("Main task.\n");
+  printf("parnet Task \n");
 }
  
 int main(void) {
@@ -141,6 +150,16 @@ int main(void) {
 - `pid`: the id of `fock`, return `0` in child process, return `child id` in parent process
 - `getid()`: the own id of the current process
 - `waitpid` (or `wait`): the parent process wait for the child to finish
+```
+$ gcc basic.c && ./a.out
+Parent => PID: 85
+parnet Task
+Waiting for child process to finish.
+Child => PPID: 85 PID: 86
+Child Task
+Child process finished.
+```
+From the example above, you can find that: In the `child calling getppid()` will give the same result as calling `getpid() in the parent`.
 
 #### Another tricky example:
 ```c
@@ -228,10 +247,15 @@ Comment: System administrators don't like fork-bombs and may set upper limits on
 ***
 
 ### "zombie" state
-If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process waits for it.
+#### Good parents don't let their children become zombies!s for it
+If a child process terminates and the parent is not "waiting" for it, then it enters the "zombie" state until the parent process wait.
 
 To be more detail, a zombie process is a process that has completed execution (via the `exit` system call) but **still has an entry in the process table**: it is a process in the `Terminated state`. This occurs for the child processes, where the **entry is still needed to allow the parent process to read its child's exit status**: once the exit status is read via the wait system call, the zombie's entry is removed from the process table.
 
+#### What would be effect of too many zombies?
+Eventually there would be insufficient space in the kernel process table to create a new processes. Thus fork() would fail and could make the system difficult / impossible to use - for example just logging in requires a new process!
+
+***
 
 #### `ps` discover what processes are running at any one time
 To count the number of processes in the system:
