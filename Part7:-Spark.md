@@ -101,6 +101,15 @@ Dataset is a new interface added on top of RDD that provides the benefits of RDD
 #### Cons of DataSet API
 We lose some optimizations than DataFrame since go a bit back to the advantage that RDDs offer. 
 
+### Apache Arrow
+```
+pip install pyarrow
+```
+Apache Arrow is an in-memory columnar data format that is used in Spark to efficiently transfer data between JVM and Python processes. This currently is most beneficial to Python users that work with Pandas/NumPy data.
+
+Arrow is available as an optimization when converting a Spark DataFrame to a Pandas DataFrame using the call `toPandas()` and when creating a Spark DataFrame from a Pandas DataFrame with `createDataFrame(pandas_df)`. 
+
+[Functions in pyarraw](https://spark.apache.org/docs/latest/sql-pyspark-pandas-with-arrow.html)
 
 ***
 Algorithm In Spark
