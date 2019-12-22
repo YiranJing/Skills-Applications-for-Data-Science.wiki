@@ -101,6 +101,55 @@ Dataset is a new interface added on top of RDD that provides the benefits of RDD
 #### Cons of DataSet API
 We lose some optimizations than DataFrame since go a bit back to the advantage that RDDs offer. 
 
+
+***
+Algorithm In Spark
+## Transformation & Action
+### `Map` vs `FlatMap`
+In the Map or FlatMap, operation developer can define his own `custom business logic`. The same logic will be applied to `all` the elements of RDD. It applies to each element of RDD and it returns the result as new RDD. 
+
+- But in `Map`, Map transforms an RDD of length N into another RDD of length N. The input and output RDDs will typically have the same number of records.
+- `FlatMap` FlatMap allows returning `0, 1 or more elements` from map function. flatMap() transforms an RDD of length N into another RDD of length M.
+
+### `Group` and `Cogroup`
+The GROUP and COGROUP operators are identical but GROUP is used in statements involving one relation and COGROUP is used in statements involving two or more relations.
+```python
+"""
+Equivalent to full outer join
+"""
+val myrdd1 = sc.parallelize(List((1,"physics"),(2,"sanskrit"),(3,"hindi"),(4,"ohysical"),(6,"computer")))
+val myrdd2 = sc.parallelize(List((4,"english"),(5,"arts"),(6,"social"),(1,"bio"),(1,"chemistry")))
+val result = myrdd1.cogroup(myrdd2)
+result.collect
+```
+
+***
+## Suggestions using spark
+### Use Spark DataFrames
+As you already read above, Spark DataFrames are optimized and therefore also faster than RDDs. Especially when you’re working with `structured data`(e.g. csv), you should really consider switching your RDD to a DataFrame.
+
+### Don’t call collect() on large RDDs
+By calling collect() on any RDD, you drag data back into your applications from the nodes. Each RDD element will be copy onto the single driver program, which will run out of memory and crash.
+
+Other functions that you can use to inspect your data are `take()`, but also `countByKey()`, `countByValue()` or `collectAsMap()` can help you out. If you really need to take a look at the complete data, you can always write out the RDD to files or export it to a database that is large enough to keep your data.
+
+### Filter/Reduce Your RDD Before Joining
+You have a responsibility to build `efficient transformation chains`, too. Taking care of the efficiency is also a way of tuning your Spark jobs’ efficiency and performance. The join operation is one of the most expensive operations that you can use in Spark, so that’s why it makes sense to be wary of this. When you reduce the data before the join, you avoid shuffling your data around too much.
+
+### Avoid groupByKey() on large RDDs
+When you use groupByKey(), all `key-value pairs` are shuffled around in the cluster. A lot of unnecessary data is being transferred over the network. Additionally, this also means that if more data is shuffled onto a single machine than can fit in memory, the data will be spilled to disk. This heavily impacts the performance of your Spark job.
+
+When you make use of reduceByKey(), for example, `sort` the pairs with the same key are already combined before the data is shuffled. Next, the `reduce function` is called again so that all the values from each partition are reduced.
+
+### Broadcast Variables
+Broadcast variables is a kind of `shared variable` allow the programmer to keep a read-only variable cached on each machine rather than shipping a copy of it with tasks. They can be used, for example, to give every node a copy of a large input dataset in an efficient manner. Spark also attempts to distribute broadcast variables using efficient broadcast algorithms to reduce communication cost.
+
+Spark automatically broadcasts the common data needed by tasks within each stage. This means that explicitly creating broadcast variables is only useful when tasks across multiple stages need the same data or when caching the data in deserialized form is important.
+
+### Avoid flatmap(), join() and groupBy() Pattern
+When you have two datasets that are grouped by key and you want to join them, but still keep them grouped, use `cogroup()` instead of the above pattern.
+
+
 ***
 ## Spark SQL
 
