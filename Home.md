@@ -4,8 +4,9 @@
 
 - To be a (business) Valuable Data Scientist, Real job experience and soft skills are important. 
 
-- To be a top Data Scientist, Passion matters.
+- To be a Top Data Scientist, Passion matters. But the key pre-assumption is you truly know who you are and what you want to be. 
 
+### 
 
 ## Software Engineering for Data Science
 
