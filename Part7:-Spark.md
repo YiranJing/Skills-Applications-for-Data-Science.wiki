@@ -9,6 +9,7 @@
 - Spark can have lower memory consumption and can process more data than laptop’s memory size, as it does not require loading the entire data set into memory before processing.
 - Pandas UDFs in Spark 2.3 significantly boosted PySpark performance by combining Spark and Pandas. 
 
+[Clean data](https://hackingandslacking.com/cleaning-pyspark-dataframes-1a3f5fdcedd1)
 
 ### Spark architecture
 ![Spark architecture](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark.jpg)
