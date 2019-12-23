@@ -2,6 +2,8 @@
 
 [Guide to install Spark on PC](https://www.datacamp.com/community/tutorials/apache-spark-tutorial-machine-learning?utm_source=adwords_ppc&utm_campaignid=898687156&utm_adgroupid=48947256715&utm_device=c&utm_keyword=&utm_matchtype=b&utm_network=g&utm_adpostion=1t1&utm_creative=332602034343&utm_targetid=aud-299261629574:dsa-473406582395&utm_loc_interest_ms=&utm_loc_physical_ms=9071791&gclid=Cj0KCQiA89zvBRDoARIsAOIePbDGx6q0HtNTsOSXOw6IW_Hat2x3SRJjXsXps2dujrAtzm-_rI3bmsEaAkBLEALw_wcB#install)
 
+[pyspark.sql module¶](https://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf)
+
 [Benchmarking Apache Spark on a Single Node Machine](https://databricks.com/blog/2018/05/03/benchmarking-apache-spark-on-a-single-node-machine.html): <br />
 - Spark can often be faster, due to parallelism, than single-node PyData tools.
 - Spark can have lower memory consumption and can process more data than laptop’s memory size, as it does not require loading the entire data set into memory before processing.
