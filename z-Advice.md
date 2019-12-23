@@ -20,6 +20,8 @@ There are important as well for key reasons:
 2. To do research well, we need more advanced and deeper mathematics knowledge <br />
 For example, your manager asks you to build a complex model (such as price optimization or forecast promotional sales), you have to read some paper to get ideas from others, and then apply them to your business model. In this process, your work quality/efficiency, and the final decision you make, the possible limits you find, are linked directly to your understanding of the model algorithm. But only 15% of data scientist needs to do the research. So it depends on your interests and strengths.<br />
 
+***
+
 ## Advice
 1. Know what you like
 2. Know what you are good at
@@ -33,3 +35,12 @@ There is nothing right or wrong. Our conclusion should be only from your experie
 6. Valuable Social Networking.
 7. Be open to seeking help.
 8. Meditation. 
+
+***
+
+To find our passion:
+Think about what we want to be, do, and have. Think about it often until we are very clear about this.
+Listen to the truth of our soul.
+Listen to the feelings of our heart.
+Try/do/insist on whatever we want. Life is creation and experience, nothing else.
+The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgements.
