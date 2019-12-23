@@ -44,3 +44,5 @@ There is nothing right or wrong. Our conclusion should be only from your experie
 - Listen to the feelings of our heart.
 - Try/do/insist on whatever we want. Life is creation and experience, nothing else.
 - The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgements.
+
+Know and understand that there will be challenges and difficult times. Don’t try to avoid them. Welcome them. Gratefully… Seek to see no one, and nothing, as the enemy – or even the problem. Cultivate the technique of seeing all problems as opportunities. **Opportunities to be, and decide, Who You Really Are**.
