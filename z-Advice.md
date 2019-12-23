@@ -38,9 +38,9 @@ There is nothing right or wrong. Our conclusion should be only from your experie
 
 ***
 
-To find our passion:
-Think about what we want to be, do, and have. Think about it often until we are very clear about this.
-Listen to the truth of our soul.
-Listen to the feelings of our heart.
-Try/do/insist on whatever we want. Life is creation and experience, nothing else.
-The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgements.
+### To find our passion:
+- Think about what we want to be, do, and have. Think about it often until we are very clear about this.
+- Listen to the truth of our soul.
+- Listen to the feelings of our heart.
+- Try/do/insist on whatever we want. Life is creation and experience, nothing else.
+- The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgements.
