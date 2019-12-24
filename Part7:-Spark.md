@@ -1,8 +1,12 @@
 ## Spark
 
+Spark is a platform for cluster computing. Spark lets you spread data and computations over clusters with multiple nodes (think of each node as a separate computer). Splitting up your data makes it easier to work with very large datasets because each node only works with a small amount of data.
+
+As each node works on its own subset of the total data, it also carries out a part of the total calculations required, so that both data processing and computation are performed in parallel over the nodes in the cluster. It is a fact that `parallel computation` can make certain types of programming tasks much faster. However, with greater computing power comes greater complexity.
+
 [Guide to install Spark on PC](https://www.datacamp.com/community/tutorials/apache-spark-tutorial-machine-learning?utm_source=adwords_ppc&utm_campaignid=898687156&utm_adgroupid=48947256715&utm_device=c&utm_keyword=&utm_matchtype=b&utm_network=g&utm_adpostion=1t1&utm_creative=332602034343&utm_targetid=aud-299261629574:dsa-473406582395&utm_loc_interest_ms=&utm_loc_physical_ms=9071791&gclid=Cj0KCQiA89zvBRDoARIsAOIePbDGx6q0HtNTsOSXOw6IW_Hat2x3SRJjXsXps2dujrAtzm-_rI3bmsEaAkBLEALw_wcB#install)
 
-[pyspark.sql module¶](https://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf)
+[pyspark.sql module](https://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf)
 
 [Benchmarking Apache Spark on a Single Node Machine](https://databricks.com/blog/2018/05/03/benchmarking-apache-spark-on-a-single-node-machine.html): <br />
 - Spark can often be faster, due to parallelism, than single-node PyData tools.
@@ -22,7 +26,7 @@
 ### What is Spark
 `Apache Spark` is known as a fast, easy-to-use and general engine for big data processing that has built-in modules for streaming, SQL, Exploratory Data Analysis (EDA), feature extraction Machine Learning (ML) and graph processing. 
 
-Spark relies on a hadoop compliant filesystem to read a file.
+Spark relies on a Hadoop compliant filesystem to read a file.
 
 #### Resilient Distributed Dataset (RDD)
 `Fault-tolerance`(are designed to handle worker node failure) and `in-memory storage` abstraction. We don't care where the data is stored. 
@@ -55,10 +59,18 @@ Spark with Python through PySpark, the `Spark Python API` that exposes the Spark
 Support for: Data cleaning, EDA, ML model etc.
 
 ### Key concept in PySpark
-The following concept are necessary before running Spark. 
 
 ### SparkSession
 Main entry point for Spark functionality: it represents the connection to a Spark cluster and you can use it to `create RDDs` and to `broadcast` variables on that cluster. When you’re working with Spark, everything starts and ends with this SparkSession. Spark’s execution is `lazy execution`
+
+### `SparkContext` Creating the connection
+The first step in using Spark is connecting to a `cluster`. Creating the connection is as simple as creating an instance of the SparkContext class.
+
+**We can think of the SparkContext as your connection to the cluster and the SparkSession as your interface with that connection.**
+
+In practice, the `cluster` will be hosted on a remote machine that's connected to all other nodes. There will be one computer, called the `master` that manages splitting up the data and the computations. The master is connected to the rest of the computers in the cluster, which are called `worker`. The master sends the workers data and calculations to run, and they send their results back to the master. We can choice:
+1. Run a cluster locally (local computer)
+2. Connecting to another computer (Super-power calculation ability)
 
 #### Lazy execution
 Lazy evaluation means the execution will not start until an `action is triggered`. 
@@ -134,6 +146,12 @@ val myrdd2 = sc.parallelize(List((4,"english"),(5,"arts"),(6,"social"),(1,"bio")
 val result = myrdd1.cogroup(myrdd2)
 result.collect
 ```
+
+### Put a pandas DataFrame into a Spark cluster
+
+- using the `.sql()` method: save it as a `temporary table`
+- using the `.createTempView()` Spark DataFrame method
+![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark_figure1.png)
 
 ***
 ## Suggestions using spark
