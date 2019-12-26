@@ -3,8 +3,6 @@ Content:
 2. Distributed Big-Data Analysis
 2. Distributed Data Processing 
 3. Distributed Data Flow Platforms
-4. AWS
-
 ***
 ### Relational Schema Example  for Lagardere Travel Retail
 ![Example of relation schema for lagardere](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/DBMS_example.jpg)
@@ -87,36 +85,4 @@ AWS can leverage Amazon S3 as your data layer for Hadoop. Amazon S3 is highly sc
 We are now looking towards alternative platforms for data processing.
 
 ### [Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Spark)
-
-
-
-***
-
-
-## AWS(Amazon Web Services)
-The biggest provider of cloud services.
-####  What is "the cloud"?
-Simple definition: A network of remote servers hosted on the Internet to store, manage, and process data, rather than a local server or a personal computer.
-####  Cloud Providers
-- Amazon AWS
-- Microsoft Azure
-- Google
-
-### Main service provided by AWS
-- `Elastic Bean Stalk` - configure and deploy applications 
-- `S3` - Simple Storage Service
-- `Databases` - relational, NoSQL etc
-
-### Amazon SageMaker
-- jupyter notebook for building and deploy models (Not free, but fast, Cloud computing)
-
-### AWS Lambda Function
-AWS Lambda lets you focus on writing code and not dealing with annoying things. Just write some script (for example Python), give that code to Lambda, and it will `execute that code automatically` in the Cloud. You can `trigger` that code in a variety of ways: every minute, once a day, or when you uoload new files. The Example below is how to run a model automatically on a new dataset by using a `S3 put trigger`:
-![AWS Lambda](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/aws%20lambda.png)
-
-
-
-#### Security Services
-All the services are available via the internet and access must be controlled. Cloud services usually provide sophisticated security services to manage the access.
-
 
