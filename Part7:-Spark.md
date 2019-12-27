@@ -24,6 +24,8 @@ Amazon EMR makes deploying Spark and Hadoop easy and cost-effective.
 - [What is AWS EMR and how to use it](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS-Application-in-DS)
 
 [SageMaker Spark](https://github.com/aws/sagemaker-spark/blob/master/README.md)
+[Amazon SageMaker PySpark](https://github.com/aws/sagemaker-spark/tree/master/sagemaker-pyspark-sdk)
+
 #### Example of using S3 Select with Spark on Amazon EMR
 **S3 Select**: With S3 Select, you can use a simple `SQL expression` to return only the data from the store you’re interested in, instead of retrieving the entire object. [Details](https://aws.amazon.com/blogs/aws/s3-glacier-select/). We shall consider using S3 Select if :
 - Your query filters out more than half of the original data set.
