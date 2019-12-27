@@ -47,6 +47,9 @@ A powerful ML tools for time series forecasting. It can combine time series data
 
 ***
 ## Amazon EMR 
+### Motivation:
+Amazon EMR makes deploying Spark and Hadoop easy and cost effective.
+### what is EMR? 
 EMR provides a **managed Hadoop framework** that makes it easy, fast, and cost-effective to process vast amounts of data across dynamically scalable Amazon EC2 instances, we can then run distributed frameworks such as `Apache Spark` in EMR, and interact with data in other AWS data stores such as `Amazon S3`.
 - [A 3 mins video of Amazon EMR introduction](https://www.youtube.com/watch?v=QuwaBOESGiU) 🌟Watch this can give you a quick understanding of the benefit of Amazon EMR for Spark/hadoop application.
 - [Price](https://aws.amazon.com/emr/pricing/?nc=sn&loc=4)
