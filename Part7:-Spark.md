@@ -8,12 +8,21 @@ As each node works on its own subset of the total data, it also carries out a pa
 
 [pyspark.sql module](https://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf)
 
+
+***
+### Method 1: Local computing 
 [Benchmarking Apache Spark on a Single Node Machine](https://databricks.com/blog/2018/05/03/benchmarking-apache-spark-on-a-single-node-machine.html): <br />
 - Spark can often be faster, due to parallelism, than single-node PyData tools.
 - Spark can have lower memory consumption and can process more data than laptop’s memory size, as it does not require loading the entire data set into memory before processing.
 - Pandas UDFs in Spark 2.3 significantly boosted PySpark performance by combining Spark and Pandas. 
 
 [Example codes](https://github.com/YiranJing/Software-Engineering-for-Data-Science/tree/master/spark)
+
+### Method 2: Amazon EMR (Recommend)
+### Motivation:
+Amazon EMR makes deploying Spark and Hadoop easy and cost-effective.
+
+***
 
 ### Spark architecture
 ![Spark architecture](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark.jpg)
