@@ -48,7 +48,7 @@ A powerful ML tools for time series forecasting. It can combine time series data
 ***
 ## Amazon EMR 
 A cloud-native big data platform for processing vast amounts of data quickly and cost-effectively at scale. Using open source tools such as `Apache Spark`, `hadoop`, coupled with the dynamic scalability of `Amazon EC2` and scalable storage of `Amazon S3`. 
-- [Detailed Introduction](https://aws.amazon.com/emr/)
+- [A 3 mins video of Amazon EMR introduction](https://www.youtube.com/watch?v=QuwaBOESGiU) 🌟Watch this can give you a quick understanding of the benefit of Amazon EMR for Spark/hadoop application.
 - [Price](https://aws.amazon.com/emr/pricing/?nc=sn&loc=4)
 
 [Using S3 Select with Spark to Improve Query Performance](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-s3select.html) 
