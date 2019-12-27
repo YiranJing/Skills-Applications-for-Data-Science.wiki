@@ -1,0 +1,52 @@
+### Content: 
+1. AWS introduction
+1. AWS Sagemaker
+2. AWS Lambda
+3. AWS Forcast for time-series forcast
+4. AWS EMR for Spark application
+
+
+***
+## AWS(Amazon Web Services)
+The biggest provider of cloud services.
+####  What is "the cloud"?
+Simple definition: A network of remote servers hosted on the Internet to store, manage, and process data, rather than a local server or a personal computer.
+####  Cloud Providers
+- Amazon AWS
+- Microsoft Azure
+- Google
+
+### Main service provided by AWS
+- `Elastic Bean Stalk` - configure and deploy applications 
+- `S3` - Simple Storage Service
+- `Databases` - relational, NoSQL etc
+
+***
+
+## Amazon SageMaker
+- jupyter notebook for building and deploy models (Not free, but fast, Cloud computing)
+
+[My notes of training and deploy model using Sagemaker](https://github.com/YiranJing/AWS-application/blob/master/AWS_SageMaker_CustomerChurn/SageMakerNotes/TrainDeployBuildinModel.pdf)
+***
+
+## AWS Lambda Function
+AWS Lambda lets you focus on writing code and not dealing with annoying things. Just write some script (for example Python), give that code to Lambda, and it will `execute that code automatically` in the Cloud. You can `trigger` that code in a variety of ways: every minute, once a day, or when you uoload new files. The Example below is how to run a model automatically on a new dataset by using a `S3 put trigger`:
+![AWS Lambda](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/aws%20lambda.png)
+
+[My notes and coding example of lambda function to call batch transformation](https://github.com/YiranJing/AWS-application/blob/master/AWS_lambda_callBatch_CustomerChurn/Lambda_Function_Batch_notes.pdf)
+
+[My notes and coding example of lambda function using in-point transformation](https://github.com/YiranJing/AWS-application/blob/master/AWS_lambda_Inpoint_CustomerChurn/Lambda_Function_Notes.pdf)
+
+***
+
+## AWS forecast
+A powerful ML tools for time series forecasting. It can combine time series data with cross-sectional data, and holiday effect. Moreover, it supports some advanced ML algorithms, such as [deepAR](https://docs.aws.amazon.com/forecast/latest/dg/aws-forecast-recipe-deeparplus.html#aws-forecast-recipe-deeparplus-how-it-works). 
+
+[My notes and coding example of AWS forecast](https://github.com/YiranJing/AWS-application/tree/master/AWS_Forecast_GolfwithWeather) 
+
+
+***
+## Amazon EMR 
+A cloud-native big data platform for processing vast amounts of data quickly and cost-effectively at scale. Using open source tools such as `Apache Spark`, `hadoop`, coupled with the dynamic scalability of `Amazon EC2` and scalable storage of `Amazon S3`. [Price](https://aws.amazon.com/emr/pricing/?nc=sn&loc=4)
+
+[Using S3 Select with Spark to Improve Query Performance](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-spark-s3select.html) 
