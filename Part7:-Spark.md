@@ -22,7 +22,9 @@ As each node works on its own subset of the total data, it also carries out a pa
 ### Motivation:
 Amazon EMR makes deploying Spark and Hadoop easy and cost-effective.
 - [What is AWS EMR and how to use it](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS-Application-in-DS)
-***
+
+#### Example of using S3 Select with Spark on Amazon EMR
+**S3 Select**: With S3 Select, you can use a simple `SQL expression` to return only the data from the store you’re interested in, instead of retrieving the entire object. [Details](https://aws.amazon.com/blogs/aws/s3-glacier-select/)
 
 ## Spark architecture
 ![Spark architecture](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/spark.jpg)
