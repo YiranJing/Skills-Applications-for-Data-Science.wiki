@@ -1,3 +1,4 @@
+(Not finish)
 ## Soft skills are the 
 
 This Wiki is focus-on hard-skills for DS, but from my personal perspective, the `soft skills` (**Problem-solving skills**, communication, story-telling, corporation, creativity, curiosity etc.) actually 
