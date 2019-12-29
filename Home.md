@@ -1,19 +1,36 @@
+# Software Engineering and Industry Applications for Data Science
+
+
 - To be a Skilled Data Scientist, Software Engineering knowledge/skills are important. 
 - To be a Creative Data Scientist, Research/Mathematics knowledge are important. 
 - To be a (business) Valuable Data Scientist, Real job experience and soft skills are important. 
 - To be a Top Data Scientist, Passion matters. 
 
+#### To find our passion:
+- Think about what we want to be, do, and have. Think about it often until we are very clear about this.
+- Listen to the true feelings of our hearts, which is the voice of our soul. 
+- Try/do/insist on whatever we want. Life is creation and experience, nothing else.
+- The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgments. 
 ***
 
+## Contents:
+### Part1: Software Engineering for Data Science
+1. [Shell](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part1:-Shell)
+2. [Memory](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part2:-Memory)
+3. [Process](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part3:-Process)
+4. [Unit testing & Documentation in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part4:-Maintainability:-Unit-testing-&-Documentation)
+5. [(Data)Class in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python])
+6. [Distributed Big Data](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part6:-Distributed-Big-Data)
+7. [(Py)Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part7:-Spark)
+8. [Query Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part8:-Query-Optimization)
+9. [AWS](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS)
+### Part2: Industry Applications (selected complex cases during my intern) related to Data Science
+1. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
+2. Transcation Classification in fintech industry
 
-### To find our passion:
-- Think about what we want to be, do, and have. Think about it often until we are very clear about this.
-- Listen to the truth of our soul. 
-- Listen to the feelings of our heart. 
-- Try/do/insist on whatever we want. Life is creation and experience, nothing else.
-- The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgements. 
-
-
+### Part3: Soft Skills for data science
+1. [Soft Skills](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Soft-skills)
+2. [Advice](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/z-Advice)
 ***
 
 ## Software Engineering for Data Science
