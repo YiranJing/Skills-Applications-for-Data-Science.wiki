@@ -9,6 +9,7 @@
 3. [Memory management of C Programs](https://github.com/YiranJing/C_Language/wiki/Memory-Management)
 4. Virtual Memory
 5. Scheduler
+6. Bit operation
 
 ***
 
@@ -218,3 +219,47 @@ nice -N command
 ```
 This will add N to the priority of the command when it runs.
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/scheduler.png)
+
+
+***
+## Bit operation
+```python
+a = 60            # 60 = 0011 1100 
+b = 13            # 13 = 0000 1101 
+c = 0
+"""
+& And:
+Operator copies a bit to the result if it exists in both operands
+"""
+c = a & b;        # 12 = 0000 1100
+
+"""
+| OR
+copies a bit if it exists in either operand.
+"""
+c = a | b;        # 61 = 0011 1101 
+
+"""
+^ XOR
+copies the bit if it is set in one operand but not both.
+"""
+c = a ^ b;        # 49 = 0011 0001
+
+"""
+~ Ones Complement
+Opposite input.
+"""
+c = ~a;           # -61 = 1100 0011
+
+"""
+<< Left Shift
+moved left by the number of bits specified by the right operand.
+"""
+c = a << 2;       # 240 = 1111 0000
+
+"""
+>> Right Shift
+"""
+c = a >> 2;       # 15 = 0000 1111
+
+```
