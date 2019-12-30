@@ -18,6 +18,7 @@
 1. [Shell](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part1:-Shell)
 2. [Memory](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part2:-Memory)
 3. [Process](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part3:-Process)
+3. [File System](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part10:-File-System)
 4. [Unit testing & Documentation in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part4:-Maintainability:-Unit-testing-&-Documentation)
 5. [(Data)Class in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python])
 6. [Distributed Big Data](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part6:-Distributed-Big-Data)
