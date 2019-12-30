@@ -1,9 +1,9 @@
 # Software Engineering and Industry Applications for Data Science
 
 
-- Skilled Data Scientist: Software Engineering knowledge/skills are important. 
-- Creative Data Scientist: Research/Mathematics knowledge are important. 
-- (business) Valuable Data Scientist: Job/Application experience and **Problem-Solving Skills** are important. 
+- Skilled Data Scientist: Software Engineering knowledge/skills. 
+- Creative Data Scientist: Research/Mathematics knowledge. 
+- (Business) Valuable Data Scientist: Job/Application experience and **Problem-Solving Skills**. 
 - Top Data Scientist: Passion matters. 
 
 #### To find our passion:
