@@ -15,7 +15,7 @@ A program is stored on the persistent storage (eg disk) in a file. When a progra
 The image is read into some free memory and the associated `metadata structures` are created. <br />
 Lastly, the operating system starts the process executing.
  
-`system call`: manage processes<br />
+### `system call`: manage processes<br />
 A system call is a programmatic way in which a computer program requests a service from the kernel of the operating system it is executed on. A system call is a way for programs to **interact with the operating system**. <br />
 That is, System call provides the services of the operating system to the user programs via Application Program Interface(API). System calls are the only entry points into the kernel system. All programs needing resources must use system calls.
 ![system call](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/system_call.png)
