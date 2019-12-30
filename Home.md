@@ -1,16 +1,15 @@
 # Software Engineering and Industry Applications for Data Science
 
 
-- To be a Skilled Data Scientist, Software Engineering knowledge/skills are important. 
-- To be a Creative Data Scientist, Research/Mathematics knowledge are important. 
-- To be a (business) Valuable Data Scientist, Real job experience and soft skills are important. 
-- To be a Top Data Scientist, Passion matters. 
+- Skilled Data Scientist: Software Engineering knowledge/skills are important. 
+- Creative Data Scientist: Research/Mathematics knowledge are important. 
+- (business) Valuable Data Scientist: Job/Application experience and **Problem-Solving Skills** are important. 
+- Top Data Scientist: Passion matters. 
 
 #### To find our passion:
-- Think about what we want to be, do, and have. Think about it often until we are very clear about this.
-- Listen to the true feelings of our hearts, which is the voice of our soul. 
-- Try/do/insist on whatever we want. Life is creation and experience, nothing else.
-- The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgments. 
+- Listen to the true feelings of our hearts, which is the voice of our soul. Think about what we want to be, do, and have. Think about it often until we are very clear about this.
+- Try/do/insist on whatever we want. Life is creation and experience, nothing else. The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgments. 
+- The habit of Self-Exploration: Meditation & Reading & Writing & Body exercise.
 ***
 
 ## Contents:
