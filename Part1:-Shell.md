@@ -369,6 +369,14 @@ $ chmod 754 myfile
 ```
 4 stands for "read", 2 stands for "write", 1 stands for "execute", and 0 stands for "no permission." So 7 is the combination of permissions 4+2+1 (read, write, and execute), 5 is 4+0+1 (read, no write, and execute), and 4 is 4+0+0 (read, no write, and no execute).
 
+#### Common file permissions
+1. `755`: rwx r-x r-x <br/>
+user: rwx, group: r-x, others: r-x <br/>
+User can read, write and execute. Group and others can only read and execute. <br/>
+
+2. `644`: rw- r-- r-- <br/>
+user: rw-, group: r--, others: r-- <br/>
+User can read and write. Group and others can only read.
 
 ***
 [Use commend line for C language](https://github.com/YiranJing/C_Language/wiki/Introduction/)
