@@ -29,6 +29,10 @@
 2. Transcation Classification in fintech industry
 
 ### Part3: Soft Skills for data science
+1. [key rules in data task](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part12:-Key-rules-for-data-analysis)
+   - Apply Pareto principle (80/20 rule)
+   - Experiment-based decision in DS lifeCycle
+   - Focus on data quality all the time
 1. [Soft Skills](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Soft-skills)
 2. [Advice](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/z-Advice)
 ***
