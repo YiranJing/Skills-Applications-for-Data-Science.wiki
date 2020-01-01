@@ -1,4 +1,27 @@
 ## Key rules
 There are some key rules I learned during my data science internship.
 
-### Appli pareto principle (80/20 rule) in task 
+### Apply Pareto principle (80/20 rule) in data task 
+
+The Pareto principle states that roughly 80% of the effects come from 20% of the causes. In data analysis field, it means that we can resolve 80% problem, or gain 80% values from the main/top 20% issues, which is an **efficient and easy** way to resolve business problems.
+
+In most data analysis cases, we always have lots of possible directions to explore/consider. If we want to cover most of them in the beginning, the problem will become very complex, time-consuming, and cannot guarantee that we can get a really good result by doing so. However, we can **identify and resolve the top 20% key issues** after problem understanding and some data exploration. And generally, these top 20% issues are relatively easier to be resolved, compared to the left 80%. 
+
+Take my inventory optimization project as an example, my team considers time effect, sell margin effect, and inventory segmentation by unsupervised learning method in the beginning. Intuitively, all of them are important in business situations, but after I identify that they are not main effects in our situation by enough data exploration, I said we can ignore these factors first. By applying simple rules of comparing facing, capacity and monthly qty sold, we already find most of the issued items. Then adjust them to relatively reasonable levels after communication with store managers. Again, find the optimal level is hard, but find a relatively good enough solution is much easier.
+
+But apply the Pareto principle doesn't mean that we don't need to consider the problem in detail. By contrast, it **requires we have a really good understanding of the whole task and consider enough**. We can practice enhancing the ability to correctly identify the top 20% issue.
+
+
+### Experiment-based decision in DS lifeCycle
+It actually another application of Pareto principle, in ML model-based cases.
+
+The experiment-based decision for data engineering is more efficiency and secure way to handle the project. That is, using Feedback lifecycle (Purpose of MLflow usage):
+
+Step 1: Do simple necessary data cleaning at the beginning, and then train model quickly (baseline: logistic, naive Bayes, and NN).
+Step 2: based on model performance and comparison, thinking about why better/worse based on data pattern. After that, go back to step 1 to do another necessary data cleaning. i.e. Only focus on one most important issues each time, analysis, justify and check every decision I made. (Instead of concerning all kinds of data cleaning steps based on the EDA of raw input, since some of the cleaning needs lots of time to finish (e.g. fix all spelling mistakes, remedy inconsistent data issue), but no one knows if all of them are worth to do.)
+
+
+
+### Focus on data quality all the time
+
+### Communication with team members, managers.
