@@ -24,15 +24,15 @@
 7. [(Py)Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part7:-Spark)
 8. [Query Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part8:-Query-Optimization)
 9. [AWS](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS)
-### Part2: Industry Applications (selected complex cases during my intern) related to Data Science
-1. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
-2. Transcation Classification in fintech industry
-
-### Part3: Soft Skills for data science
-1. [key rules in data task](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part12:-Key-rules-for-data-analysis)
+### Part2: What I learnt during data science intern
+1. [Key rules in data task](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part12:-Key-rules-for-data-analysis)
    - Apply Pareto principle (80/20 rule)
    - Experiment-based decision in DS lifeCycle
    - Focus on data quality all the time
+2. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
+3. Transcation Classification in fintech industry
+
+### Part3: Soft Skills for data science
 1. [Soft Skills](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Soft-skills)
 2. [Advice](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/z-Advice)
 ***
