@@ -5,7 +5,7 @@
 
 ***
 ### What's the file system?
-A filesystem is how and where information is organized on disk. Whenever you want to access a file, the filesystem dictates how the file is read. 
+A filesystem is how and where information is organized on disk(c ontrols how data is stored and retrieved). Whenever you want to access a file, the filesystem dictates how the file is read. 
 
 Disk storage allows us to provide persistent storage. The OS abstracts this to be known as files. These files are arranged into a tree by folder/directory structure. Whenever we want to read or write to a file, we do this through system calls.
 
@@ -77,8 +77,52 @@ User can read and write. Group and others can only read.
 ***
 
 ### inodes
-The 'inode' is the file, a data structure used to represent a filesystem object, which can be one of various things including a file or a directory. The inode holds the `meta-information` (last accessed, ownership, size) and `points to the disk blocks` used to hold the file contents. **It is common to think of the file name as the 'actual' file. It's not! Instead consider the inode as the file.**
+The 'inode' is the file, a data structure used to represent a filesystem object, which can be one of various things including a file or a directory. The inode holds the `meta-information` (last accessed, ownership, size) and `points to the disk blocks` used to hold the file contents. **It is common to think of the file name as the 'actual' file. It's not! Instead consider the inode as the file.** and **inodes don't contain filenames--only other file metadata**.
+### directory
+File systems typically have directories (also called folders) which allow the user to group files into separate collections.
 
+A directory is just a mapping of names to `inode numbers`. And a directory (like a file) is an inode (with some data - the directory name and inode contents). It just happens to be a special kind of inode. Think of the **inode as 'the file' and a directory as just a list of names with each name mapped to an inode number**
 
+Theoretically, directories are just like actual files. The disk blocks will contain directory entries or dirents. What that means is that our disk block can look like this
 
- 
+| inode_num | name |
+|-----------|------|
+| 2043567   | hi.txt |
+...
+
+#### Hard link 
+In computing, a hard link is a directory entry that associates a name with a file on a file system. 
+
+In the example below, two hard links, named "LINK A.TXT" and "LINK B.TXT", point to the same physical data. If the file "LINK A.TXT" is opened in an editor, modified and saved, then those changes will be visible if the file "LINK B.TXT" is then opened for viewing since both filenames point to the same data
+
+![](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/blob/master/image/hard-link.png)
+
+Any number of hard links to the physical data may be created. To access the data, a user only needs to specify the name of any existing link; the operating system will resolve the location of the actual data.
+#### POSIX
+POSIX provides a small set of functions to read the filename and inode number for each entry 
+
+***
+### Shell for File System
+#### find the inode number 
+```
+$ ls -i
+```
+#### [find out meta-information about a file (or directory) by C](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-2%3A-Files-are-inodes#so-how-do-we-implement-a-directory)
+#### [list and read the contents of a directory by C](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-2%3A-Files-are-inodes#so-how-do-we-implement-a-directory)
+
+#### `ln` Have the same file appear in two different places in my file system
+a file name != the file, and some of those inodes may be regular file inodes, others may be directory inodes.
+
+If we already have a file on a file system we can create another link to the same inode using the `ln` command.
+```
+$ ln sales_newzealand.csv sales_newzealand_copy.csv
+$ ls -i sales_newzealand.csv sales_newzealand_copy.csv
+```
+```
+12906636802 sales_newzealand.csv	12906636802 sales_newzealand_copy.csv
+```
+Same inode number! 
+
+#### What happens when `rm` (remove) a file
+When you remove a file (using rm or unlink in C) you are removing an inode reference from a directory. However the inode may still be referenced from other directories.
+
