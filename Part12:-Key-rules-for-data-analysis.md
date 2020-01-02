@@ -11,6 +11,7 @@ But apply the Pareto principle doesn't mean that we don't need to consider the p
 
 Take my inventory optimization project as an example, my team considers time effect, sell margin effect, and inventory segmentation by unsupervised learning method in the beginning. Intuitively, all of them are important in business situations, but after I identify that they are not main effects in our situation by enough data exploration, I said we can ignore these factors first. By applying simple rules of comparing facing, capacity and monthly qty sold, we already find most of the issued items. Then adjust them to relatively reasonable levels after communication with store managers. Again, find the optimal level is hard, but find a relatively good enough solution is much easier.
 
+Also, from the perspective of decision operators, rather than decision making, they are more happy to **fix the most serious (few) issues first**, rather than fix all issues at the first/same time. For example, if you let the store manager rearrange more than half of items's facing and capacity, it is lots of work to do and noone can justify it truly worth to do. Rather, suggest store manager adjust a few items first, whose capacities are more than 5 times their totally monthly sale, they will be appreciate your help and be happy do it.
 
 ### Experiment-based decision in DS lifeCycle
 It actually another application of Pareto principle, in ML model-based cases.
