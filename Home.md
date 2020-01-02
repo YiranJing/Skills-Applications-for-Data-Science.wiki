@@ -2,8 +2,8 @@
 
 
 - Skilled Data Scientist: Software Engineering knowledge/skills. 
-- Creative Data Scientist: Research/Mathematics knowledge. 
-- (Business) Valuable Data Scientist: Job/Application experience and **Problem-Solving Skills**. 
+- Creative Data Scientist: Research/Mathematics knowledge and Problem-Solving Skills.
+- (Business) Valuable Data Scientist: Job experience and **Problem-Solving Skills**. 
 - Top Data Scientist: Passion matters. 
 
 #### To find our passion:
