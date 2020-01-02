@@ -298,6 +298,7 @@ fi
 
 
 ### `mount` File system mounting
+Mounting a filesystem simply means making the particular filesystem accessible at a certain point in the Linux directory tree. 
 ```
 $ mount
 ```
