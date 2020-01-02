@@ -26,3 +26,5 @@ Step 2: based on model performance and comparison, thinking about why better/wor
 ### Focus on data quality all the time
 
 ### Communication with team members, managers.
+
+### Consider the efficiency (Big-O) of algorithms and form the habit to write test function
