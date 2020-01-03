@@ -91,6 +91,10 @@ See file permission in shell
 ```
 $ ls -l
 ```
+Output in the format `drwxrwxrwx`. The first character indicates the type of file type. Main values for the first character:
+- (-) regular file
+- (d) directory
+
 Each file on your system has associated with it a set of permissions that are used to protect files: a file's permissions determine which users may access that file, and what type of access they have to it. There are three general classes of users:
 - The user who owns the file (`User`).
 - Users belonging to the file's defined ownership group (`Group`).
@@ -104,8 +108,8 @@ Using command line:
 - `u` User , `g` Group, `o` Other, `a` All;
 - **permissions operator**: `+` allow, `-` prohibit
 - There are two ways to represent these permissions: with symbols (`alphanumeric characters`), or with `octal numbers` (the digits 0 through 7).
-#### `chmod` sets the permissions of files or directories.
-Example: Let's say you are the owner of a file named `myfile`, and you want to set its permissions so that:
+#### `chmod` sets the permissions of files or directories. 
+short for `change the file mode bits`. Example: Let's say you are the owner of a file named `myfile`, and you want to set its permissions so that:
 1. the `u`ser can `r`ead, `w`rite, and e`x`ecute it;
 2. members of your `g`roup can `r`ead and e`x`ecute it; and
 3. `o`thers may only `r`ead it.
@@ -114,7 +118,12 @@ $ chmod u=rwx,g=rx,o=r myfile
 // equivalent command 
 $ chmod 754 myfile
 ```
-4 stands for "read", 2 stands for "write", 1 stands for "execute", and 0 stands for "no permission." So 7 is the combination of permissions 4+2+1 (read, write, and execute), 5 is 4+0+1 (read, no write, and execute), and 4 is 4+0+0 (read, no write, and no execute).
+The base-8 ('octal') digits describe the permissions for each role: 
+- 4 stands for "read"
+- 2 stands for "write"
+- 1 stands for "execute"
+- 0 stands for "no permission." 
+So 7 is the full permissions 4+2+1 (read, write, and execute), 5 is 4+0+1 (read, no write, and execute), and 4 is 4+0+0 (read, no write, and no execute).
 
 #### Common file permissions
 1. `755`: rwx r-x r-x <br/>
@@ -125,4 +134,30 @@ User can read, write and execute. Group and others can only read and execute. <b
 user: rw-, group: r--, others: r-- <br/>
 User can read and write. Group and others can only read.
 
+#### Superuser/root
+Superuser is a special user account used for **system administration** in OS. Regardless of the name, the superuser always has a user ID of 0.
 
+#### `sudo` superuser do
+It allows a user with proper permissions to execute a command as another user, such as the superuser. Normally (unless explicitly specified in the '/etc/fstab' file, you need root access to mount a filesystem). sudo can be used to temporarily run a command as root (provided the user has sudo privileges)
+
+#### `chown` change ownership of a file
+By default, the owner of a filesystem object is the user that created it. 
+```
+$ chown [options] new_owner object(s)
+```
+new_owner is the user name or the numeric user ID (UID) of the new owner, and object is the name of the target file, directory or link.
+
+#### `setuid` set user ID on execution
+is a special type of file permission, which are often used to allow users to run programs with temporarily elevated privileges in order to perform a specific task. 
+
+#### Permissions sudo run as
+```
+$ ls -l /usr/bin/sudo
+-r-s--x--x  1 root  wheel  370720  4 May  2019 /usr/bin/sudo
+```
+The `s` bit means execute and set-uid; the effective userid of the process will be different from the parent process. In this example it will be root.
+
+#### Ensure only privileged users can run my code
+Check the effective permissions of the user by calling geteuid(). A return value of zero means the program is running effectively as root.
+
+`geteuid` returns the effective userid (zero if acting as root, e.g. due to the setuid flag set on a program)
