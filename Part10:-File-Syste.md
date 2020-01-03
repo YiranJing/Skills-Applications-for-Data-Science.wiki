@@ -1,7 +1,13 @@
 ## File System
 
-### Reference:
+#### Reference:
 [File System](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-1%3A-Introduction)
+
+content:
+1. Introduction of file system
+2. Shell for File System
+3. Permissions 
+4. Virtual file systems
 
 ***
 ### What's the file system?
@@ -161,3 +167,9 @@ The `s` bit means execute and set-uid; the effective userid of the process will 
 Check the effective permissions of the user by calling geteuid(). A return value of zero means the program is running effectively as root.
 
 `geteuid` returns the effective userid (zero if acting as root, e.g. due to the setuid flag set on a program)
+
+
+***
+### Virtual file systems
+
+
