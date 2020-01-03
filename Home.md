@@ -29,7 +29,9 @@
    - Apply Pareto principle (80/20 rule)
    - Experiment-based decision in DS lifeCycle
    - Focus on data quality all the time
-   - Consider the efficiency (Big-O) of algorithms and form the habit to write test function
+   - Communication enough before decision-making
+   - Consider the efficiency (Big-O) of algorithms 
+   - Form the habit of writing test functions
 
 2. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
 3. Transcation Classification in fintech industry
