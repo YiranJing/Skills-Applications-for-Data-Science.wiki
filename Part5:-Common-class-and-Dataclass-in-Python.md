@@ -1,13 +1,19 @@
-#### Package structure
-A minimal python package consistes of 2 elements: a directory and a python file named `_ _init_ _.py`
+### Content:
+1. Common Classes in python
+2. DataClass in python
 
-
+#### Reference:
+1. [Guide to Data Classes in Python 3.7](https://realpython.com/python-data-classes/)
 
 ***
-## Python Classes
+## Python Common Classes
 
 #### Object Oriented Programming (OOP)
 OOP is a staple of Python development, and reap the benefits of modularity such as easily understood and extensible code. OOP can be utilized by writing classes.
+
+#### Package structure
+A minimal python package consistes of 2 elements: a directory and a python file named `_ _init_ _.py`
+
 ### Anatomy of a class
 #### _Example:_
 Located in `work_dir/my_package/_ _init_ _.py`
@@ -115,9 +121,152 @@ class SocialMedia(Document): # donot forget (parent class)
     def _count_mentions(self):
         # Filter attribute so only words starting with '@' remain
         return filter_word_counts(self.word_counts, first_char='@')
-
 ```
-## Data classes
-https://hackernoon.com/a-brief-tour-of-python-3-7-data-classes-22ee5e046517
 
-[Difference between common class and data class](https://stackoverflow.com/questions/47955263/what-are-data-classes-and-how-are-they-different-from-common-classes)
+***
+
+## DataClass in python
+Dataclasses are python classes but are suited for storing `data objects`. **data objects** means that they store data and represent a certain data type and they can be compared to other objects of the same type.
+
+
+```python
+from dataclasses import dataclass
+@dataclass
+class Number:
+ val:int 
+ 
+one = Number(1)
+one.val   # 1
+```
+### Initialization
+
+```python
+@dataclass
+class Result:
+    query: str
+    real_score: float
+    predicted_score: float
+```
+There are two difference with common class decorator:
+1. No need of defining `__init__` and then assigning values to `self`
+2. We defined the member attributes in advance in a much more readable fashion, along with `type hinting`.
+
+#### Data Comparison
+By default, data classes implement a `.__repr__()` method to provide a nice string representation and an .__eq__() method that can do basic object comparisons.
+```python
+queen_of_hearts = RegularCard('Q', 'Hearts') 
+queen_of_hearts == RegularCard('Q', 'Hearts')  // data comparison
+False
+```
+After setting order=True, instances of PlayingCard can be compared:
+```python
+@dataclass(order=True)
+class PlayingCard:
+    rank: str
+    suit: str
+```
+```python
+queen_of_hearts = PlayingCard('Q', '♡')
+ace_of_spades = PlayingCard('A', '♠')
+ace_of_spades > queen_of_hearts
+False
+```
+
+#### Adding Methods and default values
+Same as normal calss
+
+#### More Flexible Data Classes
+##### 1. list of data object
+```python
+from dataclasses import dataclass
+from typing import List
+
+@dataclass
+class PlayingCard:
+    rank: str
+    suit: str
+    def __str__(self): # Representation
+        return f'{self.suit}{self.rank}'
+
+@dataclass
+class Deck:
+    cards: List[PlayingCard]
+```
+```python
+>>> queen_of_hearts = PlayingCard('Q', 'Hearts')
+>>> ace_of_spades = PlayingCard('A', 'Spades')
+>>> print(ace_of_spades)
+♠A
+>>> two_cards = Deck([queen_of_hearts, ace_of_spades])
+Deck(cards=[PlayingCard(rank='Q', suit='Hearts'),
+            PlayingCard(rank='A', suit='Spades')])
+```
+##### 2. Advanced Default Values
+Say that you want to give a default value to the Deck. It would for example be convenient if Deck() created a regular (French) deck of 52 playing cards.
+```python
+RANKS = '2 3 4 5 6 7 8 9 10 J Q K A'.split()
+SUITS = '♣ ♢ ♡ ♠'.split()
+
+def make_french_deck():
+    return [PlayingCard(r, s) for s in SUITS for r in RANKS]
+
+>>> make_french_deck()
+[PlayingCard(rank='2', suit='♣'), PlayingCard(rank='3', suit='♣'), ...
+ PlayingCard(rank='K', suit='♠'), PlayingCard(rank='A', suit='♠')]
+```
+##### 3. using `field()` specifier
+```python
+from dataclasses import dataclass, field
+from typing import List
+
+@dataclass
+class Deck:
+    cards: List[PlayingCard] = field(default_factory=make_french_deck)
+    
+    def __repr__(self):
+        cards = ', '.join(f'{c!s}' for c in self.cards)
+        return f'{self.__class__.__name__}({cards})'
+
+>>> Deck()
+Deck(♣2, ♣3, ♣4, ♣5, ♣6, ♣7, ♣8, ♣9, ♣10, ♣J, ♣Q, ♣K, ♣A,
+     ♢2, ♢3, ♢4, ♢5, ♢6, ♢7, ♢8, ♢9, ♢10, ♢J, ♢Q, ♢K, ♢A,
+     ♡2, ♡3, ♡4, ♡5, ♡6, ♡7, ♡8, ♡9, ♡10, ♡J, ♡Q, ♡K, ♡A,
+     ♠2, ♠3, ♠4, ♠5, ♠6, ♠7, ♠8, ♠9, ♠10, ♠J, ♠Q, ♠K, ♠A)
+```
+These are the parameters field() supports:
+1. `default`: Default value of the field
+2. `default_factory`: Function that returns the initial value of the field
+3. `init`: Use field in .__init__() method? (Default is True.)
+4. `repr`: Use field in repr of the object? (Default is True.)
+
+#### Immutable Data Classes
+```python
+@dataclass(frozen=True)
+class Position:
+    name: str
+    lon: float = 0.0
+    lat: float = 0.0
+```
+```python
+>>> pos = Position('Oslo', 10.8, 59.9)
+>>> pos.name
+'Oslo'
+>>> pos.name = 'Stockholm'
+dataclasses.FrozenInstanceError: cannot assign to field 'name'
+```
+
+#### Inheritance
+```python
+from dataclasses import dataclass
+
+@dataclass
+class Position:
+    name: str
+    lon: float = 0.0
+    lat: float = 0.0
+
+@dataclass
+class Capital(Position):
+    country: str = 'Unknown'
+    lat: float = 40.0
+```
