@@ -1,15 +1,16 @@
 # Software Engineering and Industry Applications for Data Science
 
 
-- Skilled Data Scientist: Software Engineering knowledge/skills. 
-- Creative Data Scientist: Research/Mathematics knowledge and Problem-Solving Skills.
+- Skilled Data Scientist: Software Engineering knowledge/skills, and Research/Mathematics knowledge.
 - (Business) Valuable Data Scientist: Job experience and **Problem-Solving Skills**. 
-- Top Data Scientist: Passion matters. 
+- Creative Data Scientist: Passion matters. 
+
+When you feel you are creative, self-motivative, enjoy what you are doing, be positive about the future whatever bad things happen, you find your passion.
 
 #### To find our passion:
 - Listen to the true feelings of our hearts, which is the voice of our soul. Think about what we want to be, do, and have. Think about it often until we are very clear about this.
 - Try/do/insist on whatever we want. Life is creation and experience, nothing else. The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgments. 
-- The habit of Self-Exploration: Meditation & Reading & Writing & Body exercise.
+- Form the habit of self-exploration: Reading & Meditation & Communication with excellent people around you & Body Exercise
 ***
 
 ## Contents:
