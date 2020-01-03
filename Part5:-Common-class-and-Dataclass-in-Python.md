@@ -4,6 +4,7 @@
 
 #### Reference:
 1. [Guide to Data Classes in Python 3.7](https://realpython.com/python-data-classes/)
+2. Chris' source code
 
 ***
 ## Python Common Classes
@@ -269,4 +270,45 @@ class Position:
 class Capital(Position):
     country: str = 'Unknown'
     lat: float = 40.0
+```
+
+#### Another example of using DataClass
+```python
+@dataclass
+class Dataset:
+    X_train_query: pandas.core.frame.DataFrame
+    X_test_query: pandas.core.frame.DataFrame                    
+    X_train: pandas.core.frame.DataFrame
+    X_test: pandas.core.frame.DataFrame
+    y_train: pandas.core.frame.DataFrame
+    y_test: pandas.core.frame.DataFrame        
+
+
+@dataclass
+class Observation:
+    query: str
+    real_score: float
+    pred_score: float
+
+        
+def split_data(features: pandas.core.frame.DataFrame, labels: pandas.core.frame.DataFrame, size=0.3) -> Dataset:
+    """
+    Split data up into train and validation set based on size passed in.
+    """
+    X_train, X_test, y_train, y_test = train_test_split(
+        features, labels, test_size=size, random_state=1, shuffle=True) # seed set to 1 arbitrary.
+    
+    # Store query label for later on.
+    X_train_query, X_test_query = X_train.pop("query"), X_test.pop("query")
+    return Dataset( X_train_query, X_test_query, X_train=X_train, X_test=X_test,
+                   y_train=y_train, y_test=y_test)
+
+
+def train_model(dataset: pandas.core.frame.DataFrame) -> linear_model.base:
+    """
+    Train and fit linear regression model.
+    """
+    regr = linear_model.LinearRegression()
+    regr.fit(dataset.X_train, dataset.y_train)
+    return regr
 ```
