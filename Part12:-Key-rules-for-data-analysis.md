@@ -27,4 +27,26 @@ Step 2: based on model performance and comparison, thinking about why better/wor
 
 ### Communication with team members, managers.
 
-### Consider the efficiency (Big-O) of algorithms and form the habit to write test function
+### Consider the efficiency (Big-O) of algorithms 
+When we process big data, time efficiency is a key issue we need to concern. There are some point I found that can help to improve computing efficiency:
+1. Using Spark dataframe rather than Panda to manipulate data. <br />
+Based on my experiment, working on same process: one loop, filter and rename, Pyspark local computing can be 6 times faster than Pandas.
+2. Try to use SQL Join, such as outer-join or cross-join instead of nest loop. And spark join is much faster than Panda join. 
+
+
+### Form the habit to write test function.
+Test our functions on both individual/corner cases and overall dataset as frequently as possible. It can help us to avoid many undetected mistakes and keep track of correction. For example: 
+```python
+def short_column(name : str) -> str:
+    """
+    Short SKU name by removing itemID
+    """
+    return name.split("-")[1]
+assert short_column("AULS498076-Shepherds Hut") == "Shepherds Hut" # test on specific case
+
+short_column_udf = udf(lambda name: short_column(name), StringType())
+old_count = df.count()
+df = df.withColumn("SKU", short_column_udf(col("SKU")))
+assert df.count() == old_count, "Some error here" # test on overall dataset
+```
+
