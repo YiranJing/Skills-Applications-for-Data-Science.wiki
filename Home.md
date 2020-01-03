@@ -10,7 +10,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 #### To find our passion:
 - Listen to the true feelings of our hearts, which is the voice of our soul. 
 - Try/do/insist on whatever we want. Life is creation and experience, nothing else. The universe is that no condition is ‘good’ or ‘bad’. It just is. So stop making value judgments. 
-- Form the habit of self-exploration: Reading & Meditation & Communication with excellent people around you & Body Exercise
+- Form the habit of self-exploration: Reading & Meditation & Communication with excellent people around us & Body Exercise
 ***
 
 ## Contents:
