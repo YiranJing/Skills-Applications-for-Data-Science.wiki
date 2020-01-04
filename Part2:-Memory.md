@@ -17,7 +17,16 @@
 CPU and Memory are omputer hardwares. A simple system consists of memory + CPU + input/output devices.
 
 CPU is for program execution, and Memory is used to stores informations(program operations/instructions and data) while a program is being executed. The computer memory is built to store `bit patterns`.
+
 In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bits so its less messy. Here, we can represent memory with [hexadecimal notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a). 
+
+There are several types of memory, including: `register`, `cache`, `RAM` and `virtual memory`.
+
+#### RAM 
+Random Access Memoryis the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
+
+#### Registers
+One kind of memory. Special storage **in the CPU**, whose purpose is for the intermediate result. The processor registers are normally at the top of memory hierarchy, and provide the **fastest way** to access data (small size and small capacity). **`'Index' Registers`** is a special registers that contain addresses or offsets used when fetching a value from memory. This makes moving through strings and lists of things easier.
 
 ***
 
@@ -160,10 +169,6 @@ Program address = RAM address
 ![](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/virtual%20memory%20map.png)
 
 That is, there is a `translation process` between the address of a particular CPU instruction or piece of data of a process and the actual byte of physical memory ("RAM"). Memory addresses are no longer 'real'; the process runs inside virtual memory. Virtual memory not only keeps processes safe (because one process cannot directly read or modify another process's memory) it also allows the system to efficiently allocate and re-allocate portions of memory to different processes.
-
-**RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
-
-There are several types of memory, including: `[register](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part13:-Virtual-Machine)`, `cache`, `RAM` and `virtual memory`.
 
 ### page table
 There is a table in the system that `contains an entry for every page of the process`. This table maps the `virtual address` of the page used by the process to the physical address in the main memory or an indication that the page is currently on mass storage. The `kernel` manages this table and moves pages to and from mass storage.
