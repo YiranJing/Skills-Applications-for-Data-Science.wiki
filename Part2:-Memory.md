@@ -14,7 +14,9 @@
 ***
 
 ## Memory Introduction
-CPU and Memory are omputer hardwares. CPU is for program execution, and Memory is used to stores informations(program operations/instructions and data) while a program is being executed. The computer memory is built to store `bit patterns`.
+CPU and Memory are omputer hardwares. A simple system consists of memory + CPU + input/output devices.
+
+CPU is for program execution, and Memory is used to stores informations(program operations/instructions and data) while a program is being executed. The computer memory is built to store `bit patterns`.
 In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bits so its less messy. Here, we can represent memory with [hexadecimal notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a). 
 
 ***
