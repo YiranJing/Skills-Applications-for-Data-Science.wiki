@@ -1,6 +1,8 @@
 #### Content:
 1. Instructions
+   - Register
 1. Emulator
+   - Bit operation
 2. Virtual Machine
 3. Containers
 
@@ -20,11 +22,78 @@ For example, `0110` means add. `0100` means address 4. `1000` means address 8. `
 Rather than write 0110010010001100, we use a **human-readable** shorthand called assembly language: `ADD 4, 8, 12`.
 
 Assembly language is translated (by a program **assembler**) into the binary presentation.
-<img src="https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/blob/master/image/Screen%20Shot%202020-01-04%20at%201.51.14%20pm.png" width="500" height="250" />
-
 
 ***
 
 ## Emulator
+We can also write a program that reads the binary instructions, works out what they mean and then carries out the instruction. This type of program is called an Emulator or Virtual Machine, because it emulates the instructions, pretending to be a real CPU.
 
+<img src="https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/blob/master/image/Screen%20Shot%202020-01-04%20at%201.59.22%20pm.png" width="700" height="300" />
 
+An emulator reads each instruction as a binary number and breaks it down into the key parts. and it can do logical operations: shift operation, OR, AND
+
+### Bit operation
+```python
+a = 60            # 60 = 0011 1100 
+b = 13            # 13 = 0000 1101 
+c = 0
+"""
+& And:
+Operator copies a bit to the result if it exists in both operands
+"""
+c = a & b;        # 12 = 0000 1100
+
+"""
+| OR
+copies a bit if it exists in either operand.
+"""
+c = a | b;        # 61 = 0011 1101 
+
+"""
+^ XOR
+copies the bit if it is set in one operand but not both.
+"""
+c = a ^ b;        # 49 = 0011 0001
+
+"""
+~ Ones Complement
+Opposite input.
+"""
+c = ~a;           # -61 = 1100 0011
+
+"""
+<< Left Shift
+moved left by the number of bits specified by the right operand.
+"""
+c = a << 2;       # 240 = 1111 0000
+
+"""
+>> Right Shift
+"""
+c = a >> 2;       # 15 = 0000 1111
+```
+```
+0 & 0 =0 
+0 & 1 =0 
+1 & 0 =0 
+1 & 1 =1
+```
+
+For example, `0110` means add. `0100` means address 4. `1000` means address 8. `1100` means address 12.  Thus, 0110010010001100 means that add the integer in address 4 to the integer in address 8 and store the result at address 12. 
+- Work out the operation code
+```
+0110010010001100 >> 12 = 0000000000000110
+```
+
+- Find the first address operand<br />
+We can extract the code using a shift operation + the AND logical operation.
+```
+# step 1
+0110010010001100 >> 8 = 0000000001100100 
+# Note we still have the operation code part, so we need AND operation
+
+# step 2
+0000000001100100 & 0b0000000000001111  = 0000000000000100
+``` 
+`b` means bit mask. The second number can be thought of as a **mask** that allows bits through wherever the mask has a one.
+ 
