@@ -162,6 +162,8 @@ That is, there is a `translation process` between the address of a particular CP
 
 **RAM (Random Access Memory)**: is the hardware in a computing device where the operating system (OS), application programs and data in current use are kept so they can be quickly reached by the device's processor. RAM is the main memory in a computer, and it is much faster to read from and write to than other kinds of storage, such as a hard disk drive (HDD)
 
+There are several types of memory, including: `[register](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part13:-Virtual-Machine)`, `cache`, `RAM` and `virtual memory`.
+
 ### page table
 There is a table in the system that `contains an entry for every page of the process`. This table maps the `virtual address` of the page used by the process to the physical address in the main memory or an indication that the page is currently on mass storage. The `kernel` manages this table and moves pages to and from mass storage.
 
