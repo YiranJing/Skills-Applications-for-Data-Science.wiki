@@ -14,8 +14,7 @@
 ***
 
 ## Memory Introduction
-The memory refers to the computer hardware integrated circuits that store information for immediate use in a computer. The computer memory is built to store `bit patterns`. Not only data but also instructions are bit patterns stored in memory.
-
+CPU and Memory are omputer hardwares. CPU is for program execution, and Memory is used to stores informations(program operations/instructions and data) while a program is being executed. The computer memory is built to store `bit patterns`.
 In C, the OS tends to deal with memory in `bytes` (byte = 8 bits) rather than bits so its less messy. Here, we can represent memory with [hexadecimal notation](https://medium.com/coderscorner/hexadecimal-notation-c696eb32328a). 
 
 ***
