@@ -21,7 +21,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 3. [File System](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part10:-File-System)
 4. [Virtual Machine](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part13:-Virtual-Machine)
 5. [Unit testing & Documentation in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part4:-Maintainability:-Unit-testing-&-Documentation)
-6. [(Data)Class in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python])
+6. [DataClass in Python](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python)
 7. [Distributed Big Data](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part6:-Distributed-Big-Data)
 8. [(Py)Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part7:-Spark)
 9. [Query Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part8:-Query-Optimization)
