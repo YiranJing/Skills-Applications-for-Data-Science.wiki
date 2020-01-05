@@ -14,7 +14,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 ***
 
 ## Contents:
-### Part1: Software Engineering for Data Science
+### Part1: Hard Skills for Data Science
 1. [Shell](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part1:-Shell)
 2. [Memory](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part2:-Memory)
 3. [Process](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part3:-Process)
