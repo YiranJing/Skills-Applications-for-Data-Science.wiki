@@ -1,4 +1,4 @@
-# Software Engineering and Applications for Data Science
+# Skills and Applications for Data Science
 
 
 - Skilled Data Scientist: Software Engineering knowledge/skills, and Research/Mathematics knowledge.
