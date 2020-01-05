@@ -33,7 +33,8 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
    - Focus on data quality all the time
    - Communication enough before decision-making
    - Consider the efficiency (Big-O) of algorithms 
-   - Form the habit of writing test functions
+   - The habit of writing test functions
+   - Improve coding by review and reading others' code. 
 
 2. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
 3. Transcation Classification in fintech industry
