@@ -1,3 +1,12 @@
+
+### Content: 
+1. Convention
+2. Documentation in Python
+3. Readability counts
+4. Unit testing
+
+***
+
 ### What are the conventions?
 Similar with unwritten rules are known as social conventions, the world of soft engineering also has conventions for Python language: [PEP 8](https://www.python.org/dev/peps/pep-0008/)
 #### Why conventions are important?
@@ -35,7 +44,7 @@ print(result.messages)
 
 
 
-
+***
 
 
 ## Documentation in Python
@@ -150,4 +159,18 @@ logintest.py -invalid
 def test_file1_method1(): - valid
 def testfile1_method1(): - valid
 def file1_method1(): - invalid	
+```
+#### Pytest in line 
+```python
+def short_column(name : str) -> str:
+    """
+    Short SKU name by removing itemID
+    """
+    return name.split("-")[1]
+assert short_column("AULS498076-Shepherds Hut") == "Shepherds Hut" # test on specific case
+
+short_column_udf = udf(lambda name: short_column(name), StringType())
+old_count = df.count()
+df = df.withColumn("SKU", short_column_udf(col("SKU")))
+assert df.count() == old_count, "Some error here" # test on overall dataset
 ```
