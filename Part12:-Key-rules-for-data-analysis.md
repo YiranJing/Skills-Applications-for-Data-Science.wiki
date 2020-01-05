@@ -1,7 +1,7 @@
-## Key rules
-There are some key rules I learned during my data science internship.
+# Key rules
+There are useful rules/habits I learned during my data science internship.
 
-### Apply Pareto principle (80/20 rule) in data task 
+## Apply Pareto principle (80/20 rule) in data task 
 
 The Pareto principle states that roughly 80% of the effects come from 20% of the causes. In data analysis field, it means that we can resolve 80% problem, or gain 80% values from the main/top 20% issues, which is an **efficient and easy** way to resolve business problems.
 
@@ -13,7 +13,7 @@ Take my inventory optimization project as an example, my team considers time eff
 
 Also, from the perspective of decision operators, rather than decision making, they are more happy to **fix the most serious (few) issues first**, rather than fix all issues at the first/same time. For example, if you let the store manager rearrange more than half of items's facing and capacity, it is lots of work to do and noone can justify it truly worth. Rather, suggest store manager adjust a few items first, whose capacities are more than 5 times their totally monthly sale, they will be appreciate your help and be happy do it.
 
-### Experiment-based decision in DS lifeCycle
+## Experiment-based decision in DS lifeCycle
 It actually another application of Pareto principle, in ML model-based cases.
 
 The experiment-based decision for data engineering is more efficiency and secure way to handle the project. That is, using Feedback lifecycle (Purpose of MLflow usage):
@@ -22,19 +22,18 @@ Step 1: Do simple necessary data cleaning at the beginning, and then train model
 Step 2: based on model performance and comparison, thinking about why better/worse based on data pattern. After that, go back to step 1 to do another necessary data cleaning. i.e. Only focus on one most important issues each time, analysis, justify and check every decision I made. (Instead of concerning all kinds of data cleaning steps based on the EDA of raw input, since some of the cleaning needs lots of time to finish (e.g. fix all spelling mistakes, remedy inconsistent data issue), but no one knows if all of them are worth to do.)
 
 
+## Focus on data quality all the time
 
-### Focus on data quality all the time
+## Communication with team members, managers.
 
-### Communication with team members, managers.
-
-### Consider the efficiency (Big-O) of algorithms 
+## Consider the efficiency (Big-O) of algorithms 
 When we process big data, time efficiency is a key issue we need to concern. There are some point I found that can help to improve computing efficiency:
 1. Using Spark dataframe rather than Panda to manipulate data. <br />
 Based on my experiment, working on same process: one loop, filter and rename, Pyspark local computing can be 6 times faster than Pandas.
 2. Try to use SQL Join, such as outer-join or cross-join instead of nest loop. And spark join is much faster than Panda join. 
 
 
-### Form the habit to write test function.
+## Form the habit to write test functions
 Test our functions on both individual/corner cases and overall dataset as frequently as possible. It can help us to avoid many undetected mistakes and keep track of correction. For example: 
 ```python
 def short_column(name : str) -> str:
@@ -49,4 +48,23 @@ old_count = df.count()
 df = df.withColumn("SKU", short_column_udf(col("SKU")))
 assert df.count() == old_count, "Some error here" # test on overall dataset
 ```
+
+## Improve coding by review and reading others' code
+It is a very very important and efficient way of improving coding writing skills, but I realized this until Jan 2020!  
+
+#### Review code logic and try to re-design it
+There are some prospects we can consider: 
+1. Are my self-defined functions structured well?: <br />
+e.g. Is there any function that should be separate further? 
+2. Is the efficiency (Big-O) of algorithms can be improved? <br />
+e.g. Can I replace nested loop by efficient join? <br />
+e.g. Can I use other data structures to reduce running time? <br />
+e.g. Can I remove the question using another but more efficient way? 
+3. Add more useful test cases.
+
+#### Try to use some new concepts we are not familiar with
+For example, [dataclass](https://realpython.com/python-data-classes/) in python 3.7. It is easy to be understood, but the only way to know when and how to use it is by trying it in our daily work. 
+
+#### Reading others' Code
+We can realize what aspect we need to improve by reading others' code.
 
