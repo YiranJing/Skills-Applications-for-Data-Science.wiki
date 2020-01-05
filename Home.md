@@ -21,11 +21,12 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 3. [File System](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part10:-File-System)
 4. [Virtual Machine](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part13:-Virtual-Machine)
 5. [Unit testing & Documentation in Python](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part4:-Maintainability:-Unit-testing-&-Documentation)
-6. [DataClass in Python](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python)
-7. [Distributed Big Data](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part6:-Distributed-Big-Data)
-8. [(Py)Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part7:-Spark)
-9. [Query Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part8:-Query-Optimization)
-10. [AWS](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS)
+6. [Functional Programming in Python](https://chrishyland.github.io/func_prog/) (_Author: Chris Hyland_)
+7. [DataClass in Python](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part5:-Common-class-and-Dataclass-in-Python)
+8. [Distributed Big Data](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part6:-Distributed-Big-Data)
+9. [(Py)Spark](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part7:-Spark)
+10. [Query Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part8:-Query-Optimization)
+11. [AWS](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS)
 ### Part2: What I learnt during data science intern
 1. [Key rules in data task](https://github.com/YiranJing/SoftwareEngineering-IndustryApplications-for-Data-Science/wiki/Part12:-Key-rules-for-data-analysis)
    - Apply Pareto principle (80/20 rule)
@@ -63,8 +64,7 @@ This world is developing so quickly, To quickly understand the theory behind new
 
 ***
 
-#### Reference:
+#### Main Reference:
 - [System programming wiki](https://github.com/angrave/SystemProgramming/wiki)
+- [Chris' Web](https://chrishyland.github.io/)
 - [Info1112 w1-w5](https://www.dropbox.com/s/45ssb1nrn5qvsyl/Archive.zip?dl=0&fbclid=IwAR34ghDZegi20yhTHcxVkcdINqZY1fHx2nH6KpzTIqW5nLhly86agzTltH0)
-- [Chris' Data3404 Notes](https://github.com/chrishyland/uni-notes/tree/master/DATA3404)
-- [Datacomp](https://campus.datacamp.com/courses/software-engineering-for-data-scientists-in-python/software-engineering-data-science?ex=3)
