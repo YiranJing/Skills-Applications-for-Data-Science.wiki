@@ -2,7 +2,9 @@
 1. Instructions
    - Register
 1. Emulator
+   - Concept
    - Bit operation
+   - Building an Emulator in Python
 2. Virtual Machine
 3. Containers
 
@@ -97,3 +99,53 @@ We can extract the code using a shift operation + the AND logical operation.
 ``` 
 `b` means bit mask. The second number can be thought of as a **mask** that allows bits through wherever the mask has a one.
  
+### Building an Emulator in Python
+```python
+memory = [0] * 16
+pc = 0
+
+while True:
+	inst = memory[pc]
+	opcode = inst >> 12  # Work out the operation code
+	print(f"opcode is {opcode}")
+	
+	address1 = (inst >> 8)& 0b1111
+	address2 = (inst >> 4)& 0b1111
+	result_address = inst & 0b1111
+	print(f"address1 {address1}")
+	print(f"address2 {address2}")
+	print(f"result_address {result_address}")
+	if opcode == 0b0110:
+		memory[result_address] = memory[address1] + memory[address2]
+		print('ADD executed')
+	elif opcode == 0b0111:
+                memory[result_address] = memory[address1] - memory[address2]
+		print('SUB executed')
+	elif opcode == 0b0000:
+		print('Program STOP')
+		break
+	pc += 1
+```
+
+### From Emulator to Virtual Machines
+Emulators generally emulate all the instructions and registers of a CPU. But if they also emulate all the system aspects such as memory management and I/O then we usually call them Virtual Machines.
+
+***
+## Virtual Machines
+Virtual machines are software computers that provide the same functionality as physical computers. Like physical computers, they run applications and an operating system. However, virtual machines are computer files that run on a physical computer and behave like a physical computer.
+
+VMs are very complete emulations and are capable of running complete operating systems in the emulator. This means you can run another operating system (eg Linux) on your Windows machine by running it in a virtual machine. But Virtual machines are less efficient and run slower than a physical computer. It is possible to speed up the emulator code by writing in a low level language (like C language).
+
+### Why use a Virtual Machine ?
+- it allows you to run a different operating system or a different version of an operating system
+- allows you to run older software
+- allows you to test software in a different environment
+- allows many small systems to simultaneously run on a single large machine
+  - cloud providers use VMs extensively
+
+
+***
+
+## containers 
+
+
