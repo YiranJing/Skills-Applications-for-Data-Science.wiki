@@ -1,14 +1,15 @@
 ## File System
 
 #### Reference:
-[File System](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-1%3A-Introduction)
+- [File System](https://github.com/angrave/SystemProgramming/wiki/File-System%2C-Part-1%3A-Introduction)
+- [Introduction to Handling Files in C](https://chrishyland.github.io/files_in_c/)
 
 content:
 1. Introduction of file system
 2. Shell for File System
 3. Permissions 
 4. Virtual file systems
-
+5. Handling Files in C
 ***
 ### What's the file system?
 A filesystem is how and where information is organized on disk(c ontrols how data is stored and retrieved). Whenever you want to access a file, the filesystem dictates how the file is read. 
