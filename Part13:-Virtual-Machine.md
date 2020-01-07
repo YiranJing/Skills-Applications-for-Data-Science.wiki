@@ -7,6 +7,7 @@
    - Building an Emulator in Python
 2. Virtual Machine
 3. Containers
+4. Practice Questions
 
 ***
 ## Instructions
@@ -24,6 +25,9 @@ For example, `0110` means add. `0100` means address 4. `1000` means address 8. `
 Rather than write 0110010010001100, we use a **human-readable** shorthand called assembly language: `ADD 4, 8, 12`.
 
 Assembly language is translated (by a program **assembler**) into the binary presentation.
+
+#### Registers
+One kind of memory. Special storage in the CPU, whose purpose is for the intermediate result. The processor registers are normally at the top of memory hierarchy, and provide the **fastest way** to access data (small size and small capacity). **`'Index' Registers`**  is a special registers that contain addresses or offsets used when fetching a value from memory. This makes moving through strings and lists of things easier.
 
 ***
 
@@ -147,5 +151,14 @@ VMs are very complete emulations and are capable of running complete operating s
 ***
 
 ## containers 
+
+
+***
+## Practice Questions (Tutorial W5 info1112)
+### Question 1: Emulators
+A hypothetical computer CPU has 
+- instructions (16 bits) or 2 bytes
+- 256 bytes of memory ()
+
 
 
