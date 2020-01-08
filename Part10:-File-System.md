@@ -171,6 +171,29 @@ Check the effective permissions of the user by calling geteuid(). A return value
 
 
 ***
-### Virtual file systems
+## Virtual file systems
 
+POSIX systems, such as Linux and Mac OSX include several virtual filesystems that are mounted (available) as part of the file-system. 
 
+**Files inside these virtual filesystems do not exist on the disk; they are generated dynamically by the kernel when a process requests a directory listing**. 
+
+### Linux Virtual File System
+The Linux virtual file system or virtual file system generally is a layer that sits on the top of your actual file system which allows the user to access different types of file systems. **We can think of virtual file system as an interface between the kernel and the actual file system.**
+
+Linux provides 3 main virtual filesystems: `/dev`, `/proc`, `/sys`
+
+#### `/proc` File System (not exist in Mac OS)
+A list of resources used by each process of system information. Files in the /proc directory are virtual files; therefore, proc is referred to as a virtual file system. 
+
+There is no real file system exists on /proc, it’s a `virtual layer` that is used for dealing with the kernel functionalities. For example, to get the processor specifications, type the following command:
+```
+$ cat /proc/cpuinfo
+$ cat /proc/cpuinfo | grep 'model'  # get specific infor
+```
+A file is dynamically created to show you the CPU info. That is, whenever you read a file under /proc, this invokes some code in the kernel which computes the text to read as the file content. 
+
+#### `mount` find out what filesystems are currently available (mounted)
+Using mount without any options generates a list (one filesystem per line) of mounted filesystems including `networked`, `virtual` and `local` (spinning disk / SSD-based) filesystems. 
+```
+mount | grep /dev  # only see lines that contain 'proc'
+```
