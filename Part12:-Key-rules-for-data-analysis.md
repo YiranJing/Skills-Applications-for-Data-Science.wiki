@@ -49,6 +49,13 @@ df = df.withColumn("SKU", short_column_udf(col("SKU")))
 assert df.count() == old_count, "Some error here" # test on overall dataset
 ```
 
+## Test cases helper: Find edge, corner and general test cases by excel functionality
+For the project using many complex joins/match, we need check enough test cases to ensure the correct result. However, it is not always easy to find general enough test cases. To find **dataset-representative test cases** based on the given dataset, we can use excel functionality, for example:
+![](https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/excelExample.png)
+Based on the joined pivot tables, we can quickly find the corner cases( the yellow cell). And then, we can describe these test cases using `pytest` function.
+
+In other words, excel functionality can help us check in more detail if our coding result is same as excel, and can also help us to identify some situations we ignored before. **To ensure the project will avoid same kind of mistake forever, especially after someone change part of code in the future, we must write corresponding test functions to help us check automatically every time before running out the output data.**  
+
 ## Improve coding by review and reading others' code
 It is a very very important and efficient way of improving coding writing skills, but I realized this until Jan 2020!  
 
