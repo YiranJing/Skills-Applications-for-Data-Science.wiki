@@ -1,6 +1,23 @@
 # Key rules
 There are useful rules/habits I learned during my data science internship.
 
+### Content:
+1. Apply Pareto principle (80/20 rule) in data task 🌟
+2. Experiment-based decision in DS lifeCycle
+3. Focus on data quality all the time
+   - Time difference thinking in cross-sectional modelling
+4. Presentation/Communication with team members, managers.
+5. Consider the efficiency (Big-O) of algorithms
+6. Form the habit to write test functions
+   - Test cases helper: Find edge, corner and general test cases by excel functionality
+7. Improve coding by review and reading others' code
+   - Review code logic and try to re-design it
+   - Try to use some new concepts we are not familiar with
+   - Reading others' Code
+
+***
+
+
 ## Apply Pareto principle (80/20 rule) in data task 
 
 The Pareto principle states that roughly 80% of the effects come from 20% of the causes. In data analysis field, it means that we can resolve 80% problem, or gain 80% values from the main/top 20% issues, which is an **efficient and easy** way to resolve business problems.
@@ -23,8 +40,20 @@ Step 2: based on model performance and comparison, thinking about why better/wor
 
 
 ## Focus on data quality all the time
+I am not saying good model is not important, but data quality is the pre-condition of good prediction result. Apart from dealing with missing value and default value, discovering incorrect value and inconsistent value is more tricky. During NN model turning process, I realized that the noise and error in the data gives the implicit limitation of model performance, (*possible we can get an insensible incorrect model if the training data is further away from the unknown data in the future*). Therefore, I need to keep improving data quality in my mind. 
+##### The ways to find and then fix incorrect values:
+Some incorrect values are not easy to find and fix. There are some practical rules I learnt that can help discorver incorrect labels:
+1. Analysis the FN predictions from the model. For example. If my model predict "Apple" to "Laptop" rather than "Fruit", then I use text similarity to search the whole dataset, also background/business knowledge to justify whether the original label is wrong.
+2. Understand the whole system running rules to avoid change correct value to incorrect ones. Also these background knowlesge can help to fingure out some "dependent" observations. For example, 'financial service' observation and 'bank fee' observation can happen at the same time from the same transaction. Realize these invisible patterns based on different business models are important in DS works, for example, can help feature selection. 
+### Time difference thinking in cross-sectional modelling
+Data difference based on time line are common and important in the real world. Some possible reasons are: Company or governments changes their strategies, or customer behavors change. 
 
-## Communication with team members, managers.
+
+
+
+## Presentation/Communication with team members, managers.
+### (Haven't finish)
+
 
 ## Consider the efficiency (Big-O) of algorithms 
 When we process big data, time efficiency is a key issue we need to concern. There are some point I found that can help to improve computing efficiency:
@@ -49,7 +78,7 @@ df = df.withColumn("SKU", short_column_udf(col("SKU")))
 assert df.count() == old_count, "Some error here" # test on overall dataset
 ```
 
-## Test cases helper: Find edge, corner and general test cases by excel functionality
+### Test cases helper: Find edge, corner and general test cases by excel functionality
 For the project using many complex joins/match, we need check enough test cases to ensure the correct result. However, it is not always easy to find general enough test cases. To find **dataset-representative test cases** based on the given dataset, we can use excel functionality, for example:
 ![](https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/excelExample.png)
 Based on the joined pivot tables, we can quickly find the corner cases( the yellow cell). And then, we can describe these test cases using `pytest` function.
@@ -75,3 +104,5 @@ For example, [dataclass](https://realpython.com/python-data-classes/) in python 
 #### Reading others' Code
 We can realize what aspect we need to improve by reading others' code.
 
+
+***
