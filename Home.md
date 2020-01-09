@@ -35,6 +35,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
    - Communication enough before decision-making
    - Consider the efficiency (Big-O) of algorithms 
    - The habit of writing test functions
+   - Test cases helper: Find edge, corner cases in excel
    - Improve coding by review and reading others' code. 
 
 2. [Inventory Optimization](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part10:-Inventory-Optimisation-Application) in retail industry
