@@ -61,7 +61,8 @@ Rather than simple python script Jupiter notebook, we also need to form the habi
 - **Algorithm optimization** <br />
 We must consider `big-O` during big-data processing. There are lots of topics are suggested to learn, including `memory management`,  `(Distributed) query optimization`, `Data processing and Modelling` etc.
 - **Self-study ability** <br />
-This world is developing so quickly, To quickly understand the theory behind new technology, and then be able to self-learn quickly. 
+This world is developing so quickly, To quickly understand the theory behind new technology, and then be able to self-learn quickly. <br />
+For example, to write **efficient spark application**, we need to understand its underlying `runtime components` like disk usage, network usage, contention, etc., so that we can make an informed decision when things go bad. So we need computer science knowledge.
 
 ***
 
