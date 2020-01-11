@@ -46,9 +46,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 2. [Advice](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/z-Advice)
 ***
 
-## Software Engineering for Data Science
-
-#### This is my self-study notes during the summer holiday (2019 Dec - 2020 Mar)
+## Software Engineering (Computer Science) in Data Science
 
 ### There are some key reasons:
 - **To be able to design and build an efficient data pipeline** <br />
@@ -56,10 +54,14 @@ From query data to deploy model, this process covers lots of skills mentioned in
 In a real job, the database might be built already, and visualization through the dashboard is pretty easy to learn without any programming skills needed, So I won't mention here.
 - **Shell** <br />
 DS job needs `file system management`, `configuration` (necessary skills used in such as AWS, Spark, Hadoop), and we have to use the shell.   
+- **Configuration** <br />
+We need configuration in two situations:  <br />
+   1. Must configuration before usage. For example, running PySpark on AWS Sagemaker, or apply new roles in AWS.
+   2. Adjust default configuration. For example, Spark’s default configuration may or may not be sufficient or accurate for our applications (e.g out of memory error)
 - **Structure coding** <br />
-Rather than simple python script Jupiter notebook, we also need to form the habit of `good Style of Coding-writing` (to make them easily understand and re-produce), know when and where we should write `class`, be able to `test coding by ourself` etc. 
+Rather than simple python script Jupiter notebook, we also need to form the habit of `good Style of Coding-writing` (to make them easily understand and re-produce), know when and where we should write `class`, be able to write enough `test cases` etc. 
 - **Algorithm optimization** <br />
-We must consider `big-O` during big-data processing. There are lots of topics are suggested to learn, including `memory management`,  `(Distributed) query optimization`, `Data processing and Modelling` etc.
+We must consider t`ime and space efficiency` during big-data processing. There are lots of topics are suggested to learn, including `big-O`, `Data structure`, `memory management`, `(Distributed) query optimization`, `Data processing and Modelling` etc.
 - **Self-study ability** <br />
 This world is developing so quickly, To quickly understand the theory behind new technology, and then be able to self-learn quickly. <br />
 For example, to write **efficient spark application**, we need to understand its underlying `runtime components` like disk usage, network usage, contention, etc., so that we can make an informed decision when things go bad. So we need computer science knowledge.
