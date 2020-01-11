@@ -202,3 +202,6 @@ When you have two datasets that are grouped by key and you want to join them, bu
 
 ### Tips for quiery optimization
 https://www.datacamp.com/community/tutorials/apache-spark-python
+
+### TurnOptimize Apache Spark Jobs
+https://www.rea-group.com/blog/how-we-optimize-apache-spark-apps/
