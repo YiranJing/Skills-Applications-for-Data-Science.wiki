@@ -8,6 +8,12 @@ As each node works on its own subset of the total data, it also carries out a pa
 
 [pyspark.sql module](https://spark.apache.org/docs/latest/api/python/pyspark.sql.html#pyspark.sql.functions.pandas_udf)
 
+### Summary of my current finding:
+Working on medium size csv dataset (~30MB) (My test cases are Out of Stock, and Rank analysis, which including lots of join and filter, working on default configuration without optimization turnning)
+- Pyspark local computing is at least 3 times faster than Panda for data processing
+- Sagemaker Pyspark is at least  2 times faster than Pyspark local computing
+- Thus, `Sagemaker Pyspark` (medium instance) is around 7 times faster than panda local computing when processing on medium size dataset in my test projects. 
+- [Can find my test projects here](https://github.com/YiranJing/Lagardere_CommercialAnalysis)
 
 ***
 ### Method 1: Local computing 
@@ -16,15 +22,11 @@ As each node works on its own subset of the total data, it also carries out a pa
 - Spark can have lower memory consumption and can process more data than laptop’s memory size, as it does not require loading the entire data set into memory before processing.
 - Pandas UDFs in Spark 2.3 significantly boosted PySpark performance by combining Spark and Pandas. 
 
-[Example codes](https://github.com/YiranJing/Software-Engineering-for-Data-Science/tree/master/spark)
-
 ### Method 2: Amazon EMR (Recommend)
 ### Motivation:
 Amazon EMR makes deploying Spark and Hadoop easy and cost-effective.
-- [What is AWS EMR and how to use it](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Part9:-AWS-Application-in-DS)
-
-[SageMaker Spark](https://github.com/aws/sagemaker-spark/blob/master/README.md)
-[Amazon SageMaker PySpark](https://github.com/aws/sagemaker-spark/tree/master/sagemaker-pyspark-sdk)
+- [Build Amazon SageMaker notebooks backed by Spark in Amazon EMR](https://aws.amazon.com/blogs/machine-learning/build-amazon-sagemaker-notebooks-backed-by-spark-in-amazon-emr/)
+- [Amazon SageMaker PySpark](https://github.com/aws/sagemaker-spark/tree/master/sagemaker-pyspark-sdk) 
 
 #### Example of using S3 Select with Spark on Amazon EMR
 **S3 Select**: With S3 Select, you can use a simple `SQL expression` to return only the data from the store you’re interested in, instead of retrieving the entire object. [Details](https://aws.amazon.com/blogs/aws/s3-glacier-select/). We shall consider using S3 Select if :
