@@ -155,10 +155,51 @@ VMs are very complete emulations and are capable of running complete operating s
 
 ***
 ## Practice Questions (Tutorial W5 info1112)
+
+#### Byte and hexadecimal convert to integer python
+```python
+# default: int(x=0, base=10) 
+
+# byte
+print("For 1010, int is:", int('1010', 2)) # 10
+print("For 0b1010, int is:", int('0b1010', 2)) # 10
+
+# hexadecimal
+print("For A, int is:", int('A', 16)) # 10
+print("For 0xA, int is:", int('0xA', 16)) # 10
+
+'''
+Another example
+'''
+l = ['0b0', '0b100', '0b1001100']
+y = map(lambda b : int(b,2) , l)
+list(y)   # [0, 4, 76]
+```
+
 ### Question 1: Emulators
 A hypothetical computer CPU has 
+- 256 bytes of memory
+- 4 register 
+   - how many bits are needed to specify a register? ????
 - instructions (16 bits) or 2 bytes
-- 256 bytes of memory ()
+   - starts with an Instruction Code (6 bits)
+   - followed by a Register (2 bits) 
+   - lastly a Memory Address (8 bits)
+
+Thus, 
+
+- mask that would extract the register number from an instruction
+```python
+register = (inst >> 8) & 0b11 
+```
+- mask and shift operation that would extract the operation code from an instruction
+```python
+opcode = (inst >> 10) & 0b111111
+```
+- mask and shift operation that would extract address of operand
+```python
+address =  inst & 0b11111111
+```
 
 
 
