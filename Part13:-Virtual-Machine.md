@@ -179,8 +179,10 @@ list(y)   # [0, 4, 76]
 ### Question 1: Emulators
 A hypothetical computer CPU has 
 - 256 bytes of memory
+   - Thus, a memory address is 8 bit, since 2^8 = 256. (0 ~ 255)
+   - Memory address can store anything, includes instruction, number, etc. See Q2 below. 
 - 4 register 
-   - how many bits are needed to specify a register? ????
+   - 2 bits are needed to specify a register. Since 2 bits (00, 01, 10 , 11) can include 4 choices.
 - instructions (16 bits) or 2 bytes
    - starts with an Instruction Code (6 bits)
    - followed by a Register (2 bits) 
@@ -203,7 +205,6 @@ address =  inst & 0b11111111
 `emulator.py`
 ```python
 import sys
-
 """
 Operation code (6 bits)
 """
@@ -216,14 +217,15 @@ JUMP = 5 # 000101
 JUMPZERO = 6 # 000110
 SAVEPC = 7 # 000111
 PRINT = 8
-
 """
 Assume CPU has 4 registers, 256 bytes of memory
+Program Counter is used to remember where I am in the memory
 """
 memory = [0b0]*256 # 256 bytes of memory for code and data
 registers = [0]*4 # 4 registers
 pc = 0 # emulated Program Counter starts at zero
 instcount = 5 # put a limit on number of instructions to prevent infinite loops
+
 
 """
 Design test cases
@@ -238,7 +240,7 @@ memory[2] = 0b0001101000001010
 memory[3] = 0b0001011100001010 
 
 
-while True: # main loop of an emulator
+while True: # main loop of emulator
 	if instcount <= 0:
 		break
 	instcount = instcount - 1
@@ -259,16 +261,16 @@ while True: # main loop of an emulator
 	# Load register: 
 	elif opcode == LOAD:
 		print ("operation is LOAD")
-		registers[register] = memory[address] 
+		registers[register] = memory[address] # infor from given memory address
 
     # Store register: 
 	elif opcode == STORE:
 		print ("operation is STORE")
-		memory[address] = registers[register]
+		memory[address] = registers[register] # store register info to memory 
 
 	elif opcode == ADD:
 		print ("operation is ADD")
-		registers[register] += memory[address]
+		registers[register] += memory[address] 
 
 	elif opcode == SUB:
 		print ("operation is SUB")
@@ -300,8 +302,46 @@ while True: # main loop of an emulator
 	print(pc)
 	if pc == len(memory):
 		break
-
 ```
 
 ### Question 2: Programs for our computer
-Write a simple program loader that will load a programs
+Write a simple program loader that will load a programs.
+![](https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/VMQ2.png)
+
+```python
+with open('prog.emu', 'rb') as f: 
+    data = bytearray(f.read())
+
+# print each byte of the data array out
+for i, thing in enumerate(data):
+    print("{}: {} = {}".format(i, bin(thing), thing)) # binary 
+```
+```
+0: 0b10 = 2
+1: 0b10100 = 20
+2: 0b11110 = 30
+3: 0b100 = 4
+4: 0b0 = 0
+5: 0b1100 = 12
+6: 0b1 = 1
+7: 0b1000 = 8
+8: 0b0 = 0
+```
+`n_values` = 2 since the first byte is 2. So in next step, we will load line 1 & 2 to memory. 
+```python
+# initialise a memory array, with 256 position
+memory = [0]*256
+# 1. load the static values into the memory array
+offset_static_v = 1
+n_values = data[0]
+for i in range(n_values):
+    memory[i] = data[i+offset_static_v]
+print(memory[:4])
+```
+```
+[20, 30, 0, 0] # what stored inside memory
+```
+Next, read instructions into memory. 
+```python
+```
+Then, 
