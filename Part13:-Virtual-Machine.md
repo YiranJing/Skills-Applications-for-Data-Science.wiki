@@ -7,7 +7,7 @@
    - Building an Emulator in Python
 2. Virtual Machine
 3. Containers
-4. Practice Questions
+4. Practice Questions (info1112 tutorial-w5 solutions)
 
 ***
 ## Instructions
@@ -200,6 +200,108 @@ opcode = (inst >> 10) & 0b111111
 ```python
 address =  inst & 0b11111111
 ```
+`emulator.py`
+```python
+import sys
+
+"""
+Operation code (6 bits)
+"""
+CLEAR = 0 # 000000
+LOAD = 1
+STORE = 2
+ADD = 3
+SUB = 4
+JUMP = 5 # 000101
+JUMPZERO = 6 # 000110
+SAVEPC = 7 # 000111
+PRINT = 8
+
+"""
+Assume CPU has 4 registers, 256 bytes of memory
+"""
+memory = [0b0]*256 # 256 bytes of memory for code and data
+registers = [0]*4 # 4 registers
+pc = 0 # emulated Program Counter starts at zero
+instcount = 5 # put a limit on number of instructions to prevent infinite loops
+
+"""
+Design test cases
+"""
+# LOAD @32 into R0
+memory[0] = 0b0000010000100000
+# ADD to R0 the contents of @33
+memory[1] = 0b0000110100100001
+# Jump to Zero if register is 2 
+memory[2] = 0b0001101000001010
+# Jump to address 10 
+memory[3] = 0b0001011100001010 
 
 
+while True: # main loop of an emulator
+	if instcount <= 0:
+		break
+	instcount = instcount - 1
+	inst = memory[pc]
+	print("\nInstruction is: {0:b}".format(inst))
+	opcode = (inst >> 10) & 0b111111 #### extract operation code
+	print("operation code in binary format: {0:b}".format(opcode))
+	register = (inst >> 8) & 0b11 #### extract register address
+	print('Register in binary format: {0:b}'.format(register))
+	address =  inst & 0b11111111 #### extract operand address 
+	print('Address in binary format: {0:b}'.format(address))
+	print ("operation code is %X, register is %X, address is %X " % (opcode, register, address)) # "%x" for hexadecimal format.
 
+	if opcode == CLEAR:
+		print ("operation is CLEAR")
+		registers[register] = 0
+        
+	# Load register: 
+	elif opcode == LOAD:
+		print ("operation is LOAD")
+		registers[register] = memory[address] 
+
+    # Store register: 
+	elif opcode == STORE:
+		print ("operation is STORE")
+		memory[address] = registers[register]
+
+	elif opcode == ADD:
+		print ("operation is ADD")
+		registers[register] += memory[address]
+
+	elif opcode == SUB:
+		print ("operation is SUB")
+		registers[register] -= memory[address]
+
+	elif opcode == JUMP:
+		print ("operation is JUMP ⭐️")
+		pc = address # jump is implemented by setting PC to operand address 
+		continue
+
+	# Jump to zero: 
+	elif opcode == JUMPZERO: #JUMP if the register is zero
+		print ("operation is JUMPZERO")
+		# jump is implemented by setting PC to operand address
+		if registers[register] == 0:
+			pc = address
+			continue
+            
+	# Save Program Counter to register: 
+	elif opcode == SAVEPC:
+		print ("operation is SAVEPC")
+		registers[register] = pc
+
+	#### playing around
+	elif opcode == PRINT:
+		print()
+
+	pc = pc+1
+	print(pc)
+	if pc == len(memory):
+		break
+
+```
+
+### Question 2: Programs for our computer
+Write a simple program loader that will load a programs
