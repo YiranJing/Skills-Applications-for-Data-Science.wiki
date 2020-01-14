@@ -1,6 +1,8 @@
 #### Reference:
 Info1112 week3
 
+**Everything in Unix is either a file or a process**
+
 ## Process
 When a program is running it is called a process. i.e. A process is an active program. <br />
 
