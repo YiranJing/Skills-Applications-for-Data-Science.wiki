@@ -308,6 +308,11 @@ while True: # main loop of emulator
 Write a simple program loader that will load a programs.
 ![](https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/VMQ2.png)
 
+Based on example below, 
+- Line 1-3: in `initialized memory`. [20, 30, ....]
+- line 4-9: in `instructions part`. [.... 1024, 3073, 2048, ....]
+- `Uninitialised memory`: store infor during running process 
+
 ```python
 with open('prog.emu', 'rb') as f: 
     data = bytearray(f.read())
@@ -317,16 +322,17 @@ for i, thing in enumerate(data):
     print("{}: {} = {}".format(i, bin(thing), thing)) # binary 
 ```
 ```
-0: 0b10 = 2
-1: 0b10100 = 20
-2: 0b11110 = 30
-3: 0b100 = 4
-4: 0b0 = 0
-5: 0b1100 = 12
-6: 0b1 = 1
-7: 0b1000 = 8
-8: 0b0 = 0
+0: 0b10 = 2  # Initialised Memory, how many static variables need to be load in the begining
+1: 0b10100 = 20 # Initialised Memory, static variable 1
+2: 0b11110 = 30 # Initialised Memory, static variable 2
+3: 0b100 = 4 # Instructions 1
+4: 0b0 = 0 # Instructions 1
+5: 0b1100 = 12 # Instructions 2
+6: 0b1 = 1 # Instructions 2
+7: 0b1000 = 8 # Instructions 3
+8: 0b0 = 0 # Instructions 3
 ```
+#### 1. load the static values into the memory array
 `n_values` = 2 since the first byte is 2. So in next step, we will load line 1 & 2 to memory. 
 ```python
 # initialise a memory array, with 256 position
@@ -341,7 +347,48 @@ print(memory[:4])
 ```
 [20, 30, 0, 0] # what stored inside memory
 ```
+#### 2. load the instructions into the memory array
 Next, read instructions into memory. 
-```python
 ```
-Then, 
+00000100 00000000 = 1024  # load  info in memory[0] to register[0]
+00001100 00000001  = 3078 # add  info in memory[1] to register[0]  
+00001000 00000000  = 2048 # store  info in register[0] to memory[0]
+```
+So now, memory array = [20, 30, 1024, 3078, 2048, 0, 0, 0....]
+```python
+# 2. load the instructions into the memory array
+n_instructions = (len(data) - 1 - n_values) // 2  # 3
+instructions = []
+for i,k in zip(data[(n_values+1)::2], data[(n_values+2)::2]):
+    instruction = (i << 8) | k
+    instructions.append(instruction)       
+for i in range(len(instructions)):
+    memory[i + n_values] = instructions[i]
+print(memory[:7])
+```
+```
+[20, 30, 1024, 3073, 2048, 0, 0]
+```
+
+
+#### 3. Execute instructions 
+
+Lets we interpret this process first:<br />
+Run instruction 1:
+```
+00000100 00000000 = 1024  # load  info in memory[0] to register[0]
+memory = [20, 30, 1024, 3073, 2048, 0, 0 ...]
+register = [20, 0, 0, 0]
+```
+Run instruction 2:
+```
+00001100 00000001  = 3078 # add  info in memory[1] to register[0]  
+memory = [20, 30, 1024, 3073, 2048, 0, 0 ...]
+register = [50, 0, 0, 0]
+```
+Run instruction 3:
+```
+00001000 00000000  = 2048 # store  info in register[0] to memory[0]
+memory = [50, 30, 1024, 3073, 2048, 0, 0 ...]
+register = [50, 0, 0, 0]
+```
