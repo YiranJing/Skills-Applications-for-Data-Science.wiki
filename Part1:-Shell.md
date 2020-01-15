@@ -246,16 +246,6 @@ We can also do command substitution whereby we include the output of the command
 echo "There are `cat file.txt | wc -l` number of files in the file"
 ```
 
-### shell variable
-like a `local variable` in a programming language.
-To create a shell variable, you simply assign a value to a name:
-```
-$ training=seasonal/summer.csv     # no space
-$ echo $training
-seasonal/summer.csv
-head -n 1 $training       # donot forget `$`
-```
-
 ***
 
 ## Bash script
@@ -290,11 +280,20 @@ bash headers.sh
 ```
 This tells the shell (which is just a program called `bash`) to run the commands contained in the file `headers.sh`, which produces the same output as running the commands directly.
 
-Scripts **don't have to** have names ending in `.sh`
 ```
 $ bash all-dates.sh > dates.out
 ```
 will extract the output from date.sh to `dates.out`
+
+### shell variable
+like a `local variable` in a programming language.
+To create a shell variable, you simply assign a value to a name:
+```
+$ training=seasonal/summer.csv     # no space
+$ echo $training
+seasonal/summer.csv
+head -n 1 $training       # donot forget `$`
+```
 
 #### `$@` an array containing all the arguments passed into the file
 It can pass filenames to scripts For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
@@ -315,6 +314,34 @@ We can also pass in arguments to our file. Note that the first argument is the n
 ```
 ourfilename=$0
 echo $ourfilename # name of file
+```
+- `$0` - The name of the Bash script.
+- `$1 - $9` - The first 9 arguments to the Bash script. (As mentioned above.)
+- `$#` - How many arguments were passed to the Bash script.
+- `$@` - All the arguments supplied to the Bash script.
+- `$?` - The exit status of the most recently run process.
+- `$$` - The process ID of the current script.
+- `$USER` - The username of the user running the script.
+
+### Quotes
+The variables only had to store a single word. When we want variables to store more complex values however, we need to make use of quotes.
+
+When we enclose our content in quotes we are indicating to Bash that the contents should be considered as a single item. You may use single quotes ( `'` ) or double quotes ( `"` ).
+- Single quotes will treat every character literally.
+- Double quotes will allow you to do substitution (that is include variables within the setting of the value).
+```
+$ myvar='Hello World'
+$ echo $myvar
+Hello World
+$ newvar="More $myvar"
+$ echo $newvar
+More Hello World
+```
+#### Command Substitution
+Command substitution allows us to take the output of a command or program and save it as the value of a variable. To do this we place it within brackets, preceded by a $ sign.
+```
+myvar=$( ls /etc | wc -l )
+echo There are $myvar entries in the directory /etc
 ```
 
 ### Loop
