@@ -236,7 +236,15 @@ To get the variable's value, you must put a dollar sign `$` in front of it
 ```
 $ echo $USER
 yiranjing
+
+$ number=5
+$ echo "This is my ${number}th pair of headphones.
 ```
+We can also do command substitution whereby we include the output of the command in what we are working with. This can be substituted in with the `` symbols.
+```
+echo "There are `cat file.txt | wc -l` number of files in the file"
+```
+
 ### shell variable
 like a `local variable` in a programming language.
 To create a shell variable, you simply assign a value to a name:
@@ -246,6 +254,45 @@ $ echo $training
 seasonal/summer.csv
 head -n 1 $training       # donot forget `$`
 ```
+
+### bash script
+We need to change the file mode to run shell scripts to be executable as well.
+```
+chmod +x myscript.sh
+```
+#### shell script save commands to re-run later
+```
+bash headers.sh
+```
+This tells the shell (which is just a program called `bash`) to run the commands contained in the file `headers.sh`, which produces the same output as running the commands directly.
+
+Scripts **don't have to** have names ending in `.sh`
+```
+$ bash all-dates.sh > dates.out
+```
+will extract the output from date.sh to `dates.out`
+
+#### `$@` an array containing all the arguments passed into the file
+It can pass filenames to scripts For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
+```
+$ bash unique-lines.sh seasonal/summer.csv
+```
+the shell replaces `$@` with `seasonal/summer.csv` and processes one file
+#### `$1` `$2` process a single argument
+Used to refer to specific command-line parameters. For example, you can create a script called `column.sh` that selects a single column from a CSV file when the user provides the filename as the first parameter and the column as the second:
+```
+cut -d , -f $2 $1
+```
+Then run it use
+```
+$ bash column.sh seasonal/autumn.csv 1
+```
+We can also pass in arguments to our file. Note that the first argument is the name of the script.
+```
+ourfilename=$0
+echo $ourfilename # name of file
+```
+
 ### Loop
 ```
 $ for x in 1 2 3; do echo $x; done
@@ -287,6 +334,9 @@ A loop can contain any number of commands. To tell the shell where one ends and 
 ```
 $ for f in seasonal/*.csv; do echo $f; head -n 2 $f | tail -n 1; done
 ```
+```
+for arg in "$@"; do echo "$arg"; done # inside bash script
+```
 
 ### if statement
 ```
@@ -327,9 +377,57 @@ if [ -z "word" ]; then
         echo "The length of the string is 0!"
 fi
 ```
+### function 
+#### Pass variables
+```bash
+#!/bin/bash
+# Passing arguments to a function
+print_something () {
+echo Hello $1
+}
+print_something Mars
+print_something Jupiter
+```
+```
+$ bash arguments_example.sh
+Hello Mars
+Hello Jupiter
+```
+#### Return Values
+We the keyword return to indicate a return status. 
 
+`$?` contains the return status of the previously run command or function. A return status of 0 indicates that everything went successfully. A non zero value indicates an error occurred.
+```bash
+#!/bin/bash
+# Setting a return status for a function
+print_something () {
+echo Hello $1
+return 5
+}
+print_something Mars
+print_something Jupiter
+echo The previous function has a return value of $?
+```
+If all you want to do is return a number (eg. the result of a calculation) then you can consider using the return status to achieve this. It is not it's intended purpose but it will work.
 
-
+One way to get around this is to use Command Substitution and have the function print the result (and only the result).
+```bash
+#!/bin/bash
+# Setting a return value to a function
+lines_in_file () {
+cat $1 | wc -l
+}
+num_lines=$( lines_in_file $1 )
+echo The file $1 has $num_lines lines in it.
+```
+```
+$ cat myfile.txt
+Tomato
+Lettuce
+Capsicum
+$ ./return_hack.sh myfile.txt
+The file myfile.txt has 3 lines in it.
+```
 
 ### `mount` File system mounting
 Mounting a filesystem simply means making the particular filesystem accessible at a certain point in the Linux directory tree. 
@@ -345,33 +443,7 @@ mv 'July 2017.csv' '2017 July data.csv'
 ```
 
 
-### `shell script` save commands to re-run later
-```
-bash headers.sh
-```
-This tells the shell (which is just a program called `bash`) to run the commands contained in the file `headers.sh`, which produces the same output as running the commands directly.
 
-Scripts **don't have to** have names ending in `.sh`
-```
-$ bash all-dates.sh > dates.out
-```
-will extract the output from date.sh to `dates.out`
-
-#### `$@` pass filenames to scripts
-For example, if `unique-lines.sh` contains `sort $@ | uniq`, when you run:
-```
-$ bash unique-lines.sh seasonal/summer.csv
-```
-the shell replaces `$@` with `seasonal/summer.csv` and processes one file
-#### `$1` `$2` process a single argument
-Used to refer to specific command-line parameters. For example, you can create a script called `column.sh` that selects a single column from a CSV file when the user provides the filename as the first parameter and the column as the second:
-```
-cut -d , -f $2 $1
-```
-Then run it use
-```
-$ bash column.sh seasonal/autumn.csv 1
-```
 
 ***
 [Use commend line for C language](https://github.com/YiranJing/C_Language/wiki/Introduction/)
