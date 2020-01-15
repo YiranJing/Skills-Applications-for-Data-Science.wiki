@@ -14,8 +14,10 @@ Computer System is built by a series of layers.
 - User Interface: Shell, the command line interpreter
 - Operating System: Including Windows, UnixOS(maxOS, Linux),is a special kind of program
 
+UnixOS is made by three parts: Kernel, shell and programs
+
 ### Kernel 
-Core of OS. 
+Core of OS. It allocates time and memory to programs and handles the file store and communications in response to system calls (requests from programs for the kernel to do things on behalf of the program, e.g. print characters on the screen, write data to disk, etc).
 
 <img src="https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/kernel.png" width="300" height="250" />
 
@@ -36,6 +38,7 @@ A terminal is just an application that displays the output from the shell
 - `.`: the current directory, so `ls` and `ls .` are same, and `cd .` has no effect. 
 - `~`: your home directory
 - `cd ~`: take you home; `ls ~`: list the contents of your home directory
+- `mkdir`: create new directory; `mkdir -p foo/bar`: force to build parent directory first.
 
 
 ### `cp` copy file
@@ -58,6 +61,11 @@ $ cd backup
 $ ls
 autumn.csv  winter.csv
 ```
+`cp -r` used to copy all subdirectories inside the directory
+```
+$ cp -r old_directory new_directory
+```
+
 
 ### `mv` move and rename file
 - Move file
@@ -84,21 +92,25 @@ removes both `thesis.txt` and `backup/thesis-2017-08.txt`
 rm thesis.txt backup/thesis-2017-08.txt
 ```
 ##### Remove directories
-If you try to rm a directory, the shell prints an error message telling you it can't do that, primarily to stop you from accidentally deleting an entire directory full of work. Instead, you can use a separate command called `rmdir`. For added safety, it only works when the directory is empty, so you must delete the files in a directory before you delete the directory. (Experienced users can use the `-r` option to `rm` to get the same effect; we will discuss command options in the next chapter.)
+If you try to rm a directory, the shell prints an error message telling you it can't do that, primarily to stop you from accidentally deleting an entire directory full of work. Instead, you can use a separate command called `rmdir`. For added safety, it **only works when the directory is empty**, so you must delete the files in a directory before you delete the directory. 
+
+Experienced users can use the `-r` option to `rm` (`rm -r`) to get the same effect; we will discuss command options in the next chapter.
 
 ### `cat` view file's contents
 - `less`: page the output<br/>
-When you `less` a file, one page is displayed at a time; you can press spacebar to page down or type `q` to quit. <br/>
+When you `less` a file, one page is displayed at a time; you can press spacebar to page down or type `q` to quit. 
+`g` beginning of the file. `G` end of the file. 
+<br/>
 ### `head` look start row of a file 
 A quick way to figure out what it contains is to look at the first **10** rows. <br/>
 ```
 head seasonal/summer.csv
 ```
-Display given number of rows by _**command-line flag**_: `-n`
+Display gave number of rows by _**command-line flag**_: `-n`
 ```
 head -n 3 seasonal/summer.csv
 ```
-The above line only display the first three lines.
+The above line only displays the first three lines.
 ```
 tail -n +7 seasonal/spring.csv
 ```
@@ -130,6 +142,11 @@ more common flags:
 - `l`: print the names of files that contain matches, not the matches
 - `n`: print line numbers for matching lines
 - `v`: invert the match, i.e., only show lines that don't match
+3. More Examples:
+```
+grep  -i '^x' file  # print files begin with x and ignore case sensitive.
+```
+
 
 ### Repeat commands
 - press the up-arrow key
@@ -140,7 +157,8 @@ more common flags:
 The one-line description under `NAME` tells you briefly what the command does, and the summary under `SYNOPSIS` lists all the flags it understands. Anything that is optional is shown in square brackets `[...]`, either/or is `|`, and things that can be repeated are shown by `...`
 
 ### `>` redirection 
-store a command's output in a file.
+store a command's output in a file. Will **overwrite** if file already exist.
+`>>` will append to existing files.
 
 ### `|` combine commands
 The pipe symbol tells the shell to use the output of the command on the left as the input to the command on the right.
@@ -155,14 +173,30 @@ cut -d , -f 1 seasonal/spring.csv | grep -v Date | head -n 10
 prints the number of `characters`, `words`, and `lines` in a file. You can make it print only one of these using `-c`, `-w`, or `-l` respectively.
 
 ### wildcards
-1. `*` work on multiple files
+1. `*`: 0 or more. work on multiple files
 ```
 cut -d , -f 1 seasonal/* 
 cut -d , -f 1 seasonal/*.csv
 ```
-2. `?` matches a single character
-3. `[...]` matches any one of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`
-4. `{...}` matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`
+1. `+`: 1 or more.
+2. `?`: matches 0 or 1 character
+3. `[...]`: matches any 1 of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`
+4. `[^abc]`: matches any 1 of char except abc.
+4. `{...}`: matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`
+5. `^x`: begin with x.
+6. `x$`: end with x
+6. `.`: any char.
+
+##### Example
+```
+^ZA.us # start with 'ZA', 'us' appear after Z
+^[ZA]  # start with Z or A
+*list* # contain substring 'list'. (can in the begining, middle or end)
+?list # exactly one char before list, and end with list.
+
+$ grep '^[aeiou].*[aeiou]$' myfile # find all words start with a vowel, and end with a vowel
+$ grep -v -i '[aeiou]' myfile # file all words donot contain a vowel. 
+```
 
 ### `sort` put data in order
 - `-n` sort numerically
