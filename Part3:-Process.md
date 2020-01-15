@@ -1,10 +1,11 @@
-#### Reference:
-Info1112 week3
-
-**Everything in Unix is either a file or a process**
 
 ## Process
 When a program is running it is called a process. i.e. A process is an active program. <br />
+
+**Everything in Unix is either a file or a process**
+
+**When we say we are running a program we are not really running the program but a copy of it which is called a process** Essentially a process is a running instance of a program. Thus there could be several processes representing the same program running in memory at the same time. 
+
 
 It is more than the program code as it includes the program counter, process stack, registers, program code etc. Compared to this, the program code is only the text section.
 
