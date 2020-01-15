@@ -1,6 +1,7 @@
 ### Content
 1. Computer System
 2. Shell
+3. Bash script and control flows
 
 
 ***
@@ -255,10 +256,33 @@ seasonal/summer.csv
 head -n 1 $training       # donot forget `$`
 ```
 
-### bash script
-We need to change the file mode to run shell scripts to be executable as well.
+***
+
+## Bash script
+A script for a computer tells the computer what it should do or say. In the context of Bash scripts we are telling the Bash shell what it should do. Bash scripts are just `plain text files`.
+
+### How do bash script work?
+In the realm of Linux (and computers in general) we have the concept of programs and processes. A program is a blob of binary data consisting of a series of instructions for the CPU and possibly other resources (images, sound files and such) organised into a package and typically stored on your hard disk. **When we say we are running a program we are not really running the program but a copy of it which is called a process**. What we do is copy those instructions and resources from the hard disk into working memory (or RAM). We also allocate a bit of space in RAM for the process to store variables (to hold temporary working data) and a few flags to allow the operating system (OS) to manage and track the process during it's execution.
+
+
+#### The Shebang (#!)
+```bash
+#!/bin/bash
 ```
-chmod +x myscript.sh
+Following it is the path to the interpreter (or program) that should be used to run (or interpret) the rest of the lines in the text file. (For Bash scripts it will be the path to Bash, but there are many other types of scripts and they each have their own interpreter.)
+
+Formatting is important here. The shebang must be on the very first line of the file.
+
+#### How to run bash script
+Before we can execute a script it must have the execute permission set (for safety reasons this permission is generally not set by default). 
+```
+$ ./myscript.sh
+bash: ./myscript.sh: Permission denied
+$ ls -l myscript.sh
+-rw-r--r-- 18 ryan users 4096 Feb 17 09:12 myscript.sh
+$ chmod 755 myscript.sh # chmod +x myscript.sh
+$ ls -l myscript.sh
+-rwxr-xr-x 18 ryan users 4096 Feb 17 09:12 myscript.sh
 ```
 #### shell script save commands to re-run later
 ```
