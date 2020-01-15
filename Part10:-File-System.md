@@ -124,6 +124,10 @@ short for `change the file mode bits`. Example: Let's say you are the owner of a
 $ chmod u=rwx,g=rx,o=r myfile
 // equivalent command 
 $ chmod 754 myfile
+
+$ chmod g+rwx myfile
+$ chmod go-rwx myfile
+$ chmod a+r, a-w myfile
 ```
 The base-8 ('octal') digits describe the permissions for each role: 
 - 4 stands for "read"
