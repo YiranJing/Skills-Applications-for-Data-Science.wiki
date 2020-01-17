@@ -14,7 +14,7 @@ There are useful rules/habits I learned during my data science internship.
    - Review code logic and try to re-design it
    - Try to use some new concepts we are not familiar with
    - Reading others' Code
-
+8. Knowing what you are good at (your talent) and what you can do well
 ***
 
 
@@ -52,7 +52,15 @@ Data difference based on time line are common and important in the real world. S
 
 
 ## Presentation/Communication with team members, managers.
+
+#### Communication with team members:
+- Be respect and friendly. There are some kinds of people we are not like to work with, but we must corporate well and happy. 
+- Be patient to listen to their ideas/process, try to understand whatever we have better idea or not, evenif we disagree.
+
 ### (Haven't finish)
+#### Communication with higher managers
+
+#### Communication with 
 
 
 ## Consider the efficiency (Big-O) of algorithms 
@@ -104,5 +112,13 @@ For example, [dataclass](https://realpython.com/python-data-classes/) in python 
 #### Reading others' Code
 We can realize what aspect we need to improve by reading others' code.
 
+## Knowing what you are good at (your talent) and what you can do well
+What you can be good at is super important, for good mood, passion, and confidence. But
+- It is not easy/straightforward to realize what's their talent without self-experience. For example, student A has no idea if he is good at research without trying.
+- Also, we might misunderstand what we are good at, under the influence of expectations from ourselves/parents/society/calture etc. They are all not true without self-experience! 
+
+**Listening to (and Trust) the true feelings of ourselves from multiple experiences** (from life, job, interns, volunteer, research). Then we can realize what's we truly good at and be able to do well! For example, during the processing working with different types of people, and work in different projects, through the feelings and comparisons with others, we can easily know what we are good at and be able to do well! 
+
+<img src="https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/dothings.png" width="600" height="500" />
 
 ***
