@@ -114,7 +114,7 @@ We can realize what aspect we need to improve by reading others' code.
 
 ## Knowing what you are good at (your talent) and what you can do well
 What you can be good at is super important, for good mood, passion, and confidence. But
-- It is not easy/straightforward to realize what's their talent without self-experience. For example, student A has no idea if he is good at research without trying.
+- It is not easy/straightforward to realize what's their talent without self-experience. For example, A has no idea if he is good at research without trying.
 - Also, we might misunderstand what we are good at, under the influence of expectations from ourselves/parents/society/calture etc. They are all not true without self-experience! 
 
 **Listening to (and Trust) the true feelings of ourselves from multiple experiences** (from life, job, interns, volunteer, research). Then we can realize what's we truly good at and be able to do well! For example, during the processing working with different types of people, and work in different projects, through the feelings and comparisons with others, we can easily know what we are good at and be able to do well! 
