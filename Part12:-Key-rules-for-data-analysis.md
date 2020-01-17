@@ -3,10 +3,11 @@ There are useful rules/habits I learned during my data science internship.
 
 ### Content:
 1. Apply Pareto principle (80/20 rule) in data task 🌟
+2. Knowing what you are good at (talent) and can do well
+2. Presentation/Communication with team members, managers.
 2. Experiment-based decision in DS lifeCycle
 3. Focus on data quality all the time
    - Time difference thinking in cross-sectional modelling
-4. Presentation/Communication with team members, managers.
 5. Consider the efficiency (Big-O) of algorithms
 6. Form the habit to write test functions
    - Test cases helper: Find edge, corner and general test cases by excel functionality
@@ -14,7 +15,6 @@ There are useful rules/habits I learned during my data science internship.
    - Review code logic and try to re-design it
    - Try to use some new concepts we are not familiar with
    - Reading others' Code
-8. Knowing what you are good at (your talent) and what you can do well
 ***
 
 
@@ -29,6 +29,30 @@ But apply the Pareto principle doesn't mean that we don't need to consider the p
 Take my inventory optimization project as an example, my team considers time effect, sell margin effect, and inventory segmentation by unsupervised learning method in the beginning. Intuitively, all of them are important in business situations, but after I identify that they are not main effects in our situation by enough data exploration, I said we can ignore these factors first. By applying simple rules of comparing facing, capacity and monthly qty sold, we already find most of the issued items. Then adjust them to relatively reasonable levels after communication with store managers. Again, find the optimal level is hard, but find a relatively good enough solution is much easier.
 
 Also, from the perspective of decision operators, rather than decision making, they are more happy to **fix the most serious (few) issues first**, rather than fix all issues at the first/same time. For example, if you let the store manager rearrange more than half of items's `facing` and `capacity`, it is lots of work to do and no one can justify it truly worth. Rather, suggest adjusting the capacity/depth of the items which have really bad sales and surplus capacity repeated every month. As most of inventory losses come from these few items, and they are relevantly easy to adjust. 
+
+## Knowing what you are good at (your talent) and what you can do well
+What you can be good at is super important, for good mood, passion, and confidence. But
+- It is not easy/straightforward to realize what's their talent without self-experience. For example, people has no idea if he is good at doing research without real experience. 
+- Also, we might misunderstand what we are good at, under the influence of expectations from ourselves/peers/society/culture etc. They are all not true without self-experience! 
+
+**Listening to (and Trust) the true feelings of ourselves from multiple experiences** (from life, job, interns, volunteer, research). Then we can realize what we are able to do well! For example, during the processing working with different types of people, and work in different projects, through the feelings and comparisons with others, we can easily know what we are good at and be able to do well! 
+
+<img src="https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/dothings.png" width="600" height="500" />
+
+
+## Presentation/Communication with team members, managers.
+
+#### Communication with team members:
+- Be respect and friendly. There are some kinds of people we are not like to work with, but we must corporate well and happy. 
+- Be patient to listen to their ideas/process, try to understand whatever we have better idea or not, evenif we disagree.
+
+### (Haven't finish)
+#### Communication with higher managers
+
+#### Communication with 
+
+***
+
 
 ## Experiment-based decision in DS lifeCycle
 It actually another application of Pareto principle, in ML model-based cases.
@@ -47,21 +71,6 @@ Some incorrect values are not easy to find and fix. There are some practical rul
 2. Understand the whole system running rules to avoid change correct value to incorrect ones. Also these background knowlesge can help to fingure out some "dependent" observations. For example, 'financial service' observation and 'bank fee' observation can happen at the same time from the same transaction. Realize these invisible patterns based on different business models are important in DS works, for example, can help feature selection. 
 ### Time difference thinking in cross-sectional modelling
 Data difference based on time line are common and important in the real world. Some possible reasons are: Company or governments changes their strategies, or customer behavors change. 
-
-
-
-
-## Presentation/Communication with team members, managers.
-
-#### Communication with team members:
-- Be respect and friendly. There are some kinds of people we are not like to work with, but we must corporate well and happy. 
-- Be patient to listen to their ideas/process, try to understand whatever we have better idea or not, evenif we disagree.
-
-### (Haven't finish)
-#### Communication with higher managers
-
-#### Communication with 
-
 
 ## Consider the efficiency (Big-O) of algorithms 
 When we process big data, time efficiency is a key issue we need to concern. There are some point I found that can help to improve computing efficiency:
@@ -111,14 +120,5 @@ For example, [dataclass](https://realpython.com/python-data-classes/) in python 
 
 #### Reading others' Code
 We can realize what aspect we need to improve by reading others' code.
-
-## Knowing what you are good at (your talent) and what you can do well
-What you can be good at is super important, for good mood, passion, and confidence. But
-- It is not easy/straightforward to realize what's their talent without self-experience. For example, A has no idea if he is good at research without trying.
-- Also, we might misunderstand what we are good at, under the influence of expectations from ourselves/parents/society/calture etc. They are all not true without self-experience! 
-
-**Listening to (and Trust) the true feelings of ourselves from multiple experiences** (from life, job, interns, volunteer, research). Then we can realize what's we truly good at and be able to do well! For example, during the processing working with different types of people, and work in different projects, through the feelings and comparisons with others, we can easily know what we are good at and be able to do well! 
-
-<img src="https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/dothings.png" width="600" height="500" />
 
 ***
