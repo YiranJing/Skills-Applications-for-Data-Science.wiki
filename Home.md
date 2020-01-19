@@ -2,7 +2,7 @@
 
 
 - Skilled Data Scientist: Software Engineering knowledge/skills, and Research/Mathematics knowledge.
-- (Business) Valuable Data Scientist: Job experience and **Problem-Solving Skills**. 
+- (Business) Valuable Data Scientist: Job experience and **[Problem Solving Skills](https://ryanstutorials.net/problem-solving-skills/)**. 
 - Top Data Scientist: Passion matters. 
 
 When you feel you are creative, self-motivative, enjoy what you are doing, be positive about the future whatever bad things happen, you find your passion.
