@@ -42,6 +42,7 @@ When you feel you are creative, self-motivative, enjoy what you are doing, be po
 3. Transcation Classification in fintech industry
 
 ### Part3: Soft Skills for data science
+1. [Problem Solving Skills](https://ryanstutorials.net/problem-solving-skills/)
 1. [Soft Skills](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/Soft-skills)
 2. [Advice](https://github.com/YiranJing/Software-Engineering-for-Data-Science/wiki/z-Advice)
 ***
