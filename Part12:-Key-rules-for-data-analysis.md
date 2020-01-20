@@ -26,6 +26,8 @@ In most data analysis cases, we always have lots of possible directions to explo
 
 But apply the Pareto principle doesn't mean that we don't need to consider the problem in detail. By contrast, it **requires we have a really good understanding of the whole task and consider enough**. We can practice enhancing the ability to correctly identify the top 20% issue.
 
+![](https://github.com/YiranJing/Skills-Applications-for-Data-Science/blob/master/image/resolveRightProblem.png)
+
 Take my inventory optimization project as an example, my team considers time effect, sell margin effect, and inventory segmentation by unsupervised learning method in the beginning. Intuitively, all of them are important in business situations, but after I identify that they are not main effects in our situation by enough data exploration, I said we can ignore these factors first. By applying simple rules of comparing facing, capacity and monthly qty sold, we already find most of the issued items. Then adjust them to relatively reasonable levels after communication with store managers. Again, find the optimal level is hard, but find a relatively good enough solution is much easier.
 
 Also, from the perspective of decision operators, rather than decision making, they are more happy to **fix the most serious (few) issues first**, rather than fix all issues at the first/same time. For example, if you let the store manager rearrange more than half of items's `facing` and `capacity`, it is lots of work to do and no one can justify it truly worth. Rather, suggest adjusting the capacity/depth of the items which have really bad sales and surplus capacity repeated every month. As most of inventory losses come from these few items, and they are relevantly easy to adjust. 
