@@ -42,9 +42,12 @@ The `fork()` system call is used by a process to create another process. The pro
 ![fork()](https://github.com/YiranJing/Software-Engineering-for-Data-Science/blob/master/image/Parent%20and%20Child%20Process.png)
 In other words, a parent process is one that creates a child process. A parent process may have multiple child processes but a child process only one parent process. 
 
-On the success of a fork() system call, the PID of the child process is returned to the parent process and 0 is returned to the child process, on the failure of a fork() system call, -1 is returned to the parent process and a child process is not created.
+Below are different values returned by `fork() system call`.
+- Negative Value: creation of a child process was unsuccessful.
+- Zero: Returned to the newly created child process.
+- Positive value: Returned to parent or caller. The value contains process ID of newly created child process.
 
-[Fork System Call in C](https://linuxhint.com/fork_linux_system_call_c/) 
+[Fork System Call in C](https://www.geeksforgeeks.org/fork-system-call/) 
 
 A child process is created as its _**parent process’s copy**_ and inherits most of its attributes. If a child process has no parent process, it was created directly by the kernel.
 
@@ -64,7 +67,8 @@ Well each process gets its own dictionary of environment variables that are copi
 ### `exec` system call
 **`exec` make the child process execute another program**: Use exec after fork, then any lines of code after the exec call are replaced
 
-Execute a new program, **replacing** the current process; they do not return. On Unix, the new executable is loaded into the current process and will have the same process id as the caller.
+Execute a new program, **replacing** the current process; they do not return. On Unix, the new executable is loaded into the current process and both processes will execute the next instruction following the fork system call. **A child process uses the same pc(program counter), same CPU registers, same open files which use in the parent process.** But it does not mean they are identical. OS allocate different data and states for these two processes, and the control flow of these processes can be different. 
+
 A simple example: 
 ```python
 import os
@@ -78,14 +82,34 @@ I'm printed once!
 You see this line twice!
 You see this line twice!
 ```
+#### Calculate number of times hello is printed
+```c
+fork(); 
+fork(); 
+fork(); 
+printf("hello\n"); 
+```
+Total Number of Processes = $2^n$, where n is number of fork system calls. So here n = 3, 2^3 = 8. (7 new child processes and one original process).
+```
+fork ();   // Line 1
+fork ();   // Line 2
+fork ();   // Line 3
 
+       L1       // There will be 1 child process 
+    /     \     // created by line 1.
+  L2      L2    // There will be 2 child processes
+ /  \    /  \   //  created by line 2
+L3  L3  L3  L3  // There will be 4 child processes 
+                // created by line 3
+```
+
+#### Another Example:
 ```python
 # path: path to file containing the program
 # arg: arguments passed to process
 # env: shell environment variables passed to process
 os.execle(path, arg0, arg1, ...env)
-```
-Example: 
+``` 
 ```python
 import os
 import time
