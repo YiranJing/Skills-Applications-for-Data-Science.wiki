@@ -39,8 +39,8 @@ A statistical model that can be described by a finite set of (fixed, unknown) pa
 2. **Non-Parametric model**:
 No fixed model form here and the number of parameters in the parameter space grows with the size of training data.
 - Example: KNN
-- Con: Less assumptions
-- Pro: Hard to interpret.
+- Con: Less assumptions and low bias
+- Pro: 1. Hard to interpret. 2. Computationally intense, curse of dimensionality can occur. 3. Very sensitive to values.
 
 ### Model comparison: 
 In the model training process, we search among possible models in some families of models for one which is as good as possible. But the definition of "good" is tricky. There are main aspects we shall consider:
