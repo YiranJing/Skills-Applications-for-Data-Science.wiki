@@ -31,9 +31,19 @@ The type of response:
    - Supervised classification: Decision tree classifier, Logistic regression, KNN, 
    - Un-sepervised classification: Cluster analysis (K-means cluster, hierarchical cluster), Neural network (Auto-Encoding)
 
+Parametic structure:
+1. **Parametric model**: <br>
+A statistical model that can be described by a finite set of (fixed, unknown) parameters. 
+- Con: Easy understanding
+- Pro: Less flexible
+2. **Non-Parametric model**:
+No fixed model form here and the number of parameters in the parameter space grows with the size of training data.
+- Example: KNN
+- Con: Less assumptions
+- Pro: Hard to interpret.
 
 ### Model comparison: 
-In the model training process, we search among possible models in some family of models for one which is as good as possible. But the definition of "good" is tricky. There are main aspects we shall consider:
+In the model training process, we search among possible models in some families of models for one which is as good as possible. But the definition of "good" is tricky. There are main aspects we shall consider:
 1. **Accuracy** (The lower the loss function, the better. MAE, MAPE, etc. )
 2. **Interpretability**: Is it easy to understand? generally, the more complex, the harder to interpret. (this is the reason why linear regression is so popular)
 3. **Robustness**: Is the model performance stable testing on the different(future) dataset?: 
