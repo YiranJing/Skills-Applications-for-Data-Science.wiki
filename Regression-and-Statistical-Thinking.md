@@ -34,6 +34,7 @@ In other words, the model error is the difference between the observed value and
 ## Non-Parametric Regression
 还没写！！
 
+
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
 
@@ -58,7 +59,10 @@ The type of response:
    - Supervised classification: Decision tree classifier, Logistic regression, KNN, 
    - Un-sepervised classification: Cluster analysis (K-means cluster, hierarchical cluster), Neural network (Auto-Encoding)
 
-Parametic structure:
+### Statistical Models
+A statistical Model is a set of distributions, densities, or regression functions. A statistical model **incorporates assumptions** and **parameters**. Thus we must check assumptions (such as outlier diagnostics) after model learning, and **Parameter** is a quantity that indexes a set of distributions. 
+
+We can think of parameters as numerical characteristics of a statistical model. 
 1. **Parametric model**: <br>
 A statistical model that can be described by a finite set of (fixed, unknown) parameters. 
 - Con: Easy understanding
@@ -90,7 +94,13 @@ Want make decision on uncertainty => Using specific language => probability => m
 - **Statistics**: One major task is to obtain information about population though analysis the of the sample.
 - **Probability**: The mathematical language for quantify uncertainty.
 
-### The main idea of inference
+### Statistical Inference
+Statistical Inference is a the process of **using data analysis to deduce properties** of an underlying probability distribution. For example, we may want to infer some features of distribution F such as mean(conditional mean E(Y|X = x)). There are three types inferential problems:
+1. (Point) estimation
+2. Confidence Interval
+3. Hypothesis testing 
+
+#### Sample matter in the Inference
 1. A simple is a good representation of the population (sample colllection)
 2. There is an element **uncertainty** as to *how well* the sample represents the population. (sampling error, sampling variation, non-sample error) 
 3. The way the sample taken is matter. 
