@@ -31,6 +31,9 @@ In other words, the model error is the difference between the observed value and
 ## Generalised Linear Models
 这里写简单定义，为什么， 和链接
 
+## Non-Parametric Regression
+还没写！！
+
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
 
