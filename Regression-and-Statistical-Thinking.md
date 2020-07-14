@@ -7,13 +7,29 @@ Reference:
 
 
 
-## Machine Learning
+# Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
 
 ### Warning!
 - The model is deceptive if data does not represent population. (Data collection bias, missing value etc.)
-- The model is useless if the future testing data is different a lot from the current training data (time difference is a common issue). 
+- The model is useless if the future testing data is different a lot from the current training data (time difference is a common issue). Idealy, we split data random (70-80% as training data, 20-30% as testing, but in the practice, we using the past and current data to training model, and testing on the future data, so it is not random! )
 
+
+## Family of models
+Label data or not: 
+1. **Supervised ML**: labelled response in the training data
+   - Linear regression
+   - KNN
+2. **Un-supervised ML**: unlabelled response <br>
+*For example, ebay want to get more information about online customers based on their purchase history (guess the gender, age, annual income etc.)*
+   - Cluster analysis
+3. **Semi-supervised ML**
+
+The type of response:
+1. **Regression**: (quantitative target)
+2. **Classification**: (categorical target)
+   - Supervised classification: Decision tree classifier, Logistic regression, KNN, 
+   - Un-sepervised classification: Cluster analysis (K-means cluster, hierarchical cluster), Neural network (Auto-Encoding)
 
 
 ### Model comparison: 
@@ -24,14 +40,26 @@ In the model training process, we search among possible models in some family of
 4. **Efficiency**: Time complexity (time needed to train the model using the large dataset) is also important here.
 5. **Model assumption**: To choose the right model, we must be aware of the *limits of models*: are model's assumptions satisfiable in the give dataset? (run residual diagnostic for example.) 
 
-Unlike Kaggle competition, In the practice, we prefer the simpler model with good enough accuracy, and high interpretability. For example, in the multi-classification problem, logistic regression is much faster and easily interpretable, compared with the neural network, but the accuracy is lower. This is a kind of *Interpretability-accuracy trade-off*.  
+Unlike Kaggle competition, In the practice, we prefer the simpler model with good enough accuracy, and high interpretability. For example, in the multi-classification problem, logistic regression is much faster and easily interpretable, compared with the neural network, but the accuracy is lower. This is a kind of **Speed-Accuracy-complexity trade-off**.  
 
 
 
+#### Predictive analysis VS causal analysis:
+- Causal: If we do X=x, then we expected E(Y|X=x).
+- Predictive: If we observe X=x, then we predict E(Y|X=x).
 
+-------------------------
+# Statistical Thinking
 
+Want make decision on uncertainty => Using specific language => probability => models => make decision
 
+- **Statistics**: One major task is to obtain information about population though analysis the of the sample.
+- **Probability**: The mathematical language for quantify uncertainty.
 
+### The main idea of inference
+1. A simple is a good representation of the population (sample colllection)
+2. There is an element **uncertainty** as to *how well* the sample represents the population. (sampling error, sampling variation, non-sample error) 
+3. The way the sample taken is matter. 
 
 
 
