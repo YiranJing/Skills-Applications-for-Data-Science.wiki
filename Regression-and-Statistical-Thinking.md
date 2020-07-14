@@ -4,8 +4,32 @@ Reference:
 3. 
 
 
+# Regression 
+### Why regression
+1. Study the relationship among variables (independent + dependent variables). 
+2. Predict Y based on X.
+3. Ask "what if" question: what happen for Y if conditions(X) changes. **Warning! the regression interpretation is not the same as causal interpretation,** we can only resolve causality problem by appropriate study design.
 
+#### Predictive analysis VS causal analysis:
+- Causal: If we do X=x, then we expected E(Y|X=x).
+- Predictive: If we observe X=x, then we predict E(Y|X=x).
 
+### Regression Def
+A regression model is a set of F_y|x(Y|X) (conditional distribution, statistical structure), where Y is the response, X is p-dimentional vectors.
+- **Regression function**: mu(x) = E(Y|X), which is a conditional expectation. 
+- **Goal**: Finded the best estimate hat_mu(x), mini assumptions of the conditional distribution F_y|x.
+
+### Model error: 
+**Total error = irreducible error + reducible error**
+- **Irreducible error**: 这里没写
+- **Reducible error**: 
+   - **Bias**: how flexible the model is: For example, linear regression model has high bias, since it fits the straight line, but the data pattern might be more complicated. 
+   - **Variance**: how close the model fits the data. (high variance can cause overfitting.)
+
+In other words, the model error is the difference between the observed value and the predicted value. Predict accurately all the time is impossible. Not only irreducible error (white noise), but also because every model is wrong, the models are just useful tools to help us understanding the data in a better way. In the practice, we cannot control the white noise, what we can do is to find a good model that can mini reducible error. 
+
+## Generalised Linear Models
+这里写简单定义，为什么， 和链接
 
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
@@ -54,9 +78,6 @@ Unlike Kaggle competition, In the practice, we prefer the simpler model with goo
 
 
 
-#### Predictive analysis VS causal analysis:
-- Causal: If we do X=x, then we expected E(Y|X=x).
-- Predictive: If we observe X=x, then we predict E(Y|X=x).
 
 -------------------------
 # Statistical Thinking
