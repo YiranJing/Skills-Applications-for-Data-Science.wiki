@@ -67,8 +67,7 @@ but in general there is. Probabilistic prediction is a worthwhile endeavor, but 
 Machine learning is a **practical activity** and statistics is a theoretical abstraction:
 - Machine Learning is an algorithm that can learn from data without relying on rules-based programming.
 - Statistical modeling is a formalization of relationships between variables in the data in the form of mathematical equations.
-
-"Traditional" linear regression may be considered by some Machine Learning researchers to be too simple to be considered "Machine Learning", and to be merely "Statistics". More advanced algorithms arise from linear regression, such as ridge regression, least angle regression, and LASSO, which are probably used by many Machine Learning researchers, and to properly understand them, you need to understand the basic Linear Regression.
+- "Traditional" linear regression may be considered by some Machine Learning researchers to be too simple to be considered "Machine Learning", and to be merely "Statistics". More advanced algorithms arise from linear regression, such as ridge regression, least angle regression, and LASSO, which are probably used by many Machine Learning researchers, and to properly understand them, you need to understand the basic Linear Regression.
 ---
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
