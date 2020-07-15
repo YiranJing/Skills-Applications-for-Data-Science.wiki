@@ -62,7 +62,14 @@ As the influential regression coefficient can have non-zero coefficients, in oth
 A causal or counter-factual prediction would say what would happen if we made those variables take on those values. There may be no difference between selection and intervention, in which case regression can work as a tool for causal inference; 
 but in general there is. Probabilistic prediction is a worthwhile endeavor, but it’s important to be clear that this is what regression does. There are techniques for doing actually causal prediction, We cannot thoughtlessly use regression for causal inference.
 
+----
+## Relationship between ML and Regression
+Machine learning is a **practical activity** and statistics is a theoretical abstraction:
+- Machine Learning is an algorithm that can learn from data without relying on rules-based programming.
+- Statistical modeling is a formalization of relationships between variables in the data in the form of mathematical equations.
 
+"Traditional" linear regression may be considered by some Machine Learning researchers to be too simple to be considered "Machine Learning", and to be merely "Statistics". More advanced algorithms arise from linear regression, such as ridge regression, least angle regression, and LASSO, which are probably used by many Machine Learning researchers, and to properly understand them, you need to understand the basic Linear Regression.
+---
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
 
@@ -118,7 +125,8 @@ Unlike Kaggle competition, In the practice, we prefer the simpler model with goo
 
 Want make decision on uncertainty => Using specific language => probability => models => make decision
 
-- **Statistics**: One major task is to obtain information about population though analysis the of the sample.
+- **Statistics**: The science of learning from data (or making sense out of data), and of measuring, controlling and communicating uncertainty
+One major task is to obtain information about population though analysis the of the sample.
 - **Probability**: The mathematical language for quantify uncertainty.
 - **Sampling distribution**: The **distribution of estimator** hat(theta_n). Note that the sampling distribution is crucial in the statistical inference, as the properties of estimator are based on its distribution. **Asymptotically Normal** is very useful to draw conclusion based on sampling distribution. 
 
