@@ -34,6 +34,21 @@ In other words, the model error is the difference between the observed value and
 ## Non-Parametric Regression
 还没写！！
 
+### Linear regression is not the philosopher's stone
+Whether the variable influence the response, not related to if its coeffcient is 0 or not. In other words, the variable has a significant regression coefficient, it may not influence the response.
+
+A variable with no influence can have a non-zero coefficient and The a variable has an insignificant regression coefficient, still can influence the response;  (e.g., because it is correlated with an omitted variable which does have influence).
+
+(also wrong) If the input variables change, we can predict how much the response will change by plugging in to the regression. (no promising of causal relationship)
+
+### Why the regression results can provide little or no evidence for the claims?
+As the influential regression coefficient can have non-zero coefficients, in other words, whether the claim is true or false, the regression can easily have non-zero coefficient although non causal relation here. 
+
+### The regression does is probabilistic prediction. 
+
+A causal or counter-factual prediction would say what would happen if we made those variables take on those values. There may be no difference between selection and intervention, in which case regression can work as a tool for causal inference; 
+but in general there is. Probabilistic prediction is a worthwhile endeavor, but it’s important to be clear that this is what regression does. There are techniques for doing actually causal prediction, We cannot thoughtlessly use regression for causal inference.
+
 
 # Brief Introduction of Machine Learning
 Create computer system (generally models) that does something well, and gets better when we have more data. 
@@ -82,21 +97,6 @@ In the model training process, we search among possible models in some families 
 5. **Model assumption**: To choose the right model, we must be aware of the *limits of models*: are model's assumptions satisfiable in the give dataset? (run residual diagnostic for example.) 
 
 Unlike Kaggle competition, In the practice, we prefer the simpler model with good enough accuracy, and high interpretability. For example, in the multi-classification problem, logistic regression is much faster and easily interpretable, compared with the neural network, but the accuracy is lower. This is a kind of **Speed-Accuracy-complexity trade-off**.  
-
-### Linear regression is not the philosopher's stone
-Whether the variable influence the response, not related to if its coeffcient is 0 or not. In other words, the variable has a significant regression coefficient, it may not influence the response.
-
-A variable with no influence can have a non-zero coefficient and The a variable has an insignificant regression coefficient, still can influence the response;  (e.g., because it is correlated with an omitted variable which does have influence).
-
-(also wrong) If the input variables change, we can predict how much the response will change by plugging in to the regression. (no promising of causal relationship)
-
-### Why the regression results can provide little or no evidence for the claims?
-As the influential regression coefficient can have non-zero coefficients, in other words, whether the claim is true or false, the regression can easily have non-zero coefficient although non causal relation here. 
-
-### The regression does is probabilistic prediction. 
-
-A causal or counter-factual prediction would say what would happen if we made those variables take on those values. There may be no difference between selection and intervention, in which case regression can work as a tool for causal inference; 
-but in general there is. Probabilistic prediction is a worthwhile endeavor, but it’s important to be clear that this is what regression does. There are techniques for doing actually causal prediction, We cannot thoughtlessly uses regression for causal inference.
 
 
 
