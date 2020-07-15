@@ -26,9 +26,22 @@ A regression model is a set of F_y|x(Y|X) (conditional distribution, statistical
    - **Bias**: how flexible the model is: For example, linear regression model has high bias, since it fits the straight line, but the data pattern might be more complicated. 
    - **Variance**: how close the model fits the data. (high variance can cause overfitting.)
 
-In other words, the model error is the difference between the observed value and the predicted value. Predict accurately all the time is impossible. Not only irreducible error (white noise), but also because every model is wrong, the models are just useful tools to help us understanding the data in a better way. In the practice, we cannot control the white noise, what we can do is to find a good model that can mini reducible error. 
+In other words, the model error is the difference between the observed value and the predicted value. Predict accurately all the time is impossible. Not only irreducible error (white noise), but also because every model is wrong, the models are just useful tools to help us understand the data in a better way. In the practice, we cannot control the white noise, what we can do is to find a good model that can mini reducible error. 
 
-## Generalised Linear Models
+## Linear Regression
+### Why LR so popular:
+1. 
+2. 
+3. 
+
+### Why Not the linear probability model? (For example, GLMs)
+1. In most cases, the linearity assumption does not hold.
+2. The linear probability approach is not robust to outliers.
+3. Linear probate categorical probility does not generalised to categorical response with more than 2 classes.
+
+The linearity is in terms of the coefficients βj’s, not the Xj’s
+
+## Generalised Linear Model
 这里写简单定义，为什么， 和链接
 
 ## Non-Parametric Regression
@@ -62,7 +75,7 @@ Create computer system (generally models) that does something well, and gets bet
 Label data or not: 
 1. **Supervised ML**: labelled response in the training data
    - Linear regression
-   - KNN
+   - KNN 
 2. **Un-supervised ML**: unlabelled response <br>
 *For example, ebay want to get more information about online customers based on their purchase history (guess the gender, age, annual income etc.)*
    - Cluster analysis
@@ -84,7 +97,7 @@ A statistical model that can be described by a finite set of (fixed, unknown) pa
 - Pro: Less flexible
 2. **Non-Parametric model**:
 No fixed model form here and the number of parameters in the parameter space grows with the size of training data.
-- Example: KNN
+- Example: KNN (the lower the K, the more flexible)
 - Con: Less assumptions and low bias
 - Pro: 1. Hard to interpret. 2. Computationally intense, curse of dimensionality can occur. 3. Very sensitive to values.
 
