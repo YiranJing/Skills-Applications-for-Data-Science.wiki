@@ -62,7 +62,7 @@ The type of response:
 ### Statistical Models
 A statistical Model is a set of distributions, densities, or regression functions. A statistical model **incorporates assumptions** and **parameters**. Thus we must check assumptions (such as outlier diagnostics) after model learning, and **Parameter** is a quantity that indexes a set of distributions. 
 
-We can think of parameters as numerical characteristics of a statistical model. 
+We can think of **parameters as numerical characteristics of a statistical model**. Note that the parameter(*theta*) is fixed, unknown quantity, while the estimator *hat(theta)* is random variable. 
 1. **Parametric model**: <br>
 A statistical model that can be described by a finite set of (fixed, unknown) parameters. 
 - Con: Easy understanding
@@ -83,6 +83,20 @@ In the model training process, we search among possible models in some families 
 
 Unlike Kaggle competition, In the practice, we prefer the simpler model with good enough accuracy, and high interpretability. For example, in the multi-classification problem, logistic regression is much faster and easily interpretable, compared with the neural network, but the accuracy is lower. This is a kind of **Speed-Accuracy-complexity trade-off**.  
 
+### Linear regression is not the philosopher's stone
+Whether the variable influence the response, not related to if its coeffcient is 0 or not. In other words, the variable has a significant regression coefficient, it may not influence the response.
+
+A variable with no influence can have a non-zero coefficient and The a variable has an insignificant regression coefficient, still can influence the response;  (e.g., because it is correlated with an omitted variable which does have influence).
+
+(also wrong) If the input variables change, we can predict how much the response will change by plugging in to the regression. (no promising of causal relationship)
+
+### Why the regression results can provide little or no evidence for the claims?
+As the influential regression coefficient can have non-zero coefficients, in other words, whether the claim is true or false, the regression can easily have non-zero coefficient although non causal relation here. 
+
+### The regression does is probabilistic prediction. 
+
+A causal or counter-factual prediction would say what would happen if we made those variables take on those values. There may be no difference between selection and intervention, in which case regression can work as a tool for causal inference; 
+but in general there is. Probabilistic prediction is a worthwhile endeavor, but it’s important to be clear that this is what regression does. There are techniques for doing actually causal prediction, We cannot thoughtlessly uses regression for causal inference.
 
 
 
@@ -93,17 +107,36 @@ Want make decision on uncertainty => Using specific language => probability => m
 
 - **Statistics**: One major task is to obtain information about population though analysis the of the sample.
 - **Probability**: The mathematical language for quantify uncertainty.
+- **Sampling distribution**: The **distribution of estimator** hat(theta_n). Note that the sampling distribution is crucial in the statistical inference, as the properties of estimator are based on its distribution. **Asymptotically Normal** is very useful to draw conclusion based on sampling distribution. 
+
+#### Warning! The sampling distribution is totally different from the distribution of the population from the dataset. 
 
 ### Statistical Inference
 Statistical Inference is a the process of **using data analysis to deduce properties** of an underlying probability distribution. For example, we may want to infer some features of distribution F such as mean(conditional mean E(Y|X = x)). There are three types inferential problems:
 1. (Point) estimation
 2. Confidence Interval
+   - The CI is random, not fixed, and it is not a probability statement about the parameter since the parameter is fixed!
+   - Interpretation of CI: If we construct a large number of 95% CI for parameters with different data over time, then 95% of your interviews will contain the true parameter value.
 3. Hypothesis testing 
+   - Retaining the null hypothesis  does not mean that we found evidence in favour of it
+   - **P_value** corresponds to the probability under H_0 of observing a value of the test statistic the same as or even more extreme than was observed. **Warning! the large P_value is not strong evidence in favour of H_0, but the lower P_value represent stronger statistics evidence against H_0**
+   
 
 #### Sample matter in the Inference
 1. A simple is a good representation of the population (sample colllection)
 2. There is an element **uncertainty** as to *how well* the sample represents the population. (sampling error, sampling variation, non-sample error) 
 3. The way the sample taken is matter. 
+
+### Statistical Significance is different from scientific, real-word significance.
+
+Firstly, tests on individual coefficients can seem to contradict tests on groups of coefficients. every single coefficient in the model could be insignificant, while the model as a whole is highly significant (i.e., better than a flat line). 
+
+Secondly, it’s worth thinking about which variables will show up as statistically significant. Remember that the t-statistic is the ratio of the estimated coefficient to its standard error. By formula, the variance of beta shrink as the sample size grows, so more and more variables will become significant as we get more data — but how much data we collect is irrelevant to how the process we’re studying actually works. 
+Thirdly, High input variance and low correlation help us estimate the coefficient precisely, but, again, they have nothing to do with whether the input variable actually influences the response a lot.
+
+Therefore, **The most important variables are not those with the largest-magnitude t statistics or smallest p-values**. it is never the case that statistical significance is the same as scientific, real-world significance. The most important variables are not those with the largest-magnitude t statistics or smallest p-values. 
+
+Statistical significance (statistically detectable) is always about what “signals” can be picked out clearly from background noise. In the case of linear regression coefficients, statistical significance runs together the size of the coefficients, how bad the linear regression model is, the sample size, the variance in the input variable, and the correlation of that variable with all the others.
 
 
 
