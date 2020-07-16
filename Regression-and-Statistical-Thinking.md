@@ -107,6 +107,18 @@ No fixed model form here and the number of parameters in the parameter space gro
 - Con: Less assumptions and low bias
 - Pro: 1. Hard to interpret. 2. Computationally intense, curse of dimensionality can occur. 3. Very sensitive to values.
 
+### Model selection:
+1. **Parameter selection**
+   Turning Hyper-parameters based on *Cross-Validation* on the validation set (bias-variance trade-off).<br>
+We need validation set because, selecting a model based on training set can lead to overfiting, and using test set as validation means that we no longer have an independent set to evaluate out of sample performance. Domain knowledge also help sometimes.
+
+
+2. **Variable selection**
+   - Based on EDA, feature engineering and background knowledge. <br>
+[Example](https://github.com/YiranJing/AWS-BigData-application/blob/master/AWS_SageMaker_CustomerChurn/notebook/ChurnDataAnalysis/Churn_Example.ipynb). I personally prefer this method, since the data info understanding is essential in decision making. 
+   - Forward selection, backward selection, stepwise selection based on selection criteria (AIC, BIC, f-test etc.)
+
+
 ### Model comparison: 
 In the model training process, we search among possible models in some families of models for one which is as good as possible. But the definition of "good" is tricky. There are main aspects we shall consider:
 1. **Accuracy** (The lower the loss function, the better. MAE, MAPE, etc. )
