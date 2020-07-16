@@ -13,6 +13,8 @@ Reference:
 #### Predictive analysis VS causal analysis:
 - Causal: If we do X=x, then we expected E(Y|X=x).
 - Predictive: If we observe X=x, then we predict E(Y|X=x).
+- Spurious regression: A spurious regression means the relationship specified in the regression does not exist, but the regression output fails to convey this fact (we think there is a signif- icant correlation and observe high R2 when in fact, the series are independent.)
+
 
 ### Regression Def
 A regression model is a set of F_y|x(Y|X) (conditional distribution, statistical structure), where Y is the response, X is p-dimentional vectors.
