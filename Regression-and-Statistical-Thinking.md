@@ -72,7 +72,9 @@ Machine learning is a **practical activity** and statistics is a theoretical abs
 - "Traditional" linear regression may be considered by some Machine Learning researchers to be too simple to be considered "Machine Learning", and to be merely "Statistics". More advanced algorithms arise from linear regression, such as ridge regression, least angle regression, and LASSO, which are probably used by many Machine Learning researchers, and to properly understand them, you need to understand the basic Linear Regression.
 ---
 # Brief Introduction of Machine Learning
-Create computer system (generally models) that does something well, and gets better when we have more data. 
+Create computer system (generally models) that does something well, and gets better when we have more data.
+
+Machine learning is the field of building algorithms that can learn patterns by themselves without being programmed explicitly. So machine learning is a family of techniques that can be used at the modeling stage of a data science project. 
 
 ### Warning!
 - The model is deceptive if data does not represent population. (Data collection bias, missing value etc.)
@@ -82,12 +84,19 @@ Create computer system (generally models) that does something well, and gets bet
 ## Family of models
 Label data or not: 
 1. **Supervised ML**: labelled response in the training data
-   - Linear regression
-   - KNN 
-2. **Un-supervised ML**: unlabelled response <br>
-*For example, ebay want to get more information about online customers based on their purchase history (guess the gender, age, annual income etc.)*
-   - Cluster analysis
-3. **Semi-supervised ML**
+   - The objective of the model is to learn the relationship between this outcome column and the other features
+   - Regression Problem
+     - Linear regression, Logistic regression etc.
+   - Others
+     - Decision tree, (Non-aprametric) KNN etc.
+2. **Un-supervised ML**: unlabelled response <be>
+   - Unsupervised learning is a type of algorithm that doesn't require any response variables at all. In this case, the model will learn patterns from the data by itself. 
+
+   - This type of algorithm usually can *detect similarities* between variables or records, so it will try to group those that are very close to each other. This kind of algorithm can be used for clustering (grouping records) or dimensionality reduction (reducing the number of variables). **Cluster analysis** is very popular for performing customer segmentation, where the algorithm will look to group customers with similar behaviors together from the data. *For example, ebay want to get more information about online customers based on their purchase history (guess the gender, age, annual income etc.)*
+   
+3. **Reinforcement Learning**
+
+Learns how to act in a specific environment based on the feedback it receives. You may have seen some videos where algorithms are trained to play Atari games by themselves. Reinforcement learning techniques are being used to teach the agent how to act in the game based on the rewards or penalties it receives from the game.
 
 The type of response:
 1. **Regression**: (quantitative target)
