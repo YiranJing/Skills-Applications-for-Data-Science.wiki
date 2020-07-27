@@ -36,6 +36,13 @@ In other words, the model error is the difference between the observed value and
 2. 
 3. 
 
+### Improve LR: Linear model selection and regularisation
+1. **Variable Selection**: identify a subset of predictors: forward selection, backward selection, stepwise selection.
+2. **Regularisation (shrinkage)**: fit a model involving all the p predictors, but shrink the coefficients towards zero relative to OLS: Lasso, ridge etc
+3. **Dimension reduction**:
+Construct a set of m < p oredictors which are linear combinations of the original predictors. Fit the model by OLS on these new predictors
+
+
 ### Why Not the linear probability model? (For example, GLMs)
 1. In most cases, the linearity assumption does not hold.
 2. The linear probability approach is not robust to outliers.
