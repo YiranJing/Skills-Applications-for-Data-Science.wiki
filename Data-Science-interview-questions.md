@@ -149,3 +149,23 @@ These are extraneous variables in a statistical model that correlates directly o
 ## DataBase
 ### What is star schema?
 - The central table is a fact table, with stars are dimensional table with hierarchy relationships. 
+
+### [DDL 基础语法](https://www.guru99.com/alter-drop-rename.html#:~:text=The%20rename%20command%20is%20used,data%20is%20contained%20within%20it.&text=The%20rename%20command%20has%20the,%60current_table_name%60%20TO%20%60new_table_name%60%3B)
+```
+ALTER TABLE `table_name` ADD (COLUMN) `column_name` `data_type`;
+ALTER TABLE `table_name` ADD (`column_name` `data_type`);
+
+ALTER TABLE `members` DROP COLUMN `credit_card_number`;
+
+DROP TABLE `sample_table`; # DROP a table from Database;
+
+RENAME TABLE `current_table_name` TO `new_table_name`; # rename a column;
+
+# Change the field name from "full_names" to "fullname
+# Change it to char data type with a width of 250
+# Add a NOT NULL constraint
+ALTER TABLE `members` CHANGE COLUMN `full_names` `fullname` char(250) NOT NULL; 
+
+ALTER TABLE `members`MODIFY `fullname` char(50) NOT NULL; # mitting the field name from the CHANGE statement will generate an error
+
+```
