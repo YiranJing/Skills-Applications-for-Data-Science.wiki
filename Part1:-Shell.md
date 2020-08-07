@@ -181,23 +181,28 @@ cut -d , -f 1 seasonal/*
 cut -d , -f 1 seasonal/*.csv
 ```
 1. `+`: 1 or more.
-2. `?`: matches 0 or 1 character
+2. `?`: matches 1 character
 3. `[...]`: matches any 1 of the characters inside the square brackets, so `201[78].txt` matches `2017.txt` or `2018.txt`
 4. `[^abc]`: matches any 1 of char except abc.
 4. `{...}`: matches any of the comma-separated patterns inside the curly brackets, so `{*.txt, *.csv}` matches any file whose name ends with `.txt` or `.csv`
 5. `^x`: begin with x.
 6. `x$`: end with x
 6. `.`: any char.
+7. `*`: one or more occurrences of any character.
 
 ##### Example
 ```
 ^ZA.us # start with 'ZA', 'us' appear after Z
 ^[ZA]  # start with Z or A
-*list* # contain substring 'list'. (can in the begining, middle or end)
+*list* # contain substring 'list'. 
 ?list # exactly one char before list, and end with list.
+??st* # prefixed with any two characters followed by st but ending with one or more occurrence of any character
+[clst]* # starting with any of these characters [clst] and ending with one or more occurrence of any character.
+rm *tar* # filenames prefixed with one or more occurrence of any character, followed by the letters tar and ending with one or more occurrence of any character will be removed.
+
 
 $ grep '^[aeiou].*[aeiou]$' myfile # find all words start with a vowel, and end with a vowel
-$ grep -v -i '[aeiou]' myfile # file all words donot contain a vowel. 
+$ grep -v -i '[aeiou]' myfile # file all wrods donot contain a vowel. 
 ```
 
 ### `sort` put data in order
