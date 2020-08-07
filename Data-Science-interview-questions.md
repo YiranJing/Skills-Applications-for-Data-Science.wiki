@@ -12,6 +12,9 @@ Estimation based on squared loss does badly when outliers present, since OLS is 
 - Linear regression is an algorithm that can be used in machine learning: Linear regression is a technique, while machine learning is a goal that can be achieved through different means and techniques using (big) data.
 - Common view is that machine learning made up of 4 areas: 1) Dimensionality Reduction; 2) Clustering; 3) Classification; 4) Regression
 
+### Gauss-Markov Theorem
+[中文版解释：关键词 最佳线性无偏估计， 最小二乘法](https://www.jianshu.com/p/b49f28b1b98c)
+
 ### Difference Between Statistics and Machine Learning
 - The major difference between machine learning and statistics is their purpose. Machine learning models are designed to make the most accurate predictions possible. Statistical models are designed for inference about the relationships between variables.
 - Machine Learning is built upon Statistics
