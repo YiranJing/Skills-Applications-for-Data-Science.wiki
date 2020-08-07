@@ -102,6 +102,7 @@ Experienced users can use the `-r` option to `rm` (`rm -r`) to get the same effe
 When you `less` a file, one page is displayed at a time; you can press spacebar to page down or type `q` to quit. 
 `g` beginning of the file. `G` end of the file. 
 <br/>
+
 ### `head` look start row of a file 
 A quick way to figure out what it contains is to look at the first **10** rows. <br/>
 ```
