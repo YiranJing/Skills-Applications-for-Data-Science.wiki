@@ -223,6 +223,17 @@ list the number of lines in all of the seasonal data files; Add another command 
 wc -l seasonal/*.csv | grep -v total | sort -n | head -n 1
 ```
 
+### `AWK`
+By default, AWK prints all the lines that match pattern.
+https://www.tutorialspoint.com/awk/awk_basic_examples.htm
+
+截取logfile文件中含有suc的行，并且只输出最后一列，下列操作正确的是:
+```
+grep 'suc' logfile | awk '{print $NF}’
+```
+- awk $NF prints only the last column in a record
+- -o 只输出文件中匹配到的部分
+- {print $0} print matched lines
 ## Environment variables
 the shell stores information in variables. Environment variables are variables that the **system keeps for all processes to use**. 
 
