@@ -117,12 +117,6 @@ The formula for calculating the entropy is: Putting p=5 and n=8, we get
 ### one-way ANOVA
 one-way analysis of variance (abbreviated one-way ANOVA) is a technique that can be used to compare means of two or more samples (using the F distribution). This technique can be used only for numerical response data, the "Y", usually one variable, and numerical or (usually) categorical input data, the "X", always one variable, hence "one-way".
 
-### Explain [gradient descent](https://ml-cheatsheet.readthedocs.io/en/latest/gradient_descent.html)
-- a `first-order iterative` optimization algorithm for finding a `local minimum` of a differentiable function
-- Gradient descent is an optimization algorithm used to minimize some function by iteratively moving in the direction of steepest descent as defined by the negative of the gradient (decreases the cost function as quickly as possible). In machine learning, we use gradient descent to update the parameters of our model
-- Learning rate: The size of these steps
-### Do gradient descent methods always converge to similar points?
-They do not, because in some cases, they reach a local minima or a local optima point.
 
 ### What is the law of large numbers?
 It states that the sample mean, sample variance and sample standard deviation converge to what they are trying to estimate.
